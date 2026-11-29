@@ -1,19 +1,23 @@
 /**
- * Configuration EDAME - Educ à la Maison et à l'Ecole
+ * Configuration EDAME — l'Éduc À la Maison et à l'École
  * Livret d'accueil + https://edame.fr
  */
 export const siteConfig = {
   name: 'EDAME',
-  tagline: "l'Educ A la Maison et à l'Ecole",
+  tagline: "l'Éduc À la Maison et à l'École",
   title: 'Accompagnement éducatif, prévention et aide à la scolarité',
   founderName: 'Leduc Delphine',
   /** Création du projet EDAME */
   projectSince: 2024,
   siteUrl: 'https://edame.fr',
   linkedinUrl: 'https://www.linkedin.com/company/edame/',
+  /** Image Open Graph (1200×630, fond opaque) */
+  ogImage: '/image/og-edame.png',
 
   contact: {
     phone: '06 79 92 74 53',
+    /** Lien tel: au format E.164, à utiliser dans tous les href */
+    phoneTel: '+33679927453',
     email: 'contact@edame.fr',
     /** Secteur d'intervention */
     zone: 'Lille, Dunkerque, Armentières et environs',
@@ -37,7 +41,10 @@ export const siteConfig = {
 
   legal: {
     status: 'Micro-entreprise',
+    // TODO: remplacer par le SIRET à 14 chiffres dès qu’il est connu (valeur actuelle = SIREN à 9 chiffres, comme en ligne).
     siret: '928 785 542',
+    // TODO: renseigner le nom du responsable / directeur de la publication (LCEN). Laissé vide pour n’afficher aucun marqueur en ligne.
+    publicationDirector: '',
     adresse: '266 rue nationale',
     codePostal: '59000',
     ville: 'Lille',
@@ -45,8 +52,11 @@ export const siteConfig = {
     capitalSocial: '',
     tvaIntracommunautaire: '',
     hebergeur: {
-      nom: "Nom de l'hébergeur",
-      adresse: "Adresse de l'hébergeur",
+      nom: 'IONOS SARL',
+      adresse: '7, place de la Gare, BP 70109, 57200 Sarreguemines Cedex, France',
+      telephone: '09 70 80 89 11',
+      site: 'https://www.ionos.fr',
+      exploitant: 'IONOS SE (IONOS Cloud), Elgendorfer Str. 57, 56410 Montabaur, Allemagne',
     },
   },
 };

@@ -7,7 +7,7 @@ const gaId = siteConfig.googleAnalyticsId;
 <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 p-4 bg-eerie/95 text-white shadow-lg hidden">
   <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
     <p class="text-sm sm:text-base">
-      Ce site utilise des cookies pour son fonctionnement et le choix de vos préférences.
+      Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, un outil de mesure d’audience (Google Analytics).
       <a href="/cookies/" class="underline hover:opacity-90">En savoir plus</a>
     </p>
     <div class="flex gap-3 flex-shrink-0">
@@ -46,7 +46,7 @@ const gaId = siteConfig.googleAnalyticsId;
     function setCookie(name, value, days) {
       var date = new Date();
       date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-      document.cookie = name + '=' + value + ';expires=' + date.toUTCString() + ';path=/;SameSite=Lax';
+      document.cookie = name + '=' + value + ';expires=' + date.toUTCString() + ';path=/;SameSite=Lax;Secure';
     }
 
     function getCookie(name) {
@@ -91,7 +91,7 @@ const gaId = siteConfig.googleAnalyticsId;
 
     function clearConsentCookie() {
       document.cookie =
-        COOKIE_CONSENT_KEY + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Lax';
+        COOKIE_CONSENT_KEY + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Lax;Secure';
     }
 
     document.querySelectorAll('[data-cookie-preferences]').forEach(function (el) {

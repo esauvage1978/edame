@@ -1,6 +1,6 @@
 # Site vitrine EDAME
 
-Site statique pour **EDAME** — *Educ à la Maison et à l'Ecole* ([edame.fr](https://edame.fr/)).
+Site statique pour **EDAME** — *l'Éduc À la Maison et à l'École* ([edame.fr](https://edame.fr/)).
 
 ## Contenu
 
