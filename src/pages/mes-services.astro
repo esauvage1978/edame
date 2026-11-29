@@ -3,27 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
+import HeroImage from '../components/HeroImage.astro';
+import heroMesServices from '../assets/heroes/hero-mes-services.jpg';
+import { getHeroAvifPreload } from '../utils/hero';
+
+const heroPreload = await getHeroAvifPreload(heroMesServices);
 ---
 
 <BaseLayout
   title={`Mes services | ${siteConfig.name}`}
   description="Modalités d'accompagnement EDAME : premier entretien gratuit, séances à domicile ou école, public à partir de 6 ans (TSA, TDAH, phobie scolaire). Lille, Dunkerque, Armentières."
-  preloadImage="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=640&q=75"
+  preloadImageSrcset={heroPreload.srcset}
+  preloadImageSizes={heroPreload.sizes}
+  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
     <section class="relative py-20 lg:py-28 overflow-hidden">
       <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=800&q=75"
-          srcset="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=640&q=75 640w, https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=1024&q=75 1024w, https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=1920&q=80 1920w"
-          sizes="100vw"
-          alt=""
-          class="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <HeroImage src={heroMesServices} class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-eerie/45"></div>
       </div>
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

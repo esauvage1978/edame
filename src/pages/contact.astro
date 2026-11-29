@@ -3,27 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
+import HeroImage from '../components/HeroImage.astro';
+import heroContact from '../assets/heroes/hero-contact.jpg';
+import { getHeroAvifPreload } from '../utils/hero';
+
+const heroPreload = await getHeroAvifPreload(heroContact);
 ---
 
 <BaseLayout
   title={`Contact | ${siteConfig.name}`}
   description={`Contactez ${siteConfig.name} : ${siteConfig.contact.phone}, ${siteConfig.contact.email}. l'Éduc À la Maison et à l'École.`}
-  preloadImage="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=640&q=75"
+  preloadImageSrcset={heroPreload.srcset}
+  preloadImageSizes={heroPreload.sizes}
+  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
     <section class="relative py-20 lg:py-28 overflow-hidden">
       <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=75"
-          srcset="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=640&q=75 640w, https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1024&q=75 1024w, https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1920&q=80 1920w"
-          sizes="100vw"
-          alt=""
-          class="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <HeroImage src={heroContact} class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-eerie/50"></div>
       </div>
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

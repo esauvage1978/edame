@@ -10,6 +10,9 @@ interface Props {
   image?: string;
   noIndex?: boolean;
   preloadImage?: string;
+  preloadImageSrcset?: string;
+  preloadImageSizes?: string;
+  preloadImageType?: string;
   ogType?: 'website' | 'article';
 }
 
@@ -19,6 +22,9 @@ const {
   image = siteConfig.ogImage,
   noIndex = false,
   preloadImage,
+  preloadImageSrcset,
+  preloadImageSizes = '100vw',
+  preloadImageType = 'image/avif',
   ogType = 'website',
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -30,7 +36,6 @@ const isDefaultOg = image === siteConfig.ogImage;
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <link rel="preconnect" href="https://images.unsplash.com" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#2cafc4" />
     <meta name="description" content={description} />
@@ -69,8 +74,19 @@ const isDefaultOg = image === siteConfig.ogImage;
 
     <title>{title}</title>
 
-    {preloadImage && (
-      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    {preloadImageSrcset ? (
+      <link
+        rel="preload"
+        as="image"
+        type={preloadImageType}
+        imagesrcset={preloadImageSrcset}
+        imagesizes={preloadImageSizes}
+        fetchpriority="high"
+      />
+    ) : (
+      preloadImage && (
+        <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+      )
     )}
     <SchemaOrg />
   </head>

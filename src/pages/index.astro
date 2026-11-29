@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
+import HeroImage from '../components/HeroImage.astro';
+import heroHome from '../assets/heroes/hero-home.jpg';
+import { getHeroAvifPreload } from '../utils/hero';
 const phoneTel = siteConfig.contact.phoneTel;
 
 const faqJsonLd = {
@@ -51,27 +54,22 @@ const faqJsonLd = {
     },
   ],
 };
+
+const heroPreload = await getHeroAvifPreload(heroHome);
 ---
 
 <BaseLayout
   title={`${siteConfig.name} — ${siteConfig.tagline}`}
   description="EDAME, l'Éduc À la Maison et à l'École : accompagnement des familles, maintien de la scolarité, prévention, phobie scolaire. Leduc Delphine, éducatrice spécialisée. Lille, Dunkerque, Armentières."
-  preloadImage="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=640&q=75"
+  preloadImageSrcset={heroPreload.srcset}
+  preloadImageSizes={heroPreload.sizes}
+  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
     <section class="relative overflow-hidden min-h-[70vh] flex items-center">
       <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=75"
-          srcset="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=640&q=75 640w, https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1024&q=75 1024w, https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&q=80 1920w"
-          sizes="100vw"
-          alt=""
-          class="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <HeroImage src={heroHome} class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-eerie/55"></div>
       </div>
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">

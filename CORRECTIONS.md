@@ -32,7 +32,7 @@ Les corrections sont prêtes dans `/workspace/edame/site-corrige/`. Une PR GitHu
    - HTTPS forcé et `www.edame.fr` → `https://edame.fr` (règles à valider chez IONOS : un doublon est possible si le panneau fait déjà cette redirection).
 
 5. **En-têtes de sécurité** — `public/.htaccess`  
-   - `Content-Security-Policy` compatible avec le JS/CSS inliné Astro, Unsplash (visuels encore appelés dans ce dépôt), et GA4 après consentement.  
+   - `Content-Security-Policy` compatible avec le JS/CSS inliné Astro et GA4 après consentement (plus d’origine Unsplash : les visuels hero sont locaux).  
    - `Permissions-Policy`  
    - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
 
@@ -61,6 +61,8 @@ Les corrections sont prêtes dans `/workspace/edame/site-corrige/`. Une PR GitHu
 
 13. **Mentions légales** : bloc hébergeur IONOS renseigné (il était encore un placeholder dans le dépôt, alors que le site en ligne l’affichait déjà). Champ responsable de publication ajouté, avec marqueur à compléter.
 
+14. **Visuels hero locaux** — les JPEG qui étaient en ligne (`_astro/hero-*`) sont intégrés dans `src/assets/heroes/` et servis via le composant Astro `Picture` (AVIF/WebP + srcset). Les URL Unsplash et le `preconnect` / l’autorisation CSP correspondante ont été retirés. Pages : accueil, mes services, contact, qui-suis-je.
+
 ---
 
 ## Marqueurs à compléter (volontairement laissés)
@@ -80,7 +82,7 @@ Avant publication, les marqueurs visibles ont été retirés pour ne rien affich
 - Vérifier le **renouvellement automatique du certificat TLS** (expire le 4 février 2027, 23:59 UTC).
 - **Ouvrir une PR non mergée** sur `esauvage1978/edame`, puis, après validation, **mise en ligne via IONOS** (build Astro + dépôt du dossier `dist/` et du `.htaccess`). Rien n’a été déployé ici.
 - Contrôler chez IONOS que les règles HTTPS / www du `.htaccess` ne doublonnent pas une redirection déjà active au panneau.
-- Points d’audit non demandés dans cette passe : lien d’évitement, Brotli, repli du formulaire sans JavaScript, `autocomplete="email"`, article « éducatrice spécialisée libérale » présent en ligne mais absent de ce dépôt, visuels Unsplash encore dans le code source (le site en ligne sert des images locales `_astro/hero-*`).
+- Points d’audit non demandés dans cette passe : lien d’évitement, Brotli, repli du formulaire sans JavaScript, `autocomplete="email"`, article « éducatrice spécialisée libérale » présent en ligne mais absent de ce dépôt.
 
 ---
 
