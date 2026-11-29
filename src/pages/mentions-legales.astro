@@ -24,6 +24,11 @@ import { siteConfig } from '../config';
             {siteConfig.title}<br />
             {siteConfig.legal.status}<br />
             SIRET : {siteConfig.legal.siret}<br />
+            {siteConfig.legal.publicationDirector && (
+              <>
+                Responsable / directeur de la publication : {siteConfig.legal.publicationDirector}<br />
+              </>
+            )}
             {siteConfig.legal.adresse}<br />
             {siteConfig.legal.codePostal} {siteConfig.legal.ville}
           </p>
@@ -51,7 +56,10 @@ import { siteConfig } from '../config';
           <p>
             Ce site est hébergé par :<br />
             <strong>{siteConfig.legal.hebergeur.nom}</strong><br />
-            {siteConfig.legal.hebergeur.adresse}
+            {siteConfig.legal.hebergeur.adresse}<br />
+            Téléphone : {siteConfig.legal.hebergeur.telephone}<br />
+            Site internet : <a href={siteConfig.legal.hebergeur.site} target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">www.ionos.fr</a><br />
+            Serveurs exploités par {siteConfig.legal.hebergeur.exploitant}.
           </p>
         </section>
 
@@ -83,7 +91,7 @@ import { siteConfig } from '../config';
         <section>
           <h2 class="text-xl font-semibold text-eerie mb-4">7. Liens hypertextes</h2>
           <p>
-            Les liens vers des sites externes ne engagent pas la responsabilité de l'éditeur quant à leur contenu. 
+            Les liens vers des sites externes n'engagent pas la responsabilité de l'éditeur quant à leur contenu. 
             La création de liens vers ce site est autorisée sous réserve de l'accord préalable de l'éditeur.
           </p>
         </section>

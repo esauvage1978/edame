@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
-const phoneTel = siteConfig.contact.phone.replace(/\s/g, '');
+const phoneTel = siteConfig.contact.phoneTel;
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -55,7 +55,7 @@ const faqJsonLd = {
 
 <BaseLayout
   title={`${siteConfig.name} — ${siteConfig.tagline}`}
-  description="EDAME, l'Educ A la Maison et A l'Ecole : accompagnement des familles, maintien de la scolarité, prévention, phobie scolaire. Leduc Delphine, éducatrice spécialisée. Lille, Dunkerque, Armentières."
+  description="EDAME, l'Éduc À la Maison et à l'École : accompagnement des familles, maintien de la scolarité, prévention, phobie scolaire. Leduc Delphine, éducatrice spécialisée. Lille, Dunkerque, Armentières."
   preloadImage="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=640&q=75"
 >
   <Header />

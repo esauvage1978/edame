@@ -1,7 +1,7 @@
 {
-  "name": "EDAME - Educ à la Maison et à l'Ecole",
+  "name": "EDAME - l'Éduc À la Maison et à l'École",
   "short_name": "EDAME",
-  "description": "EDAME : Educ à la Maison et à l'Ecole. Accompagnement familles, maintien scolaire, Lille, Dunkerque, Armentières.",
+  "description": "EDAME : l'Éduc À la Maison et à l'École. Accompagnement familles, maintien scolaire, Lille, Dunkerque, Armentières.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

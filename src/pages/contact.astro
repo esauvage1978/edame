@@ -7,7 +7,7 @@ import { siteConfig } from '../config';
 
 <BaseLayout
   title={`Contact | ${siteConfig.name}`}
-  description={`Contactez ${siteConfig.name} : ${siteConfig.contact.phone}, ${siteConfig.contact.email}. Educ à la Maison et à l'Ecole.`}
+  description={`Contactez ${siteConfig.name} : ${siteConfig.contact.phone}, ${siteConfig.contact.email}. l'Éduc À la Maison et à l'École.`}
   preloadImage="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=640&q=75"
 >
   <Header />
@@ -222,7 +222,7 @@ import { siteConfig } from '../config';
                 <span class="text-2xl" aria-hidden="true">📞</span>
                 <div>
                   <h3 class="font-semibold text-eerie">Téléphone</h3>
-                  <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`} class="text-sage font-medium hover:underline text-lg">
+                  <a href={`tel:${siteConfig.contact.phoneTel}`} class="text-sage font-medium hover:underline text-lg">
                     {siteConfig.contact.phone}
                   </a>
                 </div>

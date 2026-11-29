@@ -47,7 +47,7 @@
       <mj-column width="100%">
         <mj-image
           src="https://edame.fr/image/cropped-logo-web-transparent.png"
-          alt="EDAME — Educ à la Maison et à l'Ecole"
+          alt="EDAME — l'Éduc À la Maison et à l'École"
           width="180px"
           padding-bottom="8px"
           href="https://edame.fr/"
@@ -62,7 +62,7 @@
           padding="0"
           line-height="20px"
         >
-          Educ à la Maison et à l'Ecole
+          l'Éduc À la Maison et à l'École
         </mj-text>
       </mj-column>
     </mj-section>
@@ -144,7 +144,7 @@
           ·
           <a href="https://edame.fr/contact/" style="color: #1a6b7a;">Contact</a>
           <br /><br />
-          EDAME — Educ à la Maison et à l'Ecole —
+          EDAME — l'Éduc À la Maison et à l'École —
           <a href="https://edame.fr/" style="color: #2cafc4; font-weight: 600;">edame.fr</a>
           <br />
           <span style="color: #64748b;">

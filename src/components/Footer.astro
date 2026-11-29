@@ -60,7 +60,7 @@ const currentYear = new Date().getFullYear();
           {siteConfig.contact.codePostal} {siteConfig.contact.ville}
         </p>
         <p class="text-white text-sm mt-3">
-          <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`} class="hover:underline block">{siteConfig.contact.phone}</a>
+          <a href={`tel:${siteConfig.contact.phoneTel}`} class="hover:underline block">{siteConfig.contact.phone}</a>
         </p>
         <p class="text-white text-sm mt-2">
           <a href={`mailto:${siteConfig.contact.email}`} class="hover:underline break-all">{siteConfig.contact.email}</a>
