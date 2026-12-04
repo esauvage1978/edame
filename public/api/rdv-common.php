@@ -126,32 +126,135 @@ function rdv_make_slot(string $ymd, string $suffix, string $startTime, string $e
     ];
 }
 
-/** @return list<string> Dates Y-m-d bloquées (congés). */
-function rdv_load_blocked_dates(): array
+/** @return array{dates: list<string>, slots: list<array<string, mixed>>, ranges: list<array<string, mixed>>} */
+function rdv_blocked_state(): array
 {
+    $state = ['dates' => [], 'slots' => [], 'ranges' => []];
     $path = rdv_blocked_path();
     if (!is_file($path)) {
-        return [];
+        return $state;
     }
     $raw = file_get_contents($path);
     if ($raw === false || trim($raw) === '') {
-        return [];
+        return $state;
     }
     $data = json_decode($raw, true);
     if (!is_array($data)) {
-        return [];
+        return $state;
     }
-    $dates = $data['dates'] ?? $data;
-    if (!is_array($dates)) {
-        return [];
-    }
-    $out = [];
-    foreach ($dates as $d) {
-        if (is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) {
-            $out[] = $d;
+    // Compatibilité : ancien format = simple liste de dates.
+    $dates = array_is_list($data) ? $data : ($data['dates'] ?? []);
+    if (is_array($dates)) {
+        foreach ($dates as $d) {
+            if (is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) {
+                $state['dates'][] = $d;
+            }
         }
     }
-    return array_values(array_unique($out));
+    $state['dates'] = array_values(array_unique($state['dates']));
+    $slots = $data['blocked_slots'] ?? [];
+    if (is_array($slots)) {
+        foreach ($slots as $entry) {
+            if (is_string($entry)) {
+                $entry = ['slot_id' => $entry];
+            }
+            if (is_array($entry) && isset($entry['slot_id']) && is_string($entry['slot_id'])
+                && preg_match('/^\d{4}-\d{2}-\d{2}_[a-z0-9]+$/', $entry['slot_id'])) {
+                $state['slots'][] = $entry;
+            }
+        }
+    }
+    $ranges = $data['ranges'] ?? [];
+    if (is_array($ranges)) {
+        foreach ($ranges as $r) {
+            if (is_array($r) && isset($r['from'], $r['to']) && is_string($r['from']) && is_string($r['to'])
+                && preg_match('/^\d{4}-\d{2}-\d{2}$/', $r['from']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $r['to'])) {
+                $state['ranges'][] = $r;
+            }
+        }
+    }
+    return $state;
+}
+
+/** @return list<string> Dates Y-m-d bloquées une à une (blocage de journée entière). */
+function rdv_load_blocked_dates(): array
+{
+    return rdv_blocked_state()['dates'];
+}
+
+/** Raison du blocage d'une journée entière ('date', 'range') ou null. */
+function rdv_date_block_reason(string $ymd, ?array $state = null): ?string
+{
+    $state ??= rdv_blocked_state();
+    if (in_array($ymd, $state['dates'], true)) {
+        return 'date';
+    }
+    foreach ($state['ranges'] as $r) {
+        if ($ymd >= $r['from'] && $ymd <= $r['to']) {
+            return 'range';
+        }
+    }
+    return null;
+}
+
+function rdv_slot_is_blocked(string $slotId, ?array $state = null): bool
+{
+    $state ??= rdv_blocked_state();
+    foreach ($state['slots'] as $entry) {
+        if (($entry['slot_id'] ?? '') === $slotId) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Lit-modifie-écrit blocked.json sous verrou exclusif (fichier blocked.lock),
+ * écriture atomique (fichier temporaire puis rename). Les lecteurs ne verrouillent pas :
+ * ils voient toujours l'ancien ou le nouveau fichier complet.
+ *
+ * @param callable(array): ?array $mutator reçoit l'état, renvoie le nouvel état ou null (rien à écrire)
+ */
+function rdv_with_blocked_lock(callable $mutator): bool
+{
+    $lock = fopen(rdv_data_dir() . '/blocked.lock', 'c');
+    if ($lock === false) {
+        return false;
+    }
+    if (!flock($lock, LOCK_EX)) {
+        fclose($lock);
+        return false;
+    }
+    $ok = true;
+    $new = $mutator(rdv_blocked_state());
+    if ($new !== null) {
+        $payload = [
+            'dates' => array_values($new['dates']),
+            'blocked_slots' => array_values($new['slots']),
+            'ranges' => array_values($new['ranges']),
+        ];
+        $ok = rdv_atomic_write_json(rdv_blocked_path(), $payload);
+    }
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    return $ok;
+}
+
+/** Écriture atomique d'un JSON (temporaire + rename, droits 0644). */
+function rdv_atomic_write_json(string $path, array $payload): bool
+{
+    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    if ($json === false || file_put_contents($tmp, $json, LOCK_EX) === false) {
+        @unlink($tmp);
+        return false;
+    }
+    @chmod($tmp, 0644);
+    if (!rename($tmp, $path)) {
+        @unlink($tmp);
+        return false;
+    }
+    return true;
 }
 
 /** @return array<string, true> slot_id => true */
@@ -196,17 +299,17 @@ function rdv_generate_available_slots(): array
     $minDate = $now->modify('+' . (int) $cfg['min_days_ahead'] . ' days')->setTime(0, 0, 0);
     $maxDate = $minDate->modify('+' . ((int) $cfg['weeks_ahead'] * 7) . ' days');
 
-    $blocked = array_flip(rdv_load_blocked_dates());
+    $blocked = rdv_blocked_state();
     $booked = rdv_load_booked_slot_ids();
 
     $slots = [];
     for ($cursor = $minDate; $cursor <= $maxDate; $cursor = $cursor->modify('+1 day')) {
         $ymd = $cursor->format('Y-m-d');
-        if (isset($blocked[$ymd]) || rdv_is_french_public_holiday($ymd)) {
+        if (rdv_date_block_reason($ymd, $blocked) !== null || rdv_is_french_public_holiday($ymd)) {
             continue;
         }
         foreach (rdv_slot_templates_for_date($cursor) as $slot) {
-            if (isset($booked[$slot['id']])) {
+            if (isset($booked[$slot['id']]) || rdv_slot_is_blocked($slot['id'], $blocked)) {
                 continue;
             }
             $slots[] = $slot;
@@ -243,7 +346,8 @@ function rdv_is_slot_bookable(string $slotId): bool
     if ($slotDate < $minDate || $slotDate > $maxDate) {
         return false;
     }
-    if (isset(array_flip(rdv_load_blocked_dates())[$slot['date']])) {
+    $blockedState = rdv_blocked_state();
+    if (rdv_date_block_reason($slot['date'], $blockedState) !== null || rdv_slot_is_blocked($slotId, $blockedState)) {
         return false;
     }
     if (rdv_is_french_public_holiday($slot['date'])) {
@@ -521,4 +625,74 @@ function rdv_mail_utf8_with_ics(string $to, string $subject, string $body, strin
     $message .= "--{$boundary}--\r\n";
 
     return @mail($to, $encodedSubject, $message, implode("\r\n", $headers));
+}
+
+/** Libellé lisible du créneau d'une réservation (ex. « Lundi 9h00 – 10h30 — 2026-12-14 »). */
+function rdv_booking_slot_text(array $b): string
+{
+    $slot = is_array($b['slot'] ?? null) ? $b['slot'] : null;
+    if ($slot === null && is_string($b['slot_id'] ?? null)) {
+        $slot = rdv_slot_by_id($b['slot_id']);
+    }
+    if ($slot === null) {
+        return (string) ($b['slot_id'] ?? '');
+    }
+    return ($slot['label'] ?? '') . ' — ' . ($slot['date'] ?? '');
+}
+
+/**
+ * E-mails d'annulation.
+ * - $by = 'famille' : la famille a utilisé son lien → e-mail à Delphine (comportement historique de rdv-cancel.php).
+ * - $by = 'admin'   : Delphine annule depuis l'administration → e-mail à Delphine (trace) ET à la famille.
+ *
+ * @return array{delphine: bool, famille: bool|null} null = pas d'e-mail famille tenté (adresse absente)
+ */
+function rdv_notify_cancellation(array $b, string $by = 'famille', bool $notifyFamily = true): array
+{
+    $cfg = rdv_config();
+    $email = (string) ($b['email'] ?? '');
+    $emailOk = $email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL);
+
+    if ($by === 'admin') {
+        $adminBody = implode("\n", [
+            'Annulation d’un rendez-vous depuis l’administration',
+            '',
+            'Réf. : ' . ($b['id'] ?? ''),
+            'Créneau : ' . rdv_booking_slot_text($b),
+            'Famille : ' . ($b['parent_prenom'] ?? '') . ' ' . ($b['parent_nom'] ?? ''),
+            'E-mail : ' . $email,
+            $emailOk && $notifyFamily ? 'La famille a été prévenue par e-mail.' : 'La famille n’a pas été prévenue par e-mail.',
+        ]);
+        $subject = '[EDAME] Annulation RDV — ' . ($b['slot_id'] ?? '');
+        $delphine = rdv_mail_utf8($cfg['contact_email'], $subject, $adminBody, $cfg['contact_email']);
+    } else {
+        $adminBody = implode("\n", [
+            'Annulation en ligne d’un rendez-vous',
+            '',
+            'Réf. : ' . ($b['id'] ?? ''),
+            'Créneau : ' . ($b['slot_id'] ?? ''),
+            'Famille : ' . ($b['parent_prenom'] ?? '') . ' ' . ($b['parent_nom'] ?? ''),
+            'E-mail : ' . ($b['email'] ?? ''),
+        ]);
+        $delphine = rdv_mail_utf8($cfg['contact_email'], '[EDAME] Annulation RDV — ' . ($b['slot_id'] ?? ''), $adminBody, $email !== '' ? $email : $cfg['contact_email']);
+    }
+
+    $famille = null;
+    if ($by === 'admin' && $notifyFamily && $emailOk) {
+        $body = implode("\n", [
+            'Bonjour ' . ($b['parent_prenom'] ?? '') . ',',
+            '',
+            'Nous vous informons que votre rendez-vous avec EDAME est annulé :',
+            rdv_booking_slot_text($b),
+            '',
+            'Pour reprendre rendez-vous, vous pouvez choisir un autre créneau en ligne :',
+            rdv_public_base_url() . '/rendez-vous/',
+            '',
+            'Nous restons disponibles à l’adresse ' . $cfg['contact_email'] . ' pour toute question.',
+            '',
+            'Référence : ' . ($b['id'] ?? ''),
+        ]);
+        $famille = rdv_mail_utf8($email, 'Annulation de votre rendez-vous EDAME', $body, $cfg['contact_email']);
+    }
+    return ['delphine' => $delphine, 'famille' => $famille];
 }

@@ -71,7 +71,7 @@ if (!rdv_rate_limit_allows($ip)) {
 $result = rdv_with_bookings_lock(function (array $data) use ($slotId, $cfg, $ip, $parentNom, $parentPrenom, $enfantPrenom, $enfantAge, $telephone, $email, $adresse, $motif) {
     $bookings = $data['bookings'];
     foreach ($bookings as $b) {
-        if (is_array($b) && ($b['slot_id'] ?? '') === $slotId) {
+        if (is_array($b) && ($b['slot_id'] ?? '') === $slotId && ($b['status'] ?? 'active') !== 'cancelled') {
             return ['ok' => false, 'error' => 'slot_taken'];
         }
     }

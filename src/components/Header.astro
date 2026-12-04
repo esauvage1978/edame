@@ -6,7 +6,6 @@ const navLinks = [
   { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
   { href: '/mes-services/', label: 'Mes services' },
   { href: '/blog/', label: 'Blog' },
-  { href: '/rendez-vous/', label: 'Rendez-vous' },
   { href: '/contact/', label: 'Contact' },
 ];
 const active = (href: string) =>
@@ -65,7 +64,7 @@ const active = (href: string) =>
         {navLinks.map((link) => (
           <li>
             <a href={link.href} aria-current={active(link.href) ? 'page' : undefined} class:list={['block py-3 px-3 rounded-xl font-display font-bold text-teal-900', active(link.href) ? 'bg-mint-100' : 'hover:bg-mint-100']}>
-              {link.href === '/rendez-vous/' ? 'Prendre rendez-vous' : link.label}
+              {link.label}
             </a>
           </li>
         ))}

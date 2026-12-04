@@ -33,6 +33,9 @@ Options -Indexes +FollowSymLinks
   RewriteCond %{HTTP_HOST} ^www\.edame\.fr [NC]
   RewriteRule ^ https://edame.fr%{REQUEST_URI} [R=301,L]
 
+  # Administration des rendez-vous (page PHP protégée par mot de passe)
+  RewriteRule ^admin/?$ /api/rdv-admin.php [L]
+
   # /sitemap.xml → sitemap-index.xml (URL déclarée dans robots.txt)
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]
 

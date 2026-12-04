@@ -22,6 +22,13 @@ return [
      */
     'cancel_hmac_secret' => 'CHANGEZ_MOI_en_production_32_caracteres_min',
     /**
+     * Administration (/admin/) : hash du mot de passe, généré par password_hash().
+     * Laisser vide pour lire le hash dans data/admin-auth.php (voir README.md) :
+     * ce fichier n'est jamais écrasé par un déploiement du site.
+     * Ne jamais écrire le mot de passe en clair ici.
+     */
+    'admin_password_hash' => '',
+    /**
      * Créneaux récurrents (un par demi-journée).
      * dow : 1=lundi … 7=dimanche ; first_saturday_of_month : true pour le 1er samedi uniquement.
      */

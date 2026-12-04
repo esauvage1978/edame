@@ -49,17 +49,7 @@ if ($token === '') {
                 ? 'Ce rendez-vous était déjà annulé. Le créneau est disponible pour une nouvelle réservation.'
                 : 'Votre rendez-vous a bien été annulé. Le créneau est à nouveau disponible.';
             if (empty($result['already']) && !empty($result['booking'])) {
-                $b = $result['booking'];
-                $cfg = rdv_config();
-                $adminBody = implode("\n", [
-                    'Annulation en ligne d’un rendez-vous',
-                    '',
-                    'Réf. : ' . ($b['id'] ?? ''),
-                    'Créneau : ' . ($b['slot_id'] ?? ''),
-                    'Famille : ' . ($b['parent_prenom'] ?? '') . ' ' . ($b['parent_nom'] ?? ''),
-                    'E-mail : ' . ($b['email'] ?? ''),
-                ]);
-                rdv_mail_utf8($cfg['contact_email'], '[EDAME] Annulation RDV — ' . ($b['slot_id'] ?? ''), $adminBody, (string) ($b['email'] ?? $cfg['contact_email']));
+                rdv_notify_cancellation($result['booking'], 'famille');
             }
         } else {
             $message = 'Rendez-vous introuvable.';

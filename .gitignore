@@ -29,4 +29,9 @@ public/_contact-journal/
 # Données runtime RDV (serveur)
 public/api/data/bookings.json
 public/api/data/rate-limit.json
+public/api/data/admin-auth.php
+public/api/data/admin-attempts.json
+public/api/data/blocked.lock
+public/api/data/sessions/
+public/api/data/*.tmp
 staging-deploy/
