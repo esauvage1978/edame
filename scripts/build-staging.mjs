@@ -46,6 +46,12 @@ if (existsSync(htaccessPath)) {
     '<IfModule mod_headers.c>\n',
     '<IfModule mod_headers.c>\n  # Préproduction : ne pas indexer\n  Header always set X-Robots-Tag "noindex, nofollow"\n'
   );
+  if (!/ErrorDocument\s+404\s+\/404\.html/.test(ht)) {
+    ht = ht.replace(
+      'Options -Indexes +FollowSymLinks\n',
+      'Options -Indexes +FollowSymLinks\n\n# Page 404 personnalisée (préserve le code HTTP 404)\nErrorDocument 404 /404.html\n'
+    );
+  }
   writeFileSync(htaccessPath, ht, 'utf8');
 }
 
@@ -77,7 +83,7 @@ writeFileSync(
     '   adresse de secours : /api/rdv-admin.php. Si le .htaccess du serveur n’est pas remplacé, y ajouter',
     '   dans le bloc RewriteEngine, avant les autres règles de slash : RewriteRule ^admin/?$ /api/rdv-admin.php [L]',
     '4. Vérifier droits écriture sur api/data/ (le sous-dossier api/data/sessions/ est créé automatiquement, droits 700).',
-    '5. .htaccess préproduction inclus : HTTPS vers %{HTTP_HOST}, pas de règle www, X-Robots-Tag noindex (réglages de l’hébergeur repris).',
+    '5. .htaccess préproduction inclus : HTTPS vers %{HTTP_HOST}, pas de règle www, X-Robots-Tag noindex (réglages de l’hébergeur repris), ErrorDocument 404 /404.html.',
     '6. Nouveautés : blocage de créneaux/journées/périodes pris en compte par api/rdv-slots.php et api/rdv-book.php ;',
     '   correctif : un créneau annulé redevient réservable ; lien « Rendez-vous » retiré du menu principal (le bouton « Prendre rendez-vous » reste).',
     '',

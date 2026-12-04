@@ -8,6 +8,9 @@ AddDefaultCharset UTF-8
 # Pas de listing des dossiers
 Options -Indexes +FollowSymLinks
 
+# Page 404 personnalisée (préserve le code HTTP 404)
+ErrorDocument 404 /404.html
+
 # Types MIME utiles
 <IfModule mod_mime.c>
   AddType application/xml .xml

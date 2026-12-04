@@ -33,12 +33,6 @@ const posts = (await getCollection('blog')).sort(
             ))}
           </div>
         )}
-        <aside class="blog-also card" aria-label="À lire aussi">
-          <p class="blog-also-kicker">À lire aussi</p>
-          <h2 class="h-card">Éducatrice spécialisée en libéral : son rôle et quand la consulter</h2>
-          <p class="blog-also-text">Que fait une éducatrice spécialisée en libéral pour un enfant TDAH ou TND et sa famille ? Son rôle, les signes qui doivent amener à consulter, et le déroulé d’un premier contact.</p>
-          <a href="/blog/educatrice-specialisee-liberale/" class="blog-also-link">Lire l'article <span aria-hidden="true">→</span></a>
-        </aside>
       </div>
     </section>
 
@@ -55,29 +49,6 @@ const posts = (await getCollection('blog')).sort(
   }
   .blog-list-wrap { max-width: 1200px; }
   .blog-list-grid { display: grid; gap: 22px; }
-  .blog-also { margin-top: 28px; padding: 22px 20px; }
-  .blog-also-kicker {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-teal-700);
-    margin-bottom: 8px;
-  }
-  .blog-also-text { margin-top: 10px; font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--color-ink-strong); }
-  .blog-also-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 14px;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 15px;
-    color: var(--color-teal-900);
-    text-decoration: none;
-  }
-  .blog-also-link:hover { text-decoration: underline; }
   @media (min-width: 768px) {
     .blog-list-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   }
@@ -93,8 +64,5 @@ const posts = (await getCollection('blog')).sort(
       transform: rotate(24deg);
     }
     .blog-list-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .blog-also { margin-top: 40px; padding: 28px 32px; }
-    .blog-also-text { font-size: 18px; }
-    .blog-also-link { font-size: 17px; }
   }
 </style>
