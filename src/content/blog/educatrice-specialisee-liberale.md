@@ -45,7 +45,7 @@ faqSchema:
   - question: "Où intervient EDAME ?"
     answer: "Autour de Lille, Dunkerque et Armentières, et dans les communes voisines selon faisabilité. Les séances ont lieu au domicile de la famille, ou en extérieur quand cela sert les objectifs, et le jeune peut être récupéré à son établissement scolaire."
   - question: "Combien coûte un accompagnement par une éducatrice spécialisée chez EDAME ?"
-    answer: "L'entretien téléphonique de 15 minutes est gratuit. Le premier rendez-vous est facturé 36 €. Le tarif du suivi est communiqué après le temps d'observation et formalisé dans un contrat de prestation."
+    answer: "L'entretien téléphonique de 15 minutes est gratuit. Le premier rendez-vous est facturé 38 €. Le tarif du suivi est communiqué après le temps d'observation et formalisé dans un contrat de prestation."
   - question: "Comment prendre contact ?"
     answer: "Les responsables légaux ou le médecin psychiatre peuvent appeler directement le 06 79 92 74 53 ou laisser un message via le formulaire de contact. Delphine Leduc rappelle pour un entretien gratuit de 15 minutes."
 ---
@@ -155,7 +155,7 @@ EDAME accompagne les enfants **à partir de 6 ans**, autour de **Lille, Dunkerqu
 
 1. **Vous appelez** le 06 79 92 74 53 ou laissez un message via le [formulaire de contact](/contact/) : je vous rappelle. Les parents comme le médecin psychiatre peuvent faire la démarche.
 2. **Un entretien téléphonique gratuit de 15 minutes** (ou des échanges par courriel) permet de valider la demande (secteur, besoin) ou de vous orienter. Le livret d’accueil vous est ensuite envoyé par mail.
-3. **Un premier rendez-vous, facturé 36 €**, permet de rencontrer la famille, de cibler la problématique et de fixer un temps d’observation.
+3. **Un premier rendez-vous, facturé 38 €**, permet de rencontrer la famille, de cibler la problématique et de fixer un temps d’observation.
 4. **Un temps d’observation de 1 à 3 séances d’une heure** permet de définir les objectifs, la durée et la fréquence du suivi (6 mois ou 1 an, renouvelable une fois), ainsi que son coût.
 5. **Un contrat de prestation** vous est proposé à la signature, après lecture.
 
@@ -193,7 +193,7 @@ Les séances durent ensuite entre 1 h et 3 h, en individuel ou en famille, au do
 
 <details>
   <summary>Combien coûte un accompagnement par une éducatrice spécialisée chez EDAME ?</summary>
-  <p>L'entretien téléphonique de 15 minutes est gratuit. Le premier rendez-vous est facturé 36 €. Le tarif du suivi est communiqué après le temps d'observation et formalisé dans un contrat de prestation.</p>
+  <p>L'entretien téléphonique de 15 minutes est gratuit. Le premier rendez-vous est facturé 38 €. Le tarif du suivi est communiqué après le temps d'observation et formalisé dans un contrat de prestation.</p>
 </details>
 
 <details>
