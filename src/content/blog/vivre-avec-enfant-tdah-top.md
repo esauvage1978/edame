@@ -1,9 +1,9 @@
 ---
-title: "Vivre avec son enfant TDAH-TOP"
+title: "Vivre avec un enfant TDAH-TOP : guide pour les parents"
 headline: "Vivre avec son enfant TDAH-TOP : guide pour les parents (2026)"
-description: "Être parent d'un enfant TDAH ou TOP : comprendre le quotidien, se sentir moins seul et découvrir des outils concrets pour garder le cap sans culpabilité."
+description: "Enfant TDAH et TOP (trouble oppositionnel avec provocation) : comprendre le quotidien, gérer les crises, se sentir moins seul et trouver des outils concrets sans culpabiliser."
 pubDate: 2026-05-19
-updatedDate: 2026-05-19
+updatedDate: 2026-12-04
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/vivre-avec-enfant-tdah-top.jpg
 heroImageAlt: "Une mère et son fils adolescent en conversation, dans un moment d'échange"
@@ -20,6 +20,8 @@ tags:
   - parentalité difficile
   - éducatrice spécialisée
 relatedLinks:
+  - href: /blog/educatrice-specialisee-liberale/
+    label: "Éducatrice spécialisée en libéral : son rôle et quand la consulter"
   - href: /blog/psychoeducation-tdah-enfant/
     label: "Psychoéducation TDAH : comprendre pour mieux accompagner votre enfant"
   - href: /mes-services/
@@ -33,6 +35,8 @@ breadcrumbSchema: true
 personSchema: false
 localBusinessSchema: false
 faqSchema:
+  - question: "Quelle différence entre TDAH et TOP ?"
+    answer: "Le TDAH est un trouble de l'attention avec ou sans hyperactivité et impulsivité ; le TOP (trouble oppositionnel avec provocation) se manifeste par une opposition durable, des colères et un refus de l'autorité. Les deux peuvent exister chez un même enfant, d'où l'expression « TDAH-TOP ». Seul un professionnel de santé peut poser un diagnostic : cet article n'en remplace pas."
   - question: "Est-ce normal de me sentir épuisé(e) en tant que parent d'un enfant TDAH-TOP ?"
     answer: "Oui. L'intensité du quotidien, les crises et le regard des autres peuvent épuiser très vite. Ce n'est pas un signe de faiblesse : c'est souvent le signal qu'un soutien — proche ou professionnel — devient nécessaire pour vous et pour votre enfant."
   - question: "Comment réagir quand mon enfant dit non à tout ?"
@@ -48,6 +52,8 @@ faqSchema:
 Une soirée qui devient une nuit blanche, un « non » qui déclenche une tornade émotionnelle, un quotidien vécu comme un manège à sensations fortes sans répit… **Si vous élevez un enfant TDAH ou avec un trouble oppositionnel avec provocation (TOP)**, vous connaissez probablement cette fatigue, cette culpabilité et ce sentiment d'être jugé(e).
 
 Cet article ne remplace pas un diagnostic ni un suivi médical. Il propose une lecture **humaine et concrète** du vécu parental et de celui de l'enfant, avec des pistes pour constituer une **caisse à outils** adaptée — modulable, réparable, unique à chaque famille.
+
+Vous cherchez comment **vivre au quotidien avec un enfant TDAH et TOP** ? Le **TDAH** est un trouble de l'attention avec ou sans hyperactivité et impulsivité ; le **TOP** désigne une opposition durable (colères, refus de l'autorité). Quand les deux se cumulent, on parle souvent de « TDAH-TOP » : seul un professionnel de santé peut poser ce diagnostic.
 
 <div class="toc">
 

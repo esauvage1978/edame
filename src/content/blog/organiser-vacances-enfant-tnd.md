@@ -21,6 +21,8 @@ tags:
   - guidance parentale
   - éducatrice spécialisée
 relatedLinks:
+  - href: /blog/educatrice-specialisee-liberale/
+    label: "Éducatrice spécialisée en libéral : son rôle et quand la consulter"
   - href: /blog/preparer-rentree-des-classes-enfant/
     label: "Rentrée des classes : accompagner son enfant avant le jour J"
   - href: /blog/psychoeducation-tdah-enfant/

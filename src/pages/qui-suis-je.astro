@@ -12,8 +12,8 @@ const heroPreload = await getHeroAvifPreload(heroQuiSuisJe);
 ---
 
 <BaseLayout
-  title={`Qui suis-je ? | ${siteConfig.name}`}
-  description={`${siteConfig.founderName}, éducatrice spécialisée diplômée HEH Tournai 2014, fondatrice d'EDAME (${siteConfig.projectSince}). l'Éduc À la Maison et à l'École.`}
+  title="Delphine Leduc, éducatrice spécialisée libérale à Lille | EDAME"
+  description={`Qui est Delphine Leduc (${siteConfig.founderName}) ? Éducatrice spécialisée diplômée HEH Tournai 2014, fondatrice d'EDAME (${siteConfig.projectSince}), en libéral à Lille, Dunkerque et Armentières.`}
   preloadImageSrcset={heroPreload.srcset}
   preloadImageSizes={heroPreload.sizes}
   preloadImageType={heroPreload.type}
@@ -26,9 +26,9 @@ const heroPreload = await getHeroAvifPreload(heroQuiSuisJe);
         <div class="absolute inset-0 bg-eerie/50"></div>
       </div>
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Qui suis-je ?</h1>
+        <h1 class="text-4xl sm:text-5xl font-bold text-white">Qui suis-je ? Delphine Leduc, éducatrice spécialisée</h1>
         <p class="mt-4 text-xl text-white max-w-2xl">
-          {siteConfig.founderName} — {siteConfig.tagline}
+          Delphine Leduc ({siteConfig.founderName}) — {siteConfig.tagline}
         </p>
       </div>
     </section>

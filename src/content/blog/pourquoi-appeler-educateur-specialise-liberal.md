@@ -1,9 +1,9 @@
 ---
-title: "Pourquoi appeler un éducateur spécialisé en libéral ?"
+title: "Éducateur spécialisé en libéral : pourquoi l'appeler ?"
 headline: "Éducateur spécialisé en libéral : pourquoi l'appeler, et dans quels cas ? (2026)"
 description: "Pourquoi faire appel à un éducateur spécialisé à domicile ? Rôle, situations fréquentes, organisation des séances, critères pour le choisir et ce qu'il fait concrètement pour la famille."
 pubDate: 2026-07-16
-updatedDate: 2026-07-16
+updatedDate: 2026-12-04
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/educateur-specialise-liberal.jpg
 heroImageAlt: "Une éducatrice accompagne un enfant à son bureau, dans un moment de soutien calme et bienveillant à la maison"
@@ -20,6 +20,8 @@ tags:
   - difficultés scolaires
   - EDAME
 relatedLinks:
+  - href: /blog/educatrice-specialisee-liberale/
+    label: "Éducatrice spécialisée en libéral : son rôle et quand la consulter"
   - href: /mes-services/
     label: Découvrir l'accompagnement EDAME (à domicile et à l'école)
   - href: /blog/psychoeducation-tdah-enfant/
