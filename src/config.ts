@@ -39,6 +39,16 @@ export const siteConfig = {
     source: 'edame-fr',
   },
 
+  /** Prise de rendez-vous en ligne (PHP sur IONOS) */
+  rendezVous: {
+    slotsPath: '/api/rdv-slots.php',
+    bookPath: '/api/rdv-book.php',
+    /** Premier rendez-vous à domicile — règlement sur place */
+    firstAppointmentPriceEur: 38,
+    minDaysAhead: 7,
+    weeksAhead: 8,
+  },
+
   legal: {
     status: 'Micro-entreprise',
     // TODO: remplacer par le SIRET à 14 chiffres dès qu’il est connu (valeur actuelle = SIREN à 9 chiffres, comme en ligne).

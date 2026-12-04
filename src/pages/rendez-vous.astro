@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+
+const rdv = siteConfig.rendezVous;
+const inputClass =
+  'w-full px-4 py-3 rounded-lg border border-sand bg-cream focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition-all';
+---
+
+<BaseLayout
+  title={`Prendre rendez-vous | ${siteConfig.name}`}
+  description={`Réservez un premier rendez-vous à domicile avec EDAME (${rdv.firstAppointmentPriceEur} € sur place). Créneaux en ligne pour les nouveaux bénéficiaires — Lille, Dunkerque, Armentières.`}
+>
+  <Header />
+  <main>
+    <section class="relative py-16 lg:py-24 overflow-hidden bg-sage-dark">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl sm:text-5xl font-bold text-white">Prendre rendez-vous</h1>
+        <p class="mt-4 text-xl text-white max-w-3xl leading-relaxed">
+          Réservation en ligne réservée aux <strong>nouveaux bénéficiaires</strong> : premier rendez-vous à votre
+          domicile, créneaux de <strong>1 h 30</strong>, tarif <strong>{rdv.firstAppointmentPriceEur}&nbsp;€ TTC</strong>{' '}
+          réglé <strong>sur place</strong> (aucun paiement en ligne).
+        </p>
+      </div>
+    </section>
+
+    <section class="py-12 lg:py-20 bg-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-5 gap-10 lg:gap-12">
+          <aside class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-xl border border-sand">
+              <h2 class="text-xl font-bold text-eerie">Créneaux proposés</h2>
+              <ul class="mt-4 space-y-2 text-eerie text-[17px] leading-relaxed list-disc pl-5">
+                <li>Lundi 9h00 – 10h30</li>
+                <li>Mardi 18h00 – 19h30</li>
+                <li>Vendredi 9h00 – 10h30</li>
+                <li>Premier samedi de chaque mois 9h00 – 10h30</li>
+              </ul>
+              <p class="mt-4 text-sm text-eerie/80 leading-relaxed">
+                Heure de Paris. Les créneaux sont proposés à partir de <strong>J+{rdv.minDaysAhead}</strong> et sur
+                environ <strong>{rdv.weeksAhead} semaines</strong>.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-sand bg-edame-light/15 p-6">
+              <h2 class="text-lg font-bold text-eerie">Déjà suivi par EDAME ?</h2>
+              <p class="mt-2 text-eerie leading-relaxed">
+                Cette page est uniquement pour un <strong>premier rendez-vous</strong>. Pour la suite de
+                l’accompagnement, utilisez le{' '}
+                <a href="/contact/" class="text-sage-dark font-semibold underline hover:no-underline">formulaire de contact</a>.
+              </p>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-3 bg-white rounded-2xl p-6 lg:p-10 shadow-xl border border-sand">
+            <p id="rdv-status" class="hidden rounded-lg px-4 py-3 text-sm font-medium mb-6" role="status" aria-live="polite"></p>
+
+            <div id="rdv-loading" class="text-eerie py-8 text-center">Chargement des créneaux disponibles…</div>
+            <div id="rdv-app" class="hidden space-y-8" data-loaded="0">
+              <fieldset>
+                <legend class="text-lg font-bold text-eerie mb-3">Choisir un créneau</legend>
+                <p id="rdv-slots-empty" class="hidden text-eerie mb-4">
+                  Aucun créneau disponible pour le moment. Vous pouvez{' '}
+                  <a href="/contact/" class="text-sage-dark font-semibold underline">nous écrire</a>.
+                </p>
+                <div id="rdv-slots" class="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Créneaux disponibles"></div>
+              </fieldset>
+
+              <form id="rdv-form" method="POST" action={rdv.bookPath} class="relative space-y-5" novalidate>
+                <input type="hidden" name="slot_id" id="rdv-slot-id" value="" />
+                <input type="hidden" name="form_started_at" id="rdv-form-started" value="" />
+
+                <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label for="rdv-website">Site web</label>
+                  <input type="text" name="website" id="rdv-website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="flex items-start gap-3 rounded-lg border-2 border-edame-green/40 bg-cream/80 p-4">
+                  <input
+                    type="checkbox"
+                    id="nouveau_beneficiaire"
+                    name="nouveau_beneficiaire"
+                    value="1"
+                    required
+                    class="mt-0.5 h-5 w-5 shrink-0 rounded border-sand text-sage focus:ring-2 focus:ring-sage/30"
+                  />
+                  <label for="nouveau_beneficiaire" class="text-sm text-eerie leading-relaxed cursor-pointer font-medium">
+                    Je confirme qu’il s’agit d’un <strong>premier rendez-vous pour un nouveau bénéficiaire</strong>{' '}
+                    <span class="text-sage font-medium">(obligatoire)</span>
+                  </label>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="parent_prenom" class="block text-sm font-medium text-eerie mb-2">Prénom du parent / demandeur</label>
+                    <input type="text" id="parent_prenom" name="parent_prenom" required autocomplete="given-name" class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="parent_nom" class="block text-sm font-medium text-eerie mb-2">Nom du parent / demandeur</label>
+                    <input type="text" id="parent_nom" name="parent_nom" required autocomplete="family-name" class={inputClass} />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="enfant_prenom" class="block text-sm font-medium text-eerie mb-2">Prénom de l’enfant / bénéficiaire</label>
+                    <input type="text" id="enfant_prenom" name="enfant_prenom" required class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="enfant_age" class="block text-sm font-medium text-eerie mb-2">Âge de l’enfant / bénéficiaire</label>
+                    <input
+                      type="text"
+                      id="enfant_age"
+                      name="enfant_age"
+                      required
+                      inputmode="numeric"
+                      class={inputClass}
+                      placeholder="Ex. 8 ans"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="telephone" class="block text-sm font-medium text-eerie mb-2">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" required autocomplete="tel" class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-eerie mb-2">E-mail</label>
+                    <input type="email" id="email" name="email" required autocomplete="email" class={inputClass} />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="adresse_domicile" class="block text-sm font-medium text-eerie mb-2">Adresse du domicile (lieu du rendez-vous)</label>
+                  <textarea
+                    id="adresse_domicile"
+                    name="adresse_domicile"
+                    rows="2"
+                    required
+                    autocomplete="street-address"
+                    class={`${inputClass} resize-none`}
+                    placeholder="Numéro, rue, code postal, ville"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="motif" class="block text-sm font-medium text-eerie mb-2">Motif du premier rendez-vous (court)</label>
+                  <textarea id="motif" name="motif" rows="3" required maxlength="500" class={`${inputClass} resize-none`} placeholder="Quelques lignes sur la situation…"></textarea>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-lg border border-sand bg-cream/80 p-4">
+                  <input
+                    type="checkbox"
+                    id="rgpd_consent"
+                    name="rgpd_consent"
+                    value="1"
+                    required
+                    class="mt-0.5 h-5 w-5 shrink-0 rounded border-sand text-sage focus:ring-2 focus:ring-sage/30"
+                  />
+                  <label for="rgpd_consent" class="text-sm text-eerie leading-relaxed cursor-pointer">
+                    J’accepte que mes données soient traitées pour cette prise de rendez-vous, conformément à la{' '}
+                    <a href="/politique-confidentialite/" class="text-sage font-semibold underline hover:no-underline">politique de confidentialité</a>.{' '}
+                    <span class="text-sage font-medium">(obligatoire)</span>
+                  </label>
+                </div>
+
+                <p class="text-sm text-eerie leading-relaxed rounded-lg bg-sand/60 p-4">
+                  <strong>Tarif :</strong> {rdv.firstAppointmentPriceEur}&nbsp;€ TTC pour ce premier rendez-vous, à régler
+                  <strong> sur place</strong> le jour du rendez-vous. Aucun paiement en ligne n’est demandé.
+                </p>
+
+                <button
+                  type="submit"
+                  id="rdv-submit"
+                  disabled
+                  class="w-full py-4 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Confirmer la réservation
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <script define:vars={{ slotsPath: rdv.slotsPath, bookPath: rdv.bookPath }}>
+    (function () {
+      const loadingEl = document.getElementById('rdv-loading');
+      const appEl = document.getElementById('rdv-app');
+      const slotsEl = document.getElementById('rdv-slots');
+      const emptyEl = document.getElementById('rdv-slots-empty');
+      const slotInput = document.getElementById('rdv-slot-id');
+      const form = document.getElementById('rdv-form');
+      const submitBtn = document.getElementById('rdv-submit');
+      const statusEl = document.getElementById('rdv-status');
+      const startedEl = document.getElementById('rdv-form-started');
+
+      if (!loadingEl || !appEl || !slotsEl || !form || !slotInput || !submitBtn || !statusEl || !startedEl) return;
+
+      startedEl.value = String(Math.floor(Date.now() / 1000));
+
+      const slotBtnClass =
+        'rdv-slot-btn text-left px-4 py-3 rounded-xl border border-sand bg-cream hover:border-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 transition-colors';
+      const slotBtnSelected = 'ring-2 ring-sage-dark border-sage-dark bg-white';
+
+      function showStatus(kind, text) {
+        statusEl.textContent = text;
+        statusEl.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-edame-light/20', 'text-eerie', 'border-sand');
+        if (kind === 'error') {
+          statusEl.classList.add('border', 'bg-red-50', 'text-red-800', 'border-red-200');
+        } else {
+          statusEl.classList.add('border', 'bg-edame-light/20', 'text-eerie', 'border-sand');
+        }
+      }
+
+      function formatSlotLabel(slot) {
+        const d = new Date(slot.start_iso);
+        const datePart = d.toLocaleDateString('fr-FR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+        return datePart.charAt(0).toUpperCase() + datePart.slice(1) + ' — ' + slot.start + ' – ' + slot.end;
+      }
+
+      function selectSlot(id) {
+        slotInput.value = id;
+        submitBtn.disabled = !id;
+        slotsEl.querySelectorAll('.rdv-slot-btn').forEach((btn) => {
+          btn.classList.toggle(slotBtnSelected, btn.getAttribute('data-slot-id') === id);
+          btn.setAttribute('aria-checked', btn.getAttribute('data-slot-id') === id ? 'true' : 'false');
+        });
+      }
+
+      async function loadSlots() {
+        slotsEl.innerHTML = '';
+        emptyEl?.classList.add('hidden');
+        try {
+          const res = await fetch(slotsPath, { headers: { Accept: 'application/json' } });
+          const data = await res.json();
+          if (!data.ok || !Array.isArray(data.slots)) throw new Error('slots');
+
+          loadingEl.classList.add('hidden');
+          appEl.classList.remove('hidden');
+
+          if (data.slots.length === 0) {
+            emptyEl?.classList.remove('hidden');
+            submitBtn.disabled = true;
+            return;
+          }
+
+          data.slots.forEach((slot) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = slotBtnClass;
+            btn.setAttribute('data-slot-id', slot.id);
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', 'false');
+            btn.innerHTML =
+              '<span class="block font-semibold text-eerie text-sm">' +
+              formatSlotLabel(slot) +
+              '</span><span class="block text-xs text-eerie/70 mt-1">À domicile · 1 h 30</span>';
+            btn.addEventListener('click', () => selectSlot(slot.id));
+            slotsEl.appendChild(btn);
+          });
+        } catch {
+          loadingEl.textContent = 'Impossible de charger les créneaux. Réessayez plus tard ou contactez EDAME.';
+        }
+      }
+
+      const errorMessages = {
+        not_new_beneficiary: 'La réservation en ligne est réservée aux nouveaux bénéficiaires (case à cocher obligatoire).',
+        rgpd_required: 'Veuillez accepter la politique de confidentialité.',
+        invalid_slot: 'Créneau invalide. Choisissez un autre créneau.',
+        slot_taken: 'Ce créneau vient d’être réservé. Merci d’en choisir un autre.',
+        slot_unavailable: 'Ce créneau n’est plus disponible.',
+        too_fast: 'Merci de prendre le temps de compléter le formulaire avant d’envoyer.',
+        rate_limit: 'Trop de tentatives depuis votre connexion. Réessayez plus tard ou contactez EDAME.',
+        missing_field: 'Merci de remplir tous les champs obligatoires.',
+        invalid_email: 'Adresse e-mail invalide.',
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!slotInput.value) {
+          showStatus('error', 'Veuillez sélectionner un créneau.');
+          return;
+        }
+        const fd = new FormData(form);
+        const original = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours…';
+        statusEl.classList.add('hidden');
+
+        try {
+          const res = await fetch(bookPath, { method: 'POST', body: fd });
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok || result.ok !== true) {
+            const msg = errorMessages[result.error] || 'La réservation a échoué. Réessayez ou contactez EDAME.';
+            throw new Error(msg);
+          }
+          showStatus('ok', result.message || 'Rendez-vous confirmé.');
+          form.reset();
+          startedEl.value = String(Math.floor(Date.now() / 1000));
+          slotInput.value = '';
+          await loadSlotsRefresh();
+        } catch (err) {
+          showStatus('error', err.message || 'Erreur.');
+          submitBtn.disabled = !slotInput.value;
+        } finally {
+          submitBtn.textContent = original;
+        }
+      });
+
+      async function loadSlotsRefresh() {
+        slotsEl.innerHTML = '';
+        loadingEl.classList.remove('hidden');
+        loadingEl.textContent = 'Mise à jour des créneaux…';
+        appEl.classList.add('hidden');
+        emptyEl?.classList.add('hidden');
+        await loadSlots();
+      }
+
+      loadSlots();
+    })();
+  </script>
+</BaseLayout>

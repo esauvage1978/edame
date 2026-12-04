@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 contact-journal/
 public/_contact-journal/
+
+# Données runtime RDV (serveur)
+public/api/data/bookings.json
+public/api/data/rate-limit.json

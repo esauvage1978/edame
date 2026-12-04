@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
+
+const rdvPrice = siteConfig.rendezVous.firstAppointmentPriceEur;
 import HeroImage from '../components/HeroImage.astro';
 import heroMesServices from '../assets/heroes/hero-mes-services.jpg';
 import { getHeroAvifPreload } from '../utils/hero';
@@ -81,7 +83,8 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
               Un <strong>entretien téléphonique gratuit (15 minutes)</strong>, ou des <strong>échanges par courriel</strong>, permettent de valider la demande d'accompagnement (secteur, besoin) ou d'orienter. Le <strong>livret d'accueil</strong> est envoyé par mail après cet échange.
             </li>
             <li>
-              Un <strong>premier rendez-vous</strong> est proposé, <strong>facturé 36&nbsp;€</strong> : rencontrer la famille, cibler la problématique et déterminer un temps d'observation.
+              Un <strong>premier rendez-vous</strong> à domicile (1 h 30) est proposé, <strong>facturé {rdvPrice}&nbsp;€ TTC</strong> sur place : rencontrer la famille, cibler la problématique et déterminer un temps d'observation. Les <strong>nouveaux bénéficiaires</strong> peuvent le réserver sur la page{' '}
+              <a href="/rendez-vous/" class="text-sage font-semibold underline hover:no-underline">Prendre rendez-vous</a>.
             </li>
             <li>
               Un <strong>temps d'observation</strong> de <strong>1 à 3 séances d'une heure</strong> permet de définir les objectifs, la durée et la fréquence du suivi (<strong>6 mois ou 1 an</strong>, renouvelable <strong>une fois</strong>), ainsi que le <strong>coût du suivi</strong> et les modalités de facturation.
@@ -153,9 +156,14 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
           <p class="mt-3 text-eerie leading-relaxed">
             <strong>Tarifs du suivi :</strong> communiqués après le temps d'observation et formalisés dans le contrat de prestation. Pour toute précision, <a href="/contact/" class="text-sage font-semibold underline hover:no-underline">contactez EDAME</a>.
           </p>
-          <a href="/contact/" class="inline-flex items-center mt-6 px-6 py-3 bg-sage-dark text-white font-semibold rounded-full hover:bg-sage transition-colors">
-            Formulaire de contact
-          </a>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/rendez-vous/" class="inline-flex items-center px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors">
+              Prendre rendez-vous
+            </a>
+            <a href="/contact/" class="inline-flex items-center px-6 py-3 bg-sage-dark text-white font-semibold rounded-full hover:bg-sage transition-colors">
+              Formulaire de contact
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -163,9 +171,14 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
     <section class="py-16 bg-sage-dark">
       <div class="max-w-4xl mx-auto px-4 text-center">
         <h2 class="text-2xl font-bold text-white">Une question sur le déroulement ?</h2>
-        <a href="/contact/" class="inline-flex items-center mt-6 px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors">
-          Nous contacter
-        </a>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <a href="/rendez-vous/" class="inline-flex items-center px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors">
+            Prendre rendez-vous
+          </a>
+          <a href="/contact/" class="inline-flex items-center px-6 py-3 bg-white text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors">
+            Nous contacter
+          </a>
+        </div>
       </div>
     </section>
   </main>
