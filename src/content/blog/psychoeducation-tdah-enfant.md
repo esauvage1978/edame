@@ -5,9 +5,8 @@ description: "Qu'est-ce que la psychoéducation face au TDAH ? Pourquoi c'est la
 pubDate: 2026-06-16
 updatedDate: 2026-06-16
 author: "Leduc Delphine"
-heroImage: ../../assets/blog/psychoeducation-tdah-enfant.jpg
-heroImageAlt: "Un père et son fils lisent ensemble un livre, dans un moment de partage et d'apprentissage"
-imageCredit: "Photo : Pavel Danilyuk / Pexels (licence libre)"
+heroImage: ../../assets/blog/psychoeducation-tdah-enfant.webp
+heroImageAlt: "Illustration : une éducatrice explique le fonctionnement de l'attention à un enfant et sa mère, avec des supports visuels ludiques (pictogrammes et métaphore des lunettes)"
 categories:
   - Parentalité
   - TDAH

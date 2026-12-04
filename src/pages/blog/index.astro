@@ -4,9 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { siteConfig } from '../../config';
 import InnerPageHero from '../../components/InnerPageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ResaBlock from '../../components/ResaBlock.astro';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
@@ -21,24 +21,80 @@ const posts = (await getCollection('blog')).sort(
   <main>
     <InnerPageHero title="Blog" lead="Comprendre, se sentir moins seul et trouver des pistes concrètes pour accompagner votre enfant au quotidien." />
 
-    <section class="py-12 lg:py-16 bg-surface">
-      <div class="wrap max-w-[1200px]">
+    <section class="blog-list" aria-label="Articles du blog">
+      <img src="/images/refonte/plantes/plante-pousse-petite.webp" alt="" width="80" height="70" loading="lazy" class="blog-list-plant" aria-hidden="true" />
+      <div class="wrap blog-list-wrap">
         {posts.length === 0 ? (
-          <p class="text-center text-eerie text-lg">De nouveaux articles arrivent bientôt.</p>
+          <p class="t-lead text-center">De nouveaux articles arrivent bientôt.</p>
         ) : (
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="blog-list-grid">
             {posts.map((post) => (
               <BlogCard post={post} />
             ))}
           </div>
         )}
-        <p class="mt-12 text-center text-eerie text-lg">
-          À lire aussi :
-          <a href="/blog/educatrice-specialisee-liberale/" class="text-sage-dark font-semibold underline hover:no-underline">Éducatrice spécialisée en libéral : son rôle et quand la consulter</a>
-        </p>
+        <aside class="blog-also card" aria-label="À lire aussi">
+          <p class="blog-also-kicker">À lire aussi</p>
+          <h2 class="h-card">Éducatrice spécialisée en libéral : son rôle et quand la consulter</h2>
+          <p class="blog-also-text">Que fait une éducatrice spécialisée en libéral pour un enfant TDAH ou TND et sa famille ? Son rôle, les signes qui doivent amener à consulter, et le déroulé d’un premier contact.</p>
+          <a href="/blog/educatrice-specialisee-liberale/" class="blog-also-link">Lire l'article <span aria-hidden="true">→</span></a>
+        </aside>
       </div>
     </section>
+
+    <ResaBlock />
     <CtaBand />
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .blog-list { position: relative; padding: 36px 0 12px; background: #fff; overflow: hidden; }
+  .blog-list-plant {
+    display: none;
+  }
+  .blog-list-wrap { max-width: 1200px; }
+  .blog-list-grid { display: grid; gap: 22px; }
+  .blog-also { margin-top: 28px; padding: 22px 20px; }
+  .blog-also-kicker {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-teal-700);
+    margin-bottom: 8px;
+  }
+  .blog-also-text { margin-top: 10px; font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--color-ink-strong); }
+  .blog-also-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--color-teal-900);
+    text-decoration: none;
+  }
+  .blog-also-link:hover { text-decoration: underline; }
+  @media (min-width: 768px) {
+    .blog-list-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .blog-list { padding: 56px 0 20px; }
+    .blog-list-plant {
+      display: block;
+      position: absolute;
+      right: 8%;
+      top: 8px;
+      width: 62px;
+      height: auto;
+      transform: rotate(24deg);
+    }
+    .blog-list-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .blog-also { margin-top: 40px; padding: 28px 32px; }
+    .blog-also-text { font-size: 18px; }
+    .blog-also-link { font-size: 17px; }
+  }
+</style>

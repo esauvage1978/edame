@@ -5,9 +5,8 @@ description: "Enfant TDAH et TOP (trouble oppositionnel avec provocation) : comp
 pubDate: 2026-05-19
 updatedDate: 2026-12-04
 author: "Leduc Delphine"
-heroImage: ../../assets/blog/vivre-avec-enfant-tdah-top.jpg
-heroImageAlt: "Une mère et son fils adolescent en conversation, dans un moment d'échange"
-imageCredit: "Photo : Kindel Media / Pexels (licence libre)"
+heroImage: ../../assets/blog/vivre-avec-enfant-tdah-top.webp
+heroImageAlt: "Illustration : après un moment difficile, une mère et son enfant se reconnectent dans un coin calme, avec un minuteur et une échelle d'humeur, soutenus par l'éducatrice"
 categories:
   - Parentalité
   - TDAH

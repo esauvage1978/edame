@@ -58,16 +58,8 @@ if (existsSync(stage)) {
 mkdirSync(stage, { recursive: true });
 cpSync(dist, join(stage, 'dist'), { recursive: true });
 
-// Fichier d'authentification de l'administration (hash uniquement, jamais le mot de passe en clair) :
-// livré à côté de dist/ pour ne pas écraser api/data du serveur ; à copier dans api/data/admin-auth.php.
-const adminAuthSrc = process.env.ADMIN_AUTH_FILE ?? '/home/box/secrets/edame-admin-staging-auth.php';
+// Ne pas livrer admin-auth.php : le serveur a déjà le sien (api/data/admin-auth.php), à ne pas écraser.
 const archiveFiles = ['dist', 'README-DEPLOY.txt'];
-if (existsSync(adminAuthSrc)) {
-  cpSync(adminAuthSrc, join(stage, 'admin-auth.php'));
-  archiveFiles.push('admin-auth.php');
-} else {
-  console.warn('ADMIN_AUTH_FILE introuvable : archive sans admin-auth.php (voir scripts/make-admin-auth.php)');
-}
 
 writeFileSync(
   join(stage, 'README-DEPLOY.txt'),
@@ -78,10 +70,9 @@ writeFileSync(
     '   GARDER sur le serveur, sans les écraser : api/data/ (bookings.json, blocked.json, rate-limit.json…, droits 755/644)',
     '   et le rdv-config.php d’origine du serveur (secret cancel_hmac_secret, public_site_url).',
     '   Ne pas extraire dist/api/data/blocked.json par-dessus celui du serveur.',
-    '2. ADMINISTRATION : copier admin-auth.php (à côté de ce README, dans l’archive) vers api/data/admin-auth.php',
-    '   (droits 644). Il ne contient que le hash du mot de passe. Aucune modification de rdv-config.php n’est nécessaire :',
-    '   la clé facultative \'admin_password_hash\' de rdv-config.php, si elle existe, est prioritaire sur ce fichier.',
-    '   Le mot de passe en clair n’est PAS dans l’archive (transmis séparément par Emmanuel).',
+    '2. ADMINISTRATION : cette archive ne contient PAS admin-auth.php. Le serveur a déjà le sien',
+    '   (api/data/admin-auth.php) : ne pas l’écraser. La clé facultative \'admin_password_hash\' de rdv-config.php,',
+    '   si elle existe, reste prioritaire sur ce fichier.',
     '3. L’administration est accessible à https://edame.manuso.fr/admin/ (réécriture dans le .htaccess livré) ;',
     '   adresse de secours : /api/rdv-admin.php. Si le .htaccess du serveur n’est pas remplacé, y ajouter',
     '   dans le bloc RewriteEngine, avant les autres règles de slash : RewriteRule ^admin/?$ /api/rdv-admin.php [L]',
