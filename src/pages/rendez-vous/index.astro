@@ -170,8 +170,8 @@ const fieldClass = 'edame-input';
             <div class="flex items-start gap-4 p-5 card">
               <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-calendrier-check-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Créneaux proposés</h3>
-                <ul class="mt-2 t-body list-disc pl-5 space-y-1">
+                <h3 class="font-display font-black text-[18px] lg:text-[21px] text-teal-900">Créneaux proposés</h3>
+                <ul class="mt-2 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed list-disc pl-5 space-y-1">
                   <li>Lundi 9h00 – 10h30</li>
                   <li>Mardi 18h00 – 19h30</li>
                   <li>Vendredi 9h00 – 10h30</li>
@@ -185,8 +185,8 @@ const fieldClass = 'edame-input';
             <div class="flex items-start gap-4 p-5 card">
               <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-maison-coeur-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Lieu du rendez-vous</h3>
-                <p class="mt-1 t-body">
+                <h3 class="font-display font-black text-[18px] lg:text-[21px] text-teal-900">Lieu du rendez-vous</h3>
+                <p class="mt-1 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed">
                   À votre <strong>domicile</strong> (adresse obligatoire dans le formulaire), dans le secteur EDAME : Lille, Dunkerque, Armentières et environs.
                 </p>
               </div>
@@ -194,8 +194,8 @@ const fieldClass = 'edame-input';
             <div class="flex items-start gap-4 p-5 card">
               <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-presse-papiers-check-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Tarif</h3>
-                <p class="mt-1 t-body">
+                <h3 class="font-display font-black text-[18px] lg:text-[21px] text-teal-900">Tarif</h3>
+                <p class="mt-1 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed">
                   Premier rendez-vous : <strong>{rdv.firstAppointmentPriceEur}&nbsp;€</strong>, réglé <strong>sur place</strong>. Aucun paiement en ligne.
                 </p>
               </div>
@@ -215,7 +215,7 @@ const fieldClass = 'edame-input';
         </div>
       </div>
     </section>
-    <CtaBand />
+    <CtaBand showRdv={false} />
   </main>
   <Footer />
 
@@ -261,7 +261,7 @@ const fieldClass = 'edame-input';
         submitBtn.disabled = !id;
         slotsEl.querySelectorAll('.rdv-slot-btn').forEach((btn) => {
           const on = btn.getAttribute('data-slot-id') === id;
-          btn.classList.toggle(slotSelected, on);
+          slotSelected.split(' ').forEach((c) => btn.classList.toggle(c, on));
           btn.setAttribute('aria-checked', on ? 'true' : 'false');
         });
       }
@@ -300,6 +300,13 @@ const fieldClass = 'edame-input';
             btn.addEventListener('click', () => selectSlot(slot.id));
             slotsEl.appendChild(btn);
           });
+
+          // Pré-sélection depuis l'accueil (?creneau=AAAA-MM-JJ_xxx)
+          const wanted = new URLSearchParams(window.location.search).get('creneau');
+          if (wanted && /^\d{4}-\d{2}-\d{2}_[a-z0-9]+$/.test(wanted) && data.slots.some((s) => s.id === wanted)) {
+            selectSlot(wanted);
+            slotsEl.querySelector('[data-slot-id="' + wanted + '"]')?.scrollIntoView({ block: 'nearest' });
+          }
         } catch {
           loadingEl.textContent = 'Impossible de charger les créneaux. Réessayez plus tard ou contactez EDAME.';
         }

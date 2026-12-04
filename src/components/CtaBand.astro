@@ -4,12 +4,14 @@ interface Props {
   text?: string;
   href?: string;
   cta?: string;
+  showRdv?: boolean;
 }
 const {
   title = 'Un premier échange gratuit de 15 minutes',
   text = 'Pour faire le point sur votre situation et voir ensemble comment je peux vous accompagner.',
   href = '/contact/',
   cta = 'Prendre contact',
+  showRdv = true,
 } = Astro.props;
 ---
 
@@ -19,10 +21,16 @@ const {
     <span class="cta-div" aria-hidden="true"></span>
     <h2 id="cta-echange-titre" class="cta-title">{title}</h2>
     <p class="cta-text">{text}</p>
-    <a href={href} class="cta-btn btn btn-white btn-lg">
-      <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="22" height="22" aria-hidden="true" />
-      {cta}
-    </a>
+    <div class="cta-btns">
+      <a href={href} class="btn btn-white btn-lg">
+        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="22" height="22" aria-hidden="true" />
+        {cta}
+      </a>
+      {showRdv && <a href="/rendez-vous/" class="btn btn-ghost-white btn-lg">
+        <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="22" height="22" aria-hidden="true" />
+        Prendre rendez-vous
+      </a>}
+    </div>
   </div>
 </section>
 
@@ -44,7 +52,7 @@ const {
   .cta-div { display: none; }
   .cta-title { grid-area: title; color: #fff; font-weight: 800; font-size: 22px; line-height: 1.2; }
   .cta-text { grid-area: text; color: rgba(255, 255, 255, 0.95); font-size: 15px; line-height: 1.55; }
-  .cta-btn { grid-area: btn; justify-self: center; width: 100%; max-width: 320px; margin-top: 4px; }
+  .cta-btns { grid-area: btn; justify-self: center; width: 100%; max-width: 340px; margin-top: 4px; display: grid; gap: 12px; }
   @media (min-width: 1024px) {
     .cta-band {
       grid-template-columns: auto auto 1fr auto;
@@ -58,6 +66,6 @@ const {
     .cta-div { display: block; grid-area: div; width: 1px; height: 96px; background: rgba(255, 255, 255, 0.45); margin-inline: 40px; }
     .cta-title { font-size: 34px; align-self: end; }
     .cta-text { font-size: 20px; max-width: 40rem; align-self: start; }
-    .cta-btn { width: auto; min-width: 300px; margin: 0 0 0 32px; }
+    .cta-btns { width: auto; min-width: 310px; margin: 0 0 0 32px; }
   }
 </style>

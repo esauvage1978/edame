@@ -6,6 +6,9 @@ import CtaBand from '../components/CtaBand.astro';
 import Portrait from '../components/Portrait.astro';
 import { siteConfig } from '../config';
 
+const rdvPrice = siteConfig.rendezVous.firstAppointmentPriceEur;
+const slotsPath = siteConfig.rendezVous.slotsPath;
+
 const services = [
   {
     icon: 'icone-livre-ouvert-vert.svg',
@@ -161,6 +164,38 @@ const faqJsonLd = {
       </div>
     </section>
 
+    <!-- Réservation -->
+    <section id="reserver" class="wrap pt-8 pb-8 lg:pt-14 lg:pb-14" aria-labelledby="resa-titre">
+      <div class="resa card">
+        <div class="resa-info">
+          <div class="flex items-center gap-4 lg:gap-5">
+            <span class="resa-icon icon-blob" aria-hidden="true">
+              <img src="/images/refonte/icones/icone-calendrier-check-vert.svg" alt="" width="44" height="44" />
+            </span>
+            <h2 id="resa-titre" class="h-section !text-[24px] lg:!text-[40px] leading-tight">Réserver un premier <span class="whitespace-nowrap">rendez-vous</span></h2>
+          </div>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="t-body lg:!text-[21px]">Vous êtes un <strong class="text-teal-900">nouveau bénéficiaire</strong>&nbsp;? Choisissez directement votre créneau en ligne pour une première rencontre à domicile.</p>
+          <ul class="resa-facts">
+            <li><span class="dot" aria-hidden="true"></span><span><strong>À domicile</strong>, durée <strong>1&nbsp;h&nbsp;30</strong></span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><strong>{rdvPrice}&nbsp;€</strong> réglés sur place (aucun paiement en ligne)</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Lundi 9&nbsp;h, mardi 18&nbsp;h, vendredi 9&nbsp;h et 1<sup>er</sup>&nbsp;samedi du&nbsp;mois 9&nbsp;h</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Réservation <strong>au moins 7&nbsp;jours</strong> à l’avance</span></li>
+          </ul>
+        </div>
+        <div class="resa-slots">
+          <h3 class="font-display font-black text-teal-900 text-[19px] lg:text-[23px]">Prochains créneaux disponibles</h3>
+          <ul id="home-slots" class="mt-4 space-y-3" aria-live="polite">
+            <li class="slot-fallback">Les créneaux disponibles s’affichent sur la page de réservation.</li>
+          </ul>
+          <a href="/rendez-vous/" class="btn btn-primary btn-lg w-full mt-5 lg:mt-6">
+            <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="24" height="24" aria-hidden="true" />
+            Choisir un créneau
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="wrap relative pt-2 pb-4 lg:pt-0 lg:pb-4" aria-labelledby="faq-titre">
       <img src="/images/refonte/plantes/plante-pousse-petite.webp" alt="" width="80" height="70" loading="lazy" class="hidden lg:block absolute right-[17%] top-0 w-[62px] h-auto rotate-[24deg]" aria-hidden="true" />
@@ -184,11 +219,107 @@ const faqJsonLd = {
 
     <CtaBand />
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+    <script is:inline define:vars={{ slotsPath }}>
+      (async () => {
+        const list = document.getElementById('home-slots');
+        if (!list || !window.fetch) return;
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 6000);
+          const res = await fetch(slotsPath, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+          clearTimeout(t);
+          const data = await res.json();
+          if (!data || data.ok !== true || !Array.isArray(data.slots)) return;
+          const next = data.slots.slice(0, 3);
+          list.textContent = '';
+          if (next.length === 0) {
+            const li = document.createElement('li');
+            li.className = 'slot-fallback';
+            li.textContent = 'Aucun créneau libre pour le moment : contactez EDAME pour convenir d’une date.';
+            list.appendChild(li);
+            return;
+          }
+          next.forEach((slot) => {
+            const d = new Date(slot.start_iso);
+            let day = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: data.timezone || 'Europe/Paris' });
+            day = day.charAt(0).toUpperCase() + day.slice(1);
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.className = 'slot-link';
+            a.href = '/rendez-vous/?creneau=' + encodeURIComponent(slot.id);
+            const txt = document.createElement('span');
+            const b = document.createElement('span');
+            b.className = 'slot-day';
+            b.textContent = day;
+            const m = document.createElement('span');
+            m.className = 'slot-time';
+            m.textContent = (slot.start || '') + ' – ' + (slot.end || '') + ' · 1 h 30';
+            const dom = document.createElement('span');
+            dom.className = 'slot-dom';
+            dom.textContent = ' · à domicile';
+            m.appendChild(dom);
+            txt.append(b, m);
+            const chev = document.createElement('span');
+            chev.className = 'slot-chev';
+            chev.setAttribute('aria-hidden', 'true');
+            chev.textContent = '›';
+            a.append(txt, chev);
+            a.setAttribute('aria-label', 'Réserver le ' + day + ' de ' + (slot.start || '') + ' à ' + (slot.end || ''));
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+        } catch (e) {
+          /* repli : le texte et le bouton statiques restent affichés */
+        }
+      })();
+    </script>
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
+  .resa {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px 18px;
+    max-width: 1200px;
+    margin-inline: auto;
+    border: 1.5px solid #b7d0cd;
+  }
+  .resa-icon { width: 64px; height: 50px; flex-shrink: 0; background: var(--color-mint-100); box-shadow: none; }
+  .resa-icon img { width: 32px; height: 32px; }
+  .resa-facts { margin-top: 16px; display: grid; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--color-ink-strong); }
+  .resa-facts li { display: flex; gap: 12px; align-items: flex-start; }
+  .resa-facts strong { color: var(--color-teal-900); font-weight: 800; }
+  .resa-facts .dot { flex-shrink: 0; width: 10px; height: 10px; margin-top: 7px; border-radius: 999px; background: var(--color-green-500); }
+  .resa-slots { background: var(--color-mint-100); border-radius: 18px; padding: 20px 16px; }
+  .slot-fallback { font-size: 15px; font-weight: 500; color: var(--color-ink-strong); line-height: 1.5; }
+  :global(.slot-link) {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: #fff; border: 1.5px solid #b7d0cd; border-radius: 14px; padding: 12px 16px; min-height: 64px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  :global(.slot-link:hover), :global(.slot-link:focus-visible) { border-color: var(--color-teal-700); box-shadow: 0 0 0 3px rgba(0,100,111,.15); }
+  :global(.slot-day) { display: block; font-family: var(--font-display); font-weight: 900; color: var(--color-teal-900); font-size: 17px; }
+  :global(.slot-time) { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 600; color: var(--color-ink-muted); }
+  :global(.slot-dom) { display: none; }
+  @media (min-width: 400px) { :global(.slot-dom) { display: inline; } }
+  :global(.slot-chev) { font-size: 30px; line-height: 1; color: var(--color-teal-700); font-weight: 700; }
+  @media (min-width: 1024px) {
+    .resa { grid-template-columns: 1.15fr 1fr; gap: 56px; padding: 44px 52px; align-items: center; }
+    .resa-icon { width: 90px; height: 64px; }
+    .resa-icon img { width: 40px; height: 40px; }
+    .resa-facts { margin-top: 22px; gap: 14px; font-size: 19px; }
+    .resa-facts .dot { margin-top: 9px; width: 11px; height: 11px; }
+    .resa-slots { padding: 30px 30px; border-radius: 20px; }
+    .slot-fallback { font-size: 17px; }
+    :global(.slot-link) { padding: 14px 20px; min-height: 74px; }
+    :global(.slot-day) { font-size: 20px; }
+    :global(.slot-time) { font-size: 16px; }
+    :global(.slot-dom) { display: inline; }
+  }
+
   .hero {
     display: grid;
     grid-template-columns: 1fr;

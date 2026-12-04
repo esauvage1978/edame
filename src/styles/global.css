@@ -201,6 +201,8 @@
 .btn-white { background: #fff; color: var(--color-teal-900); }
 .btn-white:hover { background: var(--color-mint-100); }
 .btn-green { background: var(--color-green-600); color: #fff; }
+.btn-ghost-white { background: transparent; color: #fff; border-color: #fff; }
+.btn-ghost-white:hover { background: rgba(255, 255, 255, 0.12); }
 .btn-green:hover { background: var(--color-green-700); }
 
 /* Anciennes classes conservées, alignées sur le nouveau système */
