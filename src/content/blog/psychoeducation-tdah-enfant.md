@@ -19,6 +19,10 @@ tags:
   - éducatrice spécialisée
   - trouble de l'attention
 relatedLinks:
+  - href: /blog/educatrice-specialisee-liberale/
+    label: "Éducatrice spécialisée en libéral : son rôle et quand la consulter"
+  - href: /blog/organiser-vacances-enfant-tnd/
+    label: "Organiser ses vacances avec un enfant TND"
   - href: /blog/vivre-avec-enfant-tdah-top/
     label: "Vivre avec son enfant TDAH-TOP : guide pour les parents"
   - href: /mes-services/

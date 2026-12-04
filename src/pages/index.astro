@@ -46,6 +46,14 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
+      name: "Qu'est-ce qu'une éducatrice spécialisée en libéral ?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "C'est une travailleuse sociale qui intervient à domicile, à l'école ou en extérieur, auprès de l'enfant et de sa famille, avec des outils concrets et personnalisés. Elle ne pose pas de diagnostic et ne remplace aucun soin : elle travaille en complément des professionnels déjà impliqués.",
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'Où intervenez-vous ?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -67,8 +75,8 @@ const heroPreload = await getHeroAvifPreload(heroHome);
 ---
 
 <BaseLayout
-  title={`${siteConfig.name} — ${siteConfig.tagline}`}
-  description="EDAME, l'Éduc À la Maison et à l'École : accompagnement des familles, maintien de la scolarité, prévention, phobie scolaire. Leduc Delphine, éducatrice spécialisée. Lille, Dunkerque, Armentières."
+  title="EDAME — Éducatrice spécialisée libérale à Lille, Dunkerque, Armentières"
+  description="EDAME, l'Éduc À la Maison et à l'École : Delphine Leduc, éducatrice spécialisée en libéral, accompagne les familles (TDAH, TND, phobie scolaire) à domicile et à l'école. Lille, Dunkerque, Armentières."
   preloadImageSrcset={heroPreload.srcset}
   preloadImageSizes={heroPreload.sizes}
   preloadImageType={heroPreload.type}
@@ -154,6 +162,13 @@ const heroPreload = await getHeroAvifPreload(heroHome);
         <p class="mt-6 text-xl text-eerie text-center max-w-2xl mx-auto">
           <strong>Lille</strong> — <strong>Dunkerque</strong> — <strong>Armentières</strong>
         </p>
+        <p class="mt-6 text-lg text-eerie text-center max-w-2xl mx-auto leading-relaxed">
+          Éducatrice spécialisée <strong>en libéral</strong>, j'interviens à domicile et à l'école auprès des enfants et de leurs parents
+          (TDAH, TND, phobie scolaire…). Pour mieux comprendre ce métier :
+          <a href="/blog/educatrice-specialisee-liberale/" class="text-sage-dark font-semibold underline hover:no-underline">éducatrice spécialisée en libéral : rôle et quand consulter</a>,
+          <a href="/blog/pourquoi-appeler-educateur-specialise-liberal/" class="text-sage-dark font-semibold underline hover:no-underline">pourquoi appeler un éducateur spécialisé en libéral</a>
+          ou <a href="/blog/vivre-avec-enfant-tdah-top/" class="text-sage-dark font-semibold underline hover:no-underline">vivre avec un enfant TDAH-TOP</a>.
+        </p>
       </div>
     </section>
 
@@ -207,6 +222,18 @@ const heroPreload = await getHeroAvifPreload(heroHome);
               Rendez-vous sur <a href="/rendez-vous/" class="text-sage-dark font-semibold underline hover:no-underline">edame.fr/rendez-vous/</a>{' '}
               (nouveaux bénéficiaires). Choisissez un créneau, indiquez l'<strong>adresse du domicile</strong>.
               Durée <strong>1 h 30</strong>, tarif <strong>38&nbsp;€ TTC</strong> réglé <strong>sur place</strong>.
+            </div>
+          </details>
+          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
+              <span>Qu'est-ce qu'une éducatrice spécialisée en libéral ?</span>
+              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
+              C'est une <strong>travailleuse sociale</strong> qui intervient <strong>à domicile</strong>, à l'école ou en extérieur,
+              auprès de l'enfant et de sa famille, avec des outils concrets et personnalisés. Elle ne pose pas de diagnostic
+              et ne remplace aucun soin : elle travaille <strong>en complément</strong> des professionnels déjà impliqués.
+              <a href="/blog/educatrice-specialisee-liberale/" class="text-sage-dark font-semibold underline hover:no-underline">Lire l'article complet</a>.
             </div>
           </details>
           <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">

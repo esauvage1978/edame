@@ -35,6 +35,8 @@ export default defineConfig({
           return true;
         }
       },
+      // Article publié hors dépôt (SFTP) : à garder dans le sitemap
+      customPages: ['https://edame.fr/blog/educatrice-specialisee-liberale/'],
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {
