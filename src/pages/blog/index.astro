@@ -5,46 +5,23 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { siteConfig } from '../../config';
-import { getImageSrc } from '../../utils/images';
-import blogHeroImage from '../../assets/blog/vivre-avec-enfant-tdah-top.jpg';
+import InnerPageHero from '../../components/InnerPageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
-
-const blogHeroSrc = getImageSrc(blogHeroImage);
 ---
 
 <BaseLayout
   title="Blog parentalité, TDAH, TND et éducateur spécialisé | EDAME"
   description="Conseils, compréhension et outils pour les parents : TDAH, TOP, émotions, guidance parentale. Articles par Leduc Delphine, éducatrice spécialisée."
-  preloadImage={blogHeroSrc}
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <img
-          src={blogHeroSrc}
-          alt="Une mère et son fils adolescent en conversation"
-          class="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          width={blogHeroImage.width}
-          height={blogHeroImage.height}
-        />
-        <div class="absolute inset-0 bg-eerie/50"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Blog</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl">
-          Comprendre, se sentir moins seul et trouver des pistes concrètes pour accompagner votre enfant au quotidien.
-        </p>
-      </div>
-    </section>
+    <InnerPageHero title="Blog" lead="Comprendre, se sentir moins seul et trouver des pistes concrètes pour accompagner votre enfant au quotidien." />
 
-    <section class="py-16 lg:py-24 bg-cream">
+    <section class="py-14 sm:py-20 bg-surface">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {posts.length === 0 ? (
           <p class="text-center text-eerie text-lg">De nouveaux articles arrivent bientôt.</p>
@@ -61,6 +38,7 @@ const blogHeroSrc = getImageSrc(blogHeroImage);
         </p>
       </div>
     </section>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

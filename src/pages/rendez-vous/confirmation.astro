@@ -21,7 +21,7 @@ const date = Astro.url.searchParams.get('date') ?? '';
         <h1 class="text-2xl sm:text-3xl font-bold text-brand-green-dark">Rendez-vous confirmé</h1>
         <p class="mt-4 text-ink-muted leading-relaxed">
           Merci ! Un e-mail récapitulatif vient de vous être envoyé{date ? ` pour le ${date}` : ''}.
-          Le tarif de <strong>38&nbsp;€ TTC</strong> se règle <strong>sur place</strong> le jour du rendez-vous.
+          Le tarif de <strong>38&nbsp;€</strong> se règle <strong>sur place</strong> le jour du rendez-vous.
         </p>
         {ref && (
           <p class="mt-3 text-sm text-ink-muted">

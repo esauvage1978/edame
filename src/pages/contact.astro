@@ -3,42 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config';
-import HeroImage from '../components/HeroImage.astro';
-import heroContact from '../assets/heroes/hero-contact.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
-
-const heroPreload = await getHeroAvifPreload(heroContact);
+import InnerPageHero from '../components/InnerPageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
 ---
 
 <BaseLayout
   title={`Contact | ${siteConfig.name}`}
   description={`Contactez ${siteConfig.name} : ${siteConfig.contact.phone}, ${siteConfig.contact.email}. l'Éduc À la Maison et à l'École.`}
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroContact} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-eerie/50"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Contact</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl">
-          Les responsables légaux ou le médecin psychiatre peuvent nous écrire pour échanger sur votre situation. Les nouveaux bénéficiaires peuvent aussi réserver un premier rendez-vous en ligne.
-        </p>
-        <a href="/rendez-vous/" class="inline-flex items-center mt-6 px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
-          Prendre rendez-vous en ligne
-        </a>
-      </div>
-    </section>
+    <InnerPageHero
+      title="Contact"
+      lead="Les responsables légaux ou le médecin psychiatre peuvent nous écrire pour échanger sur votre situation. Les nouveaux bénéficiaires peuvent aussi réserver un premier rendez-vous en ligne."
+    />
 
-    <section class="py-16 lg:py-24 bg-cream">
+    <section class="py-14 sm:py-20 bg-surface">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-xl border border-sand">
+          <div class="mockup-card p-8 lg:p-10">
             <h2 class="text-2xl font-bold text-eerie mb-6">Envoyer un message</h2>
             <p id="contact-form-status" class="hidden rounded-lg px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></p>
             <form
@@ -271,6 +254,7 @@ const heroPreload = await getHeroAvifPreload(heroContact);
         </div>
       </div>
     </section>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

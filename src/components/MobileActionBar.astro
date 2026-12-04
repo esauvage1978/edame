@@ -3,34 +3,34 @@ import { siteConfig } from '../config';
 ---
 
 <nav
-  class="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t border-sand bg-white/95 backdrop-blur-md shadow-[0_-4px_24px_rgba(20,101,117,0.12)] pb-[env(safe-area-inset-bottom,0px)]"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t border-sand bg-white/98 backdrop-blur-md shadow-[0_-4px_24px_rgba(20,101,117,0.1)] pb-[env(safe-area-inset-bottom,0px)]"
   aria-label="Actions rapides"
 >
-  <ul class="grid grid-cols-3 gap-1 px-2 py-2 max-w-lg mx-auto">
+  <ul class="grid grid-cols-3 gap-2 px-2 py-2 max-w-lg mx-auto">
     <li>
       <a
         href={`tel:${siteConfig.contact.phoneTel}`}
-        class="flex flex-col items-center justify-center min-h-11 py-2 px-1 rounded-2xl text-brand-blue font-semibold text-xs hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-turquoise"
+        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl bg-brand-green text-white font-bold text-xs gap-0.5"
       >
-        <span class="text-lg leading-none mb-0.5" aria-hidden="true">📞</span>
+        <img src="/images/refonte/icones/icone-telephone-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
         Appeler
       </a>
     </li>
     <li>
       <a
         href="/contact/"
-        class="flex flex-col items-center justify-center min-h-11 py-2 px-1 rounded-2xl text-brand-blue font-semibold text-xs hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-turquoise"
+        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl border-2 border-brand-turquoise text-brand-blue font-bold text-xs gap-0.5 bg-white"
       >
-        <span class="text-lg leading-none mb-0.5" aria-hidden="true">✉️</span>
+        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="20" height="20" aria-hidden="true" />
         Écrire
       </a>
     </li>
     <li>
       <a
         href="/rendez-vous/"
-        class="flex flex-col items-center justify-center min-h-11 py-2 px-1 rounded-2xl bg-brand-green-dark text-white font-semibold text-xs hover:bg-edame-btn-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl bg-brand-turquoise text-white font-bold text-xs gap-0.5"
       >
-        <span class="text-lg leading-none mb-0.5" aria-hidden="true">📅</span>
+        <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
         Réserver
       </a>
     </li>

@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
 import ArticleJsonLd from '../components/ArticleJsonLd.astro';
 import { siteConfig } from '../config';
 import { formatDateFr } from '../utils/format';
@@ -79,7 +80,7 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
             width={heroImage.width}
             height={heroImage.height}
           />
-          <div class="absolute inset-0 bg-eerie/60"></div>
+          <div class="absolute inset-0 bg-brand-blue/55"></div>
         </div>
         <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav class="text-sm text-white/90 mb-4" aria-label="Fil d'Ariane">
@@ -115,14 +116,15 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
         </div>
       </header>
 
+      <div class="bg-surface">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div class="article-prose">
           <slot />
         </div>
 
         {relatedLinks.length > 0 && (
-          <aside class="mt-12 p-6 bg-sand rounded-2xl border border-sage/20" aria-labelledby="related-heading">
-            <h2 id="related-heading" class="text-lg font-bold text-eerie mb-4">
+          <aside class="mt-12 p-6 mockup-card" aria-labelledby="related-heading">
+            <h2 id="related-heading" class="text-lg font-bold text-ink mb-4">
               Pour aller plus loin sur le site
             </h2>
             <ul class="space-y-2">
@@ -144,26 +146,10 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
           </p>
         )}
 
-        <aside
-          class="mt-12 p-8 bg-white rounded-2xl shadow border border-sand text-center"
-          aria-labelledby="cta-article-heading"
-        >
-          <h2 id="cta-article-heading" class="text-2xl font-bold text-eerie">
-            Besoin d'un accompagnement personnalisé ?
-          </h2>
-          <p class="mt-3 text-eerie/90 max-w-xl mx-auto">
-            Chaque famille est unique. Un premier échange permet de faire le point sur votre situation et de voir comment
-            une éducatrice spécialisée peut vous soutenir au quotidien.
-          </p>
-          <a
-            href="/contact/"
-            class="mt-6 inline-block bg-edame-btn hover:bg-edame-btn-hover text-white font-semibold px-8 py-3 rounded-xl transition-colors"
-          >
-            Parler de votre situation
-          </a>
-        </aside>
+      </div>
       </div>
     </article>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

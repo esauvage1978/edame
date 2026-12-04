@@ -4,7 +4,7 @@ import { siteConfig } from '../config';
 const gaId = siteConfig.googleAnalyticsId;
 ---
 
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 p-4 bg-eerie/95 text-white shadow-lg hidden">
+<div id="cookie-banner" class="fixed left-0 right-0 z-40 p-4 bg-brand-blue/95 text-white shadow-lg hidden bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 max-h-[40vh] overflow-y-auto">
   <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
     <p class="text-sm sm:text-base">
       Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, un outil de mesure d’audience (Google Analytics).

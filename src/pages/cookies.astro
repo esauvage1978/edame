@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InnerPageHero from '../components/InnerPageHero.astro';
 import { siteConfig } from '../config';
 ---
 
@@ -11,12 +12,11 @@ import { siteConfig } from '../config';
   noIndex
 >
   <Header />
-  <main class="py-16 lg:py-24">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-3xl font-bold text-eerie mb-8">Gestion des cookies</h1>
-      <p class="text-sm text-eerie/70 mb-8">Dernière mise à jour : 29/11/2026</p>
-      
-      <div class="space-y-8 text-eerie/90">
+  <main>
+    <InnerPageHero title="Gestion des cookies" lead="Dernière mise à jour : 29/11/2026" />
+    <section class="py-14 bg-surface">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mockup-card p-8 sm:p-10">
+      <div class="space-y-8 text-ink-muted">
         <section>
           <h2 class="text-xl font-semibold text-eerie mb-4">1. Qu'est-ce qu'un cookie ?</h2>
           <p>
@@ -101,6 +101,7 @@ import { siteConfig } from '../config';
         </section>
       </div>
     </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

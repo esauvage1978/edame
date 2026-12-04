@@ -140,7 +140,7 @@ $adminBody = implode("\n", [
     'Enfant : ' . $enfantPrenom . ' (' . $enfantAge . ')',
     'Motif : ' . $motif,
     '',
-    'Tarif : ' . $price . ' € TTC, réglé sur place (pas de paiement en ligne).',
+    'Tarif : ' . $price . ' €, réglé sur place (pas de paiement en ligne).',
     'Réf. : ' . $booking['id'],
 ]);
 
@@ -155,7 +155,7 @@ $familyBody = implode("\n", [
     'Enfant : ' . $enfantPrenom . ' (' . $enfantAge . ')',
     'Motif indiqué : ' . $motif,
     '',
-    'Tarif du premier rendez-vous : ' . $price . ' € TTC, à régler sur place le jour du rendez-vous (aucun paiement en ligne).',
+    'Tarif du premier rendez-vous : ' . $price . ' €, à régler sur place le jour du rendez-vous (aucun paiement en ligne).',
     '',
     'Pour annuler en ligne (libère le créneau) :',
     rdv_cancel_url($booking['id'], $slot['id']),

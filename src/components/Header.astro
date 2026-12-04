@@ -1,79 +1,78 @@
 ---
-import { siteConfig } from '../config';
 import SiteLogo from './SiteLogo.astro';
 
 const currentPath = Astro.url.pathname;
-
 const navLinks = [
-  { href: '/', label: 'Accueil' },
   { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
-  { href: '/mes-services/', label: 'Services et tarifs' },
+  { href: '/mes-services/', label: 'Mes services' },
   { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' },
 ];
+const active = (href: string) =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
-<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-sand">
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
-    <div class="flex items-center justify-between gap-3 min-h-[4.5rem] lg:min-h-[6.5rem] py-2">
-      <a href="/" class="shrink-0 hover:opacity-90 transition-opacity rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-turquoise">
+<header class="sticky top-0 z-40 bg-surface border-b border-sand/80">
+  <nav class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
+    <div class="flex items-center justify-between gap-4 min-h-[5.5rem] lg:min-h-[6.75rem] py-2 lg:py-3">
+      <a href="/" class="shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-turquoise">
         <SiteLogo size="header" />
       </a>
 
-      <button
-        id="menu-toggle"
-        type="button"
-        class="lg:hidden min-h-11 min-w-11 flex items-center justify-center p-2 rounded-2xl text-brand-blue hover:bg-sand transition-colors"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Ouvrir le menu"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      <ul class="hidden lg:flex items-center gap-6 xl:gap-8">
+      <ul class="hidden lg:flex items-center justify-center gap-8 xl:gap-10 flex-1">
         {navLinks.map((link) => (
           <li>
             <a
               href={link.href}
               class:list={[
-                'font-medium transition-colors py-2 text-[15px]',
-                currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                  ? 'text-brand-green-dark font-bold'
-                  : 'text-ink hover:text-brand-turquoise',
+                'font-medium text-[15px] py-2',
+                active(link.href) ? 'text-brand-green-dark font-bold' : 'text-ink hover:text-brand-turquoise',
               ]}
             >
               {link.label}
             </a>
           </li>
         ))}
-        <li>
-          <a href="/rendez-vous/" class="edame-btn-primary text-sm !py-2.5">Réserver</a>
-        </li>
       </ul>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="/contact/"
+          class="hidden lg:inline-flex items-center gap-2 min-h-11 px-5 py-2.5 bg-brand-blue text-white font-semibold rounded-full hover:bg-brand-blue/90 transition-colors shadow-md text-sm"
+        >
+          <img src="/images/refonte/icones/icone-enveloppe-blanc.svg" alt="" width="18" height="18" class="shrink-0" aria-hidden="true" />
+          Prendre contact
+        </a>
+        <button
+          id="menu-toggle"
+          type="button"
+          class="lg:hidden min-h-11 min-w-11 flex items-center justify-center rounded-2xl text-brand-blue hover:bg-sand"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden pb-4" hidden>
-      <ul class="flex flex-col gap-1">
+    <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-sand/60" hidden>
+      <ul class="flex flex-col gap-1 pt-3">
+        <li><a href="/" class="block min-h-11 py-3 px-4 rounded-2xl font-medium text-ink">Accueil</a></li>
         {navLinks.map((link) => (
           <li>
-            <a
-              href={link.href}
-              class:list={[
-                'block min-h-11 py-3 px-4 rounded-2xl font-medium transition-colors',
-                currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                  ? 'bg-sand text-brand-green-dark font-bold'
-                  : 'text-ink hover:bg-sand',
-              ]}
-            >
+            <a href={link.href} class:list={['block min-h-11 py-3 px-4 rounded-2xl font-medium', active(link.href) ? 'bg-sand text-brand-green-dark font-bold' : 'text-ink hover:bg-sand']}>
               {link.label}
             </a>
           </li>
         ))}
-        <li class="pt-2">
-          <a href="/rendez-vous/" class="edame-btn-primary w-full">Prendre rendez-vous</a>
+        <li class="pt-2 px-2">
+          <a href="/contact/" class="flex items-center justify-center gap-2 w-full min-h-11 bg-brand-blue text-white font-semibold rounded-full">
+            <img src="/images/refonte/icones/icone-enveloppe-blanc.svg" alt="" width="18" height="18" aria-hidden="true" />
+            Prendre contact
+          </a>
         </li>
       </ul>
     </div>
@@ -87,6 +86,5 @@ const navLinks = [
     const open = menu?.classList.toggle('hidden') === false;
     if (menu) menu.hidden = !open;
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
 </script>

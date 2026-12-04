@@ -2,44 +2,29 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import HeroImage from '../../components/HeroImage.astro';
+import InnerPageHero from '../../components/InnerPageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { siteConfig } from '../../config';
-import heroContact from '../../assets/heroes/hero-contact.jpg';
-import { getHeroAvifPreload } from '../../utils/hero';
 
 const rdv = siteConfig.rendezVous;
-const heroPreload = await getHeroAvifPreload(heroContact);
 const fieldClass = 'edame-input';
 ---
 
 <BaseLayout
   title={`Prendre rendez-vous | ${siteConfig.name}`}
   description={`Réservez un premier rendez-vous à domicile avec EDAME (${rdv.firstAppointmentPriceEur} € sur place). Créneaux en ligne pour les nouveaux bénéficiaires — Lille, Dunkerque, Armentières.`}
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroContact} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-brand-blue/55"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Prendre rendez-vous</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl leading-relaxed">
-          Premier rendez-vous à domicile pour les <strong>nouveaux bénéficiaires</strong> : créneaux de{' '}
-          <strong>1 h 30</strong>, <strong>{rdv.firstAppointmentPriceEur}&nbsp;€ TTC</strong> réglés{' '}
-          <strong>sur place</strong> (aucun paiement en ligne).
-        </p>
-      </div>
-    </section>
+    <InnerPageHero
+      title="Prendre rendez-vous"
+      lead={`Premier rendez-vous à domicile pour les nouveaux bénéficiaires : créneaux de 1 h 30, ${rdv.firstAppointmentPriceEur} € réglés sur place (aucun paiement en ligne).`}
+    />
 
-    <section class="py-14 sm:py-20 bg-surface">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-14 sm:py-20 bg-white">
+      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <div class="edame-card p-6 sm:p-8 lg:p-10">
+          <div class="mockup-card p-6 sm:p-8 lg:p-10">
             <h2 class="text-2xl font-bold mb-6">Réserver un créneau</h2>
             <p id="rdv-status" class="hidden rounded-lg px-4 py-3 text-sm font-medium mb-6" role="status" aria-live="polite"></p>
 
@@ -50,7 +35,7 @@ const fieldClass = 'edame-input';
                 <p class="text-sm font-medium text-eerie mb-3">Choisir un créneau</p>
                 <p id="rdv-slots-empty" class="hidden text-eerie mb-4 leading-relaxed">
                   Aucun créneau disponible pour le moment. Vous pouvez{' '}
-                  <a href="/contact/" class="text-sage font-semibold underline hover:no-underline">nous écrire</a>.
+                  <a href="/contact/" class="text-brand-blue font-semibold underline hover:no-underline">nous écrire</a>.
                 </p>
                 <div id="rdv-slots" class="flex flex-col gap-3 max-h-[min(22rem,50vh)] overflow-y-auto pr-1" role="radiogroup" aria-label="Créneaux disponibles"></div>
               </div>
@@ -83,7 +68,7 @@ const fieldClass = 'edame-input';
                   />
                   <label for="nouveau_beneficiaire" class="text-sm text-eerie leading-relaxed cursor-pointer">
                     Je confirme qu’il s’agit d’un <strong>premier rendez-vous pour un nouveau bénéficiaire</strong>.{' '}
-                    <span class="text-sage font-medium">(obligatoire)</span>
+                    <span class="text-brand-blue font-medium">(obligatoire)</span>
                   </label>
                 </div>
 
@@ -156,16 +141,16 @@ const fieldClass = 'edame-input';
                   />
                   <label for="rgpd_consent" class="text-sm text-eerie leading-relaxed cursor-pointer">
                     J’ai lu et j’accepte la{' '}
-                    <a href="/politique-confidentialite/" class="text-sage font-semibold underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-sage/40 rounded">
+                    <a href="/politique-confidentialite/" class="text-brand-blue font-semibold underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-brand-blue/40 rounded">
                       politique de confidentialité
                     </a>{' '}
                     concernant la collecte et le traitement de mes données pour cette prise de rendez-vous.{' '}
-                    <span class="text-sage font-medium">(obligatoire)</span>
+                    <span class="text-brand-blue font-medium">(obligatoire)</span>
                   </label>
                 </div>
 
                 <p class="text-sm text-eerie leading-relaxed">
-                  <strong>Tarif :</strong> {rdv.firstAppointmentPriceEur}&nbsp;€ TTC à régler <strong>sur place</strong> le jour du rendez-vous — aucun paiement en ligne.
+                  <strong>Tarif :</strong> {rdv.firstAppointmentPriceEur}&nbsp;€ à régler <strong>sur place</strong> le jour du rendez-vous — aucun paiement en ligne.
                 </p>
 
                 <button
@@ -182,7 +167,7 @@ const fieldClass = 'edame-input';
           </div>
 
           <div class="space-y-6">
-            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
+            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
               <span class="text-2xl" aria-hidden="true">🕐</span>
               <div>
                 <h3 class="font-semibold text-eerie">Créneaux proposés</h3>
@@ -192,12 +177,12 @@ const fieldClass = 'edame-input';
                   <li>Vendredi 9h00 – 10h30</li>
                   <li>Premier samedi du mois 9h00 – 10h30</li>
                 </ul>
-                <p class="mt-3 text-sm text-eerie/80 leading-relaxed">
+                <p class="mt-3 text-sm text-ink-muted leading-relaxed">
                   Heure de Paris · à partir de <strong>J+{rdv.minDaysAhead}</strong> · environ <strong>{rdv.weeksAhead} semaines</strong> affichées.
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
+            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
               <span class="text-2xl" aria-hidden="true">🏠</span>
               <div>
                 <h3 class="font-semibold text-eerie">Lieu du rendez-vous</h3>
@@ -206,30 +191,31 @@ const fieldClass = 'edame-input';
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
+            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
               <span class="text-2xl" aria-hidden="true">💶</span>
               <div>
                 <h3 class="font-semibold text-eerie">Tarif</h3>
                 <p class="mt-1 text-eerie leading-relaxed">
-                  Premier rendez-vous : <strong>{rdv.firstAppointmentPriceEur}&nbsp;€ TTC</strong>, réglé <strong>sur place</strong>. Aucun paiement en ligne.
+                  Premier rendez-vous : <strong>{rdv.firstAppointmentPriceEur}&nbsp;€</strong>, réglé <strong>sur place</strong>. Aucun paiement en ligne.
                 </p>
               </div>
             </div>
             <p class="text-eerie leading-relaxed">
               Déjà suivi par EDAME ? Utilisez le{' '}
-              <a href="/contact/" class="text-sage font-semibold underline hover:no-underline">formulaire de contact</a>{' '}
+              <a href="/contact/" class="text-brand-blue font-semibold underline hover:no-underline">formulaire de contact</a>{' '}
               pour la suite de l’accompagnement.
             </p>
-            <p class="text-sm text-eerie/80">
+            <p class="text-sm text-ink-muted">
               Besoin d’aide ?{' '}
-              <a href={`tel:${siteConfig.contact.phoneTel}`} class="text-sage font-medium underline hover:no-underline">{siteConfig.contact.phone}</a>
+              <a href={`tel:${siteConfig.contact.phoneTel}`} class="inline-flex items-center min-h-9 py-0.5 text-brand-blue font-semibold underline hover:no-underline">{siteConfig.contact.phone}</a>
               {' · '}
-              <a href={`mailto:${siteConfig.contact.email}`} class="text-sage font-medium underline hover:no-underline break-all">{siteConfig.contact.email}</a>
+              <a href={`mailto:${siteConfig.contact.email}`} class="inline-flex items-center min-h-9 py-0.5 text-brand-blue font-semibold underline hover:no-underline break-all">{siteConfig.contact.email}</a>
             </p>
           </div>
         </div>
       </div>
     </section>
+    <CtaBand />
   </main>
   <Footer />
 
@@ -308,7 +294,7 @@ const fieldClass = 'edame-input';
             btn.innerHTML =
               '<span class="block font-semibold text-eerie">' +
               parts.dayCap +
-              '</span><span class="block text-sm text-eerie/80 mt-0.5">' +
+              '</span><span class="block text-sm text-ink-muted mt-0.5">' +
               parts.time +
               ' · À domicile · 1 h 30</span>';
             btn.addEventListener('click', () => selectSlot(slot.id));

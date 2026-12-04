@@ -88,3 +88,16 @@
 .has-mobile-bar {
   @apply pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:pb-0;
 }
+
+.hero-underline {
+  background: linear-gradient(transparent 62%, #39cb20 62%);
+  padding-inline: 0.05em;
+}
+
+.mockup-card {
+  @apply bg-white rounded-3xl border border-sand/80 shadow-[0_8px_32px_rgba(20,101,117,0.08)];
+}
+
+.body-cookie-pad #cookie-banner:not(.hidden) ~ * {
+  /* géré via position du bandeau */
+}

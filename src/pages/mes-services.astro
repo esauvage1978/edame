@@ -2,39 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InnerPageHero from '../components/InnerPageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { siteConfig } from '../config';
 
 const rdvPrice = siteConfig.rendezVous.firstAppointmentPriceEur;
-import HeroImage from '../components/HeroImage.astro';
-import heroMesServices from '../assets/heroes/hero-mes-services.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
-
-const heroPreload = await getHeroAvifPreload(heroMesServices);
 ---
 
 <BaseLayout
   title="Mes services : accompagnement éducatif à domicile et à l'école | EDAME"
   description="Modalités d'accompagnement EDAME : séances à domicile ou école, public à partir de 6 ans (TSA, TDAH, phobie scolaire). Lille, Dunkerque, Armentières."
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroMesServices} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-eerie/45"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Mes services</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl">
-          Livret d'accueil : accompagnement personnalisé, école–maison–soins
-        </p>
-      </div>
-    </section>
+    <InnerPageHero title="Mes services" lead="Livret d'accueil : accompagnement personnalisé, école–maison–soins" />
 
-    <section class="py-16 lg:py-24 bg-cream">
+    <section class="py-14 sm:py-20 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold text-eerie text-center mb-4">Pour qui ?</h2>
         <p class="text-lg text-eerie text-center max-w-3xl mx-auto mb-8">
@@ -84,7 +67,7 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
               Un <strong>premier échange</strong> par téléphone ou par e-mail permet de valider la demande d'accompagnement (secteur, besoin) ou d'orienter. Le <strong>livret d'accueil</strong> est envoyé par mail après cet échange.
             </li>
             <li>
-              Un <strong>premier rendez-vous</strong> à domicile (1 h 30) est proposé, <strong>facturé {rdvPrice}&nbsp;€ TTC</strong> sur place : rencontrer la famille, cibler la problématique et déterminer un temps d'observation. Les <strong>nouveaux bénéficiaires</strong> peuvent le réserver sur la page{' '}
+              Un <strong>premier rendez-vous</strong> à domicile (1 h 30) est proposé, <strong>facturé {rdvPrice}&nbsp;€</strong> sur place : rencontrer la famille, cibler la problématique et déterminer un temps d'observation. Les <strong>nouveaux bénéficiaires</strong> peuvent le réserver sur la page{' '}
               <a href="/rendez-vous/" class="text-sage font-semibold underline hover:no-underline">Prendre rendez-vous</a>.
             </li>
             <li>
@@ -182,6 +165,7 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
         </div>
       </div>
     </section>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

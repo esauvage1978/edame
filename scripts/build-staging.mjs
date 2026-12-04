@@ -15,6 +15,7 @@ process.env.SITE_URL = siteUrl;
 process.env.SITE_NOINDEX = 'true';
 
 execSync('npm run build', { cwd: root, stdio: 'inherit', env: process.env });
+execSync('node scripts/prepare-dist-php.mjs', { cwd: root, stdio: 'inherit' });
 
 const dist = join(root, 'dist');
 writeFileSync(
@@ -30,14 +31,13 @@ if (existsSync(stage)) {
 }
 mkdirSync(stage, { recursive: true });
 cpSync(dist, join(stage, 'dist'), { recursive: true });
-cpSync(apiSrc, join(stage, 'api'), { recursive: true });
 
 writeFileSync(
   join(stage, 'README-DEPLOY.txt'),
   [
     'Déploiement test EDAME (manuso.fr)',
     '1. Envoyer le CONTENU de dist/ à la racine du site.',
-    '2. Envoyer le dossier api/ au même niveau (public/api).',
+    '2. Le dossier dist/ inclut déjà api/ (pour PHP et créneaux RDV).',
     '3. Vérifier droits écriture sur api/data/',
     '4. Adapter rdv-config.php (cancel_hmac_secret, public_site_url).',
     '',
@@ -49,5 +49,5 @@ writeFileSync(
 const artifactDir = '/opt/cursor/artifacts';
 mkdirSync(artifactDir, { recursive: true });
 const archive = join(artifactDir, 'edame-manuso-staging.tar.gz');
-execSync(`tar -czf "${archive}" -C "${stage}" dist api README-DEPLOY.txt`, { cwd: root });
+execSync(`tar -czf "${archive}" -C "${stage}" dist README-DEPLOY.txt`, { cwd: root });
 console.log('Archive :', archive);

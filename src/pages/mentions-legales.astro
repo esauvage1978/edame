@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InnerPageHero from '../components/InnerPageHero.astro';
 import { siteConfig } from '../config';
 ---
 
@@ -11,11 +12,11 @@ import { siteConfig } from '../config';
   noIndex
 >
   <Header />
-  <main class="py-16 lg:py-24">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-3xl font-bold text-eerie mb-8">Mentions légales</h1>
-      
-      <div class="prose prose-sage max-w-none space-y-8 text-eerie/90">
+  <main>
+    <InnerPageHero title="Mentions légales" />
+    <section class="py-14 bg-surface">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mockup-card p-8 sm:p-10">
+      <div class="space-y-8 text-ink-muted leading-relaxed">
         <section>
           <h2 class="text-xl font-semibold text-eerie mb-4">1. Éditeur du site</h2>
           <p>
@@ -97,6 +98,7 @@ import { siteConfig } from '../config';
         </section>
       </div>
     </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
