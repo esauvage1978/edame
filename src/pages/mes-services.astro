@@ -77,7 +77,8 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
           </h2>
           <ol class="mt-6 space-y-4 text-lg text-eerie max-w-3xl list-decimal pl-6 leading-relaxed">
             <li>
-              Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong> contactent EDAME via le <strong>formulaire de contact</strong> sur <a href="https://edame.fr" class="text-sage font-semibold underline hover:no-underline">edame.fr</a>.
+              Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong> contactent EDAME via le <strong>formulaire de contact</strong> sur{' '}
+              <a href={siteConfig.siteUrl} class="text-sage font-semibold underline hover:no-underline">{siteConfig.siteUrl.replace(/^https:\/\//, '')}</a>.
             </li>
             <li>
               Un <strong>entretien téléphonique gratuit (15 minutes)</strong>, ou des <strong>échanges par courriel</strong>, permettent de valider la demande d'accompagnement (secteur, besoin) ou d'orienter. Le <strong>livret d'accueil</strong> est envoyé par mail après cet échange.

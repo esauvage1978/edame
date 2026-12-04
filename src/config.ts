@@ -1,6 +1,8 @@
+import { getSiteUrl } from './utils/site';
+
 /**
  * Configuration EDAME — l'Éduc À la Maison et à l'École
- * Livret d'accueil + https://edame.fr
+ * Livret d'accueil + URL du site (SITE_URL au build, défaut edame.fr)
  */
 export const siteConfig = {
   name: 'EDAME',
@@ -9,7 +11,7 @@ export const siteConfig = {
   founderName: 'Leduc Delphine',
   /** Création du projet EDAME */
   projectSince: 2024,
-  siteUrl: 'https://edame.fr',
+  siteUrl: getSiteUrl(),
   linkedinUrl: 'https://www.linkedin.com/company/edame/',
   /** Image Open Graph (1200×630, fond opaque) */
   ogImage: '/image/og-edame.png',
