@@ -1,23 +1,61 @@
 <?php
 /**
- * Configuration prise de rendez-vous (miroir de src/config.ts — contact.email).
- * À mettre à jour si l’adresse de contact change côté site.
+ * Configuration prise de rendez-vous.
+ * Horaires, indisponibilités et secrets : modifier ce fichier sur le serveur.
  */
 return [
     'site_name' => 'EDAME',
+    /** URL publique du site (liens d’annulation dans les e-mails) */
+    'public_site_url' => getenv('SITE_URL') ?: 'https://edame.fr',
     'contact_email' => 'contact@edame.fr',
-    /** Expéditeur des e-mails automatiques (domaine edame.fr, IONOS) */
     'mail_from' => 'noreply@edame.fr',
     'mail_from_name' => 'EDAME — prise de rendez-vous',
     'timezone' => 'Europe/Paris',
-    /** Délai minimum avant le premier créneau réservable (jours) */
     'min_days_ahead' => 7,
-    /** Fenêtre d’affichage des créneaux (semaines) */
     'weeks_ahead' => 8,
-    /** Tarif premier rendez-vous (affiché et rappelé dans les e-mails) */
     'first_appointment_price_eur' => 38,
-    /** Anti-spam : délai minimal de remplissage du formulaire (secondes) */
     'min_form_seconds' => 5,
-    /** Anti-spam : réservations max par IP sur 24 h */
     'max_bookings_per_ip_per_day' => 3,
+    /**
+     * Secret HMAC pour les liens d’annulation (à remplacer en production).
+     * Ex. : bin2hex(random_bytes(32))
+     */
+    'cancel_hmac_secret' => 'CHANGEZ_MOI_en_production_32_caracteres_min',
+    /**
+     * Créneaux récurrents (un par demi-journée).
+     * dow : 1=lundi … 7=dimanche ; first_saturday_of_month : true pour le 1er samedi uniquement.
+     */
+    'schedule' => [
+        [
+            'dow' => 1,
+            'start' => '09:00',
+            'end' => '10:30',
+            'suffix' => 'lun',
+            'label' => 'Lundi 9h00 – 10h30',
+        ],
+        [
+            'dow' => 2,
+            'start' => '18:00',
+            'end' => '19:30',
+            'suffix' => 'mar',
+            'label' => 'Mardi 18h00 – 19h30',
+        ],
+        [
+            'dow' => 5,
+            'start' => '09:00',
+            'end' => '10:30',
+            'suffix' => 'ven',
+            'label' => 'Vendredi 9h00 – 10h30',
+        ],
+        [
+            'dow' => 6,
+            'start' => '09:00',
+            'end' => '10:30',
+            'suffix' => 'sam1',
+            'label' => 'Samedi (1er du mois) 9h00 – 10h30',
+            'first_saturday_of_month' => true,
+        ],
+    ],
+    /** Fichier JSON des dates bloquées (relatif à public/api/data/) */
+    'blocked_dates_file' => 'blocked.json',
 ];

@@ -75,22 +75,33 @@ function rdv_is_first_saturday_of_month(DateTimeImmutable $date): bool
  */
 function rdv_slot_templates_for_date(DateTimeImmutable $date): array
 {
-    $dow = (int) $date->format('N'); // 1=lun … 7=dim
+    $dow = (int) $date->format('N');
     $ymd = $date->format('Y-m-d');
-
-    if ($dow === 1) {
-        return [rdv_make_slot($ymd, 'lun', '09:00', '10:30', 'Lundi 9h00 – 10h30')];
+    $rules = rdv_config()['schedule'] ?? [];
+    if (!is_array($rules)) {
+        return [];
     }
-    if ($dow === 2) {
-        return [rdv_make_slot($ymd, 'mar', '18:00', '19:30', 'Mardi 18h00 – 19h30')];
+    $slots = [];
+    foreach ($rules as $rule) {
+        if (!is_array($rule)) {
+            continue;
+        }
+        if ((int) ($rule['dow'] ?? 0) !== $dow) {
+            continue;
+        }
+        if (!empty($rule['first_saturday_of_month']) && !rdv_is_first_saturday_of_month($date)) {
+            continue;
+        }
+        $start = (string) ($rule['start'] ?? '');
+        $end = (string) ($rule['end'] ?? '');
+        $suffix = (string) ($rule['suffix'] ?? 'slot');
+        $label = (string) ($rule['label'] ?? ($start . ' – ' . $end));
+        if ($start === '' || $end === '') {
+            continue;
+        }
+        $slots[] = rdv_make_slot($ymd, $suffix, $start, $end, $label);
     }
-    if ($dow === 5) {
-        return [rdv_make_slot($ymd, 'ven', '09:00', '10:30', 'Vendredi 9h00 – 10h30')];
-    }
-    if ($dow === 6 && rdv_is_first_saturday_of_month($date)) {
-        return [rdv_make_slot($ymd, 'sam1', '09:00', '10:30', 'Samedi (1er du mois) 9h00 – 10h30')];
-    }
-    return [];
+    return $slots;
 }
 
 function rdv_make_slot(string $ymd, string $suffix, string $startTime, string $endTime, string $label): array
@@ -162,9 +173,13 @@ function rdv_load_booked_slot_ids(): array
     }
     $map = [];
     foreach ($bookings as $b) {
-        if (is_array($b) && !empty($b['slot_id']) && is_string($b['slot_id'])) {
-            $map[$b['slot_id']] = true;
+        if (!is_array($b) || empty($b['slot_id']) || !is_string($b['slot_id'])) {
+            continue;
         }
+        if (($b['status'] ?? 'active') === 'cancelled') {
+            continue;
+        }
+        $map[$b['slot_id']] = true;
     }
     return $map;
 }
@@ -387,4 +402,118 @@ function rdv_sanitize_string(string $s, int $maxLen): string
         $s = substr($s, 0, $maxLen);
     }
     return $s;
+}
+
+function rdv_public_base_url(): string
+{
+    $cfg = rdv_config();
+    $url = rtrim((string) ($cfg['public_site_url'] ?? 'https://edame.fr'), '/');
+    return $url;
+}
+
+function rdv_cancel_token_create(string $bookingId, string $slotId): string
+{
+    $secret = (string) rdv_config()['cancel_hmac_secret'];
+    $payload = $bookingId . '|' . $slotId;
+    $sig = hash_hmac('sha256', $payload, $secret);
+    return rtrim(strtr(base64_encode($payload . '|' . $sig), '+/', '-_'), '=');
+}
+
+/** @return array{booking_id: string, slot_id: string}|null */
+function rdv_cancel_token_verify(string $token): ?array
+{
+    $secret = (string) rdv_config()['cancel_hmac_secret'];
+    $pad = strlen($token) % 4;
+    if ($pad > 0) {
+        $token .= str_repeat('=', 4 - $pad);
+    }
+    $raw = base64_decode(strtr($token, '-_', '+/'), true);
+    if ($raw === false || !str_contains($raw, '|')) {
+        return null;
+    }
+    $parts = explode('|', $raw);
+    if (count($parts) !== 3) {
+        return null;
+    }
+    [$bookingId, $slotId, $sig] = $parts;
+    $expected = hash_hmac('sha256', $bookingId . '|' . $slotId, $secret);
+    if (!hash_equals($expected, $sig)) {
+        return null;
+    }
+    return ['booking_id' => $bookingId, 'slot_id' => $slotId];
+}
+
+function rdv_cancel_url(string $bookingId, string $slotId): string
+{
+    $token = rdv_cancel_token_create($bookingId, $slotId);
+    return rdv_public_base_url() . '/api/rdv-cancel.php?token=' . rawurlencode($token);
+}
+
+function rdv_build_ics(array $booking, array $slot): string
+{
+    $uid = 'edame-rdv-' . $booking['id'] . '@edame.fr';
+    $dtstamp = gmdate('Ymd\THis\Z');
+    $start = new DateTimeImmutable($slot['start_iso']);
+    $end = new DateTimeImmutable($slot['end_iso']);
+    $dtstart = $start->setTimezone(new DateTimeZone('UTC'))->format('Ymd\THis\Z');
+    $dtend = $end->setTimezone(new DateTimeZone('UTC'))->format('Ymd\THis\Z');
+    $summary = 'EDAME — premier rendez-vous';
+    $location = $booking['adresse_domicile'] ?? 'Domicile';
+    $desc = 'Parent : ' . ($booking['parent_prenom'] ?? '') . ' ' . ($booking['parent_nom'] ?? '') . "\\n";
+    $desc .= 'Enfant : ' . ($booking['enfant_prenom'] ?? '') . ' (' . ($booking['enfant_age'] ?? '') . ')';
+
+    return implode("\r\n", [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//EDAME//RDV//FR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' . $uid,
+        'DTSTAMP:' . $dtstamp,
+        'DTSTART:' . $dtstart,
+        'DTEND:' . $dtend,
+        'SUMMARY:' . rdv_ics_escape($summary),
+        'LOCATION:' . rdv_ics_escape($location),
+        'DESCRIPTION:' . rdv_ics_escape($desc),
+        'END:VEVENT',
+        'END:VCALENDAR',
+        '',
+    ]);
+}
+
+function rdv_ics_escape(string $s): string
+{
+    return str_replace(["\r", "\n", ',', ';'], ['', '\\n', '\\,', '\\;'], $s);
+}
+
+function rdv_mail_utf8_with_ics(string $to, string $subject, string $body, string $replyTo, string $icsBody, string $icsFilename): bool
+{
+    $cfg = rdv_config();
+    $from = $cfg['mail_from'];
+    $fromName = $cfg['mail_from_name'];
+    $fromHeader = function_exists('mb_encode_mimeheader') ? mb_encode_mimeheader($fromName, 'UTF-8') : $fromName;
+    $boundary = 'edame_' . bin2hex(random_bytes(8));
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+
+    $headers = [
+        'MIME-Version: 1.0',
+        'From: ' . $fromHeader . " <{$from}>",
+        'Reply-To: ' . $replyTo,
+        'X-Mailer: EDAME-RDV',
+        'Content-Type: multipart/mixed; boundary="' . $boundary . '"',
+    ];
+
+    $message = "--{$boundary}\r\n";
+    $message .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+    $message .= $body . "\r\n\r\n";
+    $message .= "--{$boundary}\r\n";
+    $message .= 'Content-Type: text/calendar; charset=UTF-8; method=PUBLISH; name="' . $icsFilename . "\"\r\n";
+    $message .= "Content-Transfer-Encoding: 8bit\r\n";
+    $message .= 'Content-Disposition: attachment; filename="' . $icsFilename . "\"\r\n\r\n";
+    $message .= $icsBody . "\r\n";
+    $message .= "--{$boundary}--\r\n";
+
+    return @mail($to, $encodedSubject, $message, implode("\r\n", $headers));
 }

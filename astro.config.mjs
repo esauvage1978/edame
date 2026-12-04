@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import tailwindcss from '@tailwindcss/vite';
 
@@ -63,4 +65,16 @@ export default defineConfig({
       },
     }),
   ],
+
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      if (!siteNoIndex) return;
+      const out = new URL('.', dir).pathname;
+      writeFileSync(
+        join(out, 'robots.txt'),
+        ['# Préproduction — ne pas indexer', 'User-agent: *', 'Disallow: /', ''].join('\n'),
+        'utf8'
+      );
+    },
+  },
 });

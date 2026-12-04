@@ -1,39 +1,90 @@
 @import "tailwindcss";
 
-/* DM Sans auto-hébergée (variable, latin, SIL OFL) — plus d’appel à fonts.googleapis.com */
+/* ——— Design system EDAME (refonte) ——— */
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
 }
 
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
 
 @theme {
-  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-cream: #f0fafc;
-  --color-eerie: #1a2e33;
-  /* Marque EDAME */
-  --color-edame: #2cafc4;
-  --color-edame-dark: #1f8fa5;
-  --color-edame-light: #5bc4d6;
-  --color-edame-green: #30d431;
-  --color-edame-green-dark: #26b028;
-  /* Boutons verts : contraste suffisant avec texte blanc (WCAG) */
-  --color-edame-btn: #115c12;
-  --color-edame-btn-hover: #0d4810;
-  /* Alias rétrocompatibilité utilitaires existants */
-  --color-sage: #2cafc4;
-  --color-sage-dark: #1a6b7a;
-  --color-sage-light: #5bc4d6;
-  --color-terracotta: #2cafc4;
-  --color-warm-beige: #e8f7f9;
-  --color-sand: #e2f4f8;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Nunito Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #f0f9f8;
+  --color-ink: #146575;
+  --color-ink-muted: #3d6b75;
+
+  --color-brand-green: #39cb20;
+  --color-brand-green-dark: #168323;
+  --color-brand-turquoise: #28a9c2;
+  --color-brand-blue: #146575;
+
+  /* Alias utilisitaires (pages existantes + refonte) */
+  --color-cream: #f0f9f8;
+  --color-eerie: #146575;
+  --color-edame: #28a9c2;
+  --color-edame-dark: #146575;
+  --color-edame-light: #6ecade;
+  --color-edame-green: #39cb20;
+  --color-edame-green-dark: #168323;
+  --color-edame-btn: #168323;
+  --color-edame-btn-hover: #0f6319;
+  --color-sage: #28a9c2;
+  --color-sage-dark: #146575;
+  --color-sage-light: #6ecade;
+  --color-sand: #e3f3f1;
+  --color-warm-beige: #e8f6f4;
+  --color-terracotta: #28a9c2;
 }
 
-/* Portrait « détouré » visuel : fondu sur les bords (me.jpg) */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
 .portrait-edame {
   -webkit-mask-image: radial-gradient(ellipse 90% 94% at 50% 38%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 90% 94% at 50% 38%, #000 55%, transparent 100%);
+}
+
+/* Cartes et formulaires (refonte) */
+.edame-card {
+  @apply bg-white rounded-3xl border border-sand shadow-lg;
+}
+
+.edame-input {
+  @apply w-full min-h-11 px-4 py-3 rounded-2xl border border-sand bg-surface text-ink placeholder:text-ink-muted/60 focus:border-brand-turquoise focus:ring-2 focus:ring-brand-turquoise/25 outline-none transition-all;
+}
+
+.edame-btn-primary {
+  @apply inline-flex items-center justify-center min-h-11 px-6 py-3 bg-brand-green-dark text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-turquoise;
+}
+
+.edame-btn-secondary {
+  @apply inline-flex items-center justify-center min-h-11 px-6 py-3 bg-white text-brand-blue font-semibold rounded-full border-2 border-brand-turquoise/30 hover:bg-sand transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-turquoise;
+}
+
+/* Espace pour la barre mobile fixe */
+.has-mobile-bar {
+  @apply pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:pb-0;
 }

@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:staging": "node scripts/build-staging.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "favicons": "node scripts/generate-favicons.mjs",
@@ -20,6 +21,8 @@
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
+    "lighthouse": "^13.7.0",
+    "playwright": "^1.65.2",
     "png-to-ico": "^3.0.1",
     "sharp": "^0.34.5"
   }

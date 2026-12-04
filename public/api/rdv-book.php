@@ -98,6 +98,7 @@ $result = rdv_with_bookings_lock(function (array $data) use ($slotId, $cfg, $ip,
         'adresse_domicile' => $adresse,
         'motif' => $motif,
         'ip' => $ip,
+        'status' => 'active',
         'created_at' => rdv_now()->format(DateTimeInterface::ATOM),
     ];
 
@@ -156,13 +157,21 @@ $familyBody = implode("\n", [
     '',
     'Tarif du premier rendez-vous : ' . $price . ' € TTC, à régler sur place le jour du rendez-vous (aucun paiement en ligne).',
     '',
-    'En cas d’empêchement, merci de prévenir EDAME le plus tôt possible :',
-    $contactEmail . ' — ' . $cfg['site_name'],
+    'Pour annuler en ligne (libère le créneau) :',
+    rdv_cancel_url($booking['id'], $slot['id']),
     '',
     'Référence : ' . $booking['id'],
 ]);
 
-rdv_mail_utf8($contactEmail, '[EDAME] Nouveau rendez-vous — ' . $slot['date'], $adminBody, $email);
+$ics = rdv_build_ics($booking, $slot);
+rdv_mail_utf8_with_ics(
+    $contactEmail,
+    '[EDAME] Nouveau rendez-vous — ' . $slot['date'],
+    $adminBody . "\n\nFichier joint : export agenda (.ics).",
+    $email,
+    $ics,
+    'edame-rdv-' . $booking['id'] . '.ics'
+);
 rdv_mail_utf8($email, 'Confirmation de votre rendez-vous EDAME', $familyBody, $contactEmail);
 
 rdv_json_response([

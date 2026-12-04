@@ -1,42 +1,25 @@
 ---
 import { siteConfig } from '../config';
+import SiteLogo from './SiteLogo.astro';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-sage-dark text-white mt-auto">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid md:grid-cols-3 gap-8">
+<footer class="bg-brand-blue text-white mt-auto">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid md:grid-cols-3 gap-10">
       <div>
-        <div class="inline-block rounded-xl bg-white p-3 shadow-sm">
-          <picture>
-            <source
-              type="image/avif"
-              srcset="/image/logo-96.avif 1x, /image/logo-192.avif 2x, /image/logo-288.avif 3x"
-            />
-            <source
-              type="image/webp"
-              srcset="/image/logo-96.webp 1x, /image/logo-192.webp 2x, /image/logo-288.webp 3x"
-            />
-            <img
-              src="/image/logo-192.png"
-              alt="EDAME"
-              class="h-12 w-auto object-contain"
-              width="96"
-              height="75"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+        <div class="inline-block rounded-2xl bg-white p-4 shadow-sm">
+          <SiteLogo size="footer" />
         </div>
-        <p class="font-semibold text-lg mt-3">{siteConfig.name}</p>
-        <p class="text-white text-sm mt-1">{siteConfig.tagline}</p>
+        <p class="font-display font-bold text-lg mt-4">{siteConfig.name}</p>
+        <p class="text-white/90 text-sm mt-1 leading-relaxed">{siteConfig.tagline}</p>
         {siteConfig.linkedinUrl && (
           <a
             href={siteConfig.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-block mt-3 text-white hover:underline text-sm font-medium"
+            class="inline-flex items-center min-h-11 mt-3 text-white hover:underline text-sm font-medium"
           >
             LinkedIn
           </a>
@@ -44,49 +27,46 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div>
-        <h3 class="font-semibold mb-3">Navigation</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href="/qui-suis-je/" class="text-white hover:underline transition-colors">Qui suis-je ?</a></li>
-          <li><a href="/mes-services/" class="text-white hover:underline transition-colors">Mes services</a></li>
-          <li><a href="/blog/" class="text-white hover:underline transition-colors">Blog</a></li>
-          <li><a href="/contact/" class="text-white hover:underline transition-colors">Contact</a></li>
+        <h3 class="font-display font-bold text-lg mb-3">Navigation</h3>
+        <ul class="space-y-1 text-sm">
+          <li><a href="/qui-suis-je/" class="inline-flex min-h-11 items-center text-white/95 hover:underline">Qui suis-je ?</a></li>
+          <li><a href="/mes-services/" class="inline-flex min-h-11 items-center text-white/95 hover:underline">Services et tarifs</a></li>
+          <li><a href="/rendez-vous/" class="inline-flex min-h-11 items-center text-white/95 hover:underline">Prendre rendez-vous</a></li>
+          <li><a href="/blog/" class="inline-flex min-h-11 items-center text-white/95 hover:underline">Blog</a></li>
+          <li><a href="/contact/" class="inline-flex min-h-11 items-center text-white/95 hover:underline">Contact</a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="font-semibold mb-3">Contact</h3>
-        <p class="text-white text-sm">
+        <h3 class="font-display font-bold text-lg mb-3">Contact</h3>
+        <p class="text-white/95 text-sm leading-relaxed">
           {siteConfig.contact.addressLine}<br />
           {siteConfig.contact.codePostal} {siteConfig.contact.ville}
         </p>
-        <p class="text-white text-sm mt-3">
-          <a href={`tel:${siteConfig.contact.phoneTel}`} class="hover:underline block">{siteConfig.contact.phone}</a>
+        <p class="text-sm mt-3">
+          <a href={`tel:${siteConfig.contact.phoneTel}`} class="inline-flex min-h-11 items-center hover:underline">{siteConfig.contact.phone}</a>
         </p>
-        <p class="text-white text-sm mt-2">
-          <a href={`mailto:${siteConfig.contact.email}`} class="hover:underline break-all">{siteConfig.contact.email}</a>
+        <p class="text-sm">
+          <a href={`mailto:${siteConfig.contact.email}`} class="inline-flex min-h-11 items-center hover:underline break-all">{siteConfig.contact.email}</a>
         </p>
-        <p class="text-white/90 text-sm mt-2">{siteConfig.contact.zone}</p>
+        <p class="text-white/85 text-sm mt-2 leading-relaxed">{siteConfig.contact.zone}</p>
       </div>
     </div>
 
-    <div class="border-t border-white/20 mt-8 pt-8">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white">
-        <p>© {currentYear} {siteConfig.name} — {siteConfig.tagline}. Tous droits réservés.</p>
-        <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1 items-center">
-          <li><a href="/mentions-legales/" class="text-white hover:underline transition-colors">Mentions légales</a></li>
-          <li><a href="/politique-confidentialite/" class="text-white hover:underline transition-colors">Confidentialité</a></li>
-          <li><a href="/cookies/" class="text-white hover:underline transition-colors">Politique cookies</a></li>
+    <div class="border-t border-white/20 mt-10 pt-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/90">
+        <p class="text-center sm:text-left">© {currentYear} {siteConfig.name}. Tous droits réservés.</p>
+        <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2 items-center">
+          <li><a href="/mentions-legales/" class="hover:underline">Mentions légales</a></li>
+          <li><a href="/politique-confidentialite/" class="hover:underline">Confidentialité</a></li>
+          <li><a href="/cookies/" class="hover:underline">Cookies</a></li>
           <li>
-            <button
-              type="button"
-              data-cookie-preferences
-              class="text-white hover:underline transition-colors text-sm bg-transparent border-0 p-0 cursor-pointer font-sans"
-            >
+            <button type="button" data-cookie-preferences class="hover:underline bg-transparent border-0 p-0 cursor-pointer font-sans text-inherit">
               Gérer les cookies
             </button>
           </li>
-          <li><a href="/cgv/" class="text-white hover:underline transition-colors">CGV</a></li>
-          <li><a href="/cgu/" class="text-white hover:underline transition-colors">CGU</a></li>
+          <li><a href="/cgv/" class="hover:underline">CGV</a></li>
+          <li><a href="/cgu/" class="hover:underline">CGU</a></li>
         </ul>
       </div>
     </div>

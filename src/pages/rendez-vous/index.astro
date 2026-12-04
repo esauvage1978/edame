@@ -1,18 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import HeroImage from '../components/HeroImage.astro';
-import { siteConfig } from '../config';
-import heroContact from '../assets/heroes/hero-contact.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import HeroImage from '../../components/HeroImage.astro';
+import { siteConfig } from '../../config';
+import heroContact from '../../assets/heroes/hero-contact.jpg';
+import { getHeroAvifPreload } from '../../utils/hero';
 
 const rdv = siteConfig.rendezVous;
 const heroPreload = await getHeroAvifPreload(heroContact);
-
-/** Classes identiques au formulaire de contact (`src/pages/contact.astro`). */
-const fieldClass =
-  'w-full px-4 py-3 rounded-lg border border-sand bg-cream focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition-all';
+const fieldClass = 'edame-input';
 ---
 
 <BaseLayout
@@ -27,7 +24,7 @@ const fieldClass =
     <section class="relative py-20 lg:py-28 overflow-hidden">
       <div class="absolute inset-0 z-0">
         <HeroImage src={heroContact} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-eerie/50"></div>
+        <div class="absolute inset-0 bg-brand-blue/55"></div>
       </div>
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="text-4xl sm:text-5xl font-bold text-white">Prendre rendez-vous</h1>
@@ -39,11 +36,11 @@ const fieldClass =
       </div>
     </section>
 
-    <section class="py-16 lg:py-24 bg-cream">
+    <section class="py-14 sm:py-20 bg-surface">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-xl border border-sand">
-            <h2 class="text-2xl font-bold text-eerie mb-6">Réserver un créneau</h2>
+          <div class="edame-card p-6 sm:p-8 lg:p-10">
+            <h2 class="text-2xl font-bold mb-6">Réserver un créneau</h2>
             <p id="rdv-status" class="hidden rounded-lg px-4 py-3 text-sm font-medium mb-6" role="status" aria-live="polite"></p>
 
             <div id="rdv-loading" class="text-eerie text-center py-6">Chargement des créneaux disponibles…</div>
@@ -185,7 +182,7 @@ const fieldClass =
           </div>
 
           <div class="space-y-6">
-            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-lg border border-sand">
+            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
               <span class="text-2xl" aria-hidden="true">🕐</span>
               <div>
                 <h3 class="font-semibold text-eerie">Créneaux proposés</h3>
@@ -200,7 +197,7 @@ const fieldClass =
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-lg border border-sand">
+            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
               <span class="text-2xl" aria-hidden="true">🏠</span>
               <div>
                 <h3 class="font-semibold text-eerie">Lieu du rendez-vous</h3>
@@ -209,7 +206,7 @@ const fieldClass =
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-lg border border-sand">
+            <div class="flex items-start gap-4 p-4 edame-card shadow-md">
               <span class="text-2xl" aria-hidden="true">💶</span>
               <div>
                 <h3 class="font-semibold text-eerie">Tarif</h3>
@@ -353,14 +350,13 @@ const fieldClass =
             const msg = errorMessages[result.error] || 'La réservation a échoué. Réessayez ou contactez EDAME.';
             throw new Error(msg);
           }
-          showStatus('ok', result.message || 'Rendez-vous confirmé.');
-          form.reset();
-          startedEl.value = String(Math.floor(Date.now() / 1000));
-          slotInput.value = '';
-          slotsEl.innerHTML = '';
-          loadingEl.classList.remove('hidden');
-          loadingEl.textContent = 'Mise à jour des créneaux…';
-          await loadSlots();
+          const slot = result.slot || {};
+          const q = new URLSearchParams({
+            ref: result.booking_id || '',
+            date: slot.date ? `${slot.date} ${slot.start || ''}`.trim() : '',
+          });
+          window.location.href = '/rendez-vous/confirmation/?' + q.toString();
+          return;
         } catch (err) {
           showStatus('error', err.message || 'Erreur.');
           submitBtn.disabled = !slotInput.value;

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 import { siteConfig } from '../config';
 import { isSiteNoIndex } from '../utils/site';
 
@@ -39,7 +40,7 @@ const isDefaultOg = image === siteConfig.ogImage;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2cafc4" />
+    <meta name="theme-color" content="#146575" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -92,8 +93,9 @@ const isDefaultOg = image === siteConfig.ogImage;
     )}
     <SchemaOrg />
   </head>
-  <body class="font-sans antialiased bg-cream text-eerie min-h-screen flex flex-col">
+  <body class="font-sans antialiased bg-surface text-ink min-h-screen flex flex-col has-mobile-bar">
     <slot />
+    <MobileActionBar />
     <CookieBanner />
   </body>
 </html>

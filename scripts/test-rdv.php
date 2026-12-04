@@ -81,5 +81,16 @@ if (count($slots) > 0) {
     @unlink($bookPath);
 }
 
+$tok = rdv_cancel_token_create('testid', '2026-01-05_lun');
+$verified = rdv_cancel_token_verify($tok);
+assert_true($verified !== null && $verified['booking_id'] === 'testid', 'token annulation HMAC');
+assert_true(rdv_cancel_token_verify('invalid') === null, 'token invalide refusé');
+
+$ics = rdv_build_ics(
+    ['id' => 'x', 'parent_prenom' => 'A', 'parent_nom' => 'B', 'enfant_prenom' => 'C', 'enfant_age' => '8', 'adresse_domicile' => 'Lille'],
+    ['start_iso' => '2026-01-05T09:00:00+01:00', 'end_iso' => '2026-01-05T10:30:00+01:00']
+);
+assert_true(str_contains($ics, 'BEGIN:VCALENDAR'), 'génération ICS');
+
 echo $failures === 0 ? "\nTous les tests RDV sont passés.\n" : "\n{$failures} échec(s).\n";
 exit($failures === 0 ? 0 : 1);

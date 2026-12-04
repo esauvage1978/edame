@@ -1,0 +1,26 @@
+---
+interface Props {
+  class?: string;
+  /** large : header desktop */
+  size?: 'header' | 'footer';
+}
+
+const { class: className = '', size = 'header' } = Astro.props;
+const imgClass =
+  size === 'header'
+    ? 'h-[7rem] w-auto sm:h-[7.5rem] lg:h-[10rem] lg:max-h-[10.625rem] object-contain'
+    : 'h-16 w-auto object-contain';
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset="/image/logo-192.avif 1x, /image/logo-288.avif 2x" />
+  <source type="image/webp" srcset="/image/logo-192.webp 1x, /image/logo-288.webp 2x" />
+  <img
+    src="/image/logo-192.png"
+    alt="EDAME — l'Éduc À la Maison et à l'École"
+    class={imgClass}
+    width="192"
+    height="150"
+    decoding="async"
+  />
+</picture>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { siteConfig } from '../../config';
+
+const ref = Astro.url.searchParams.get('ref') ?? '';
+const date = Astro.url.searchParams.get('date') ?? '';
+---
+
+<BaseLayout
+  title={`Rendez-vous confirmé | ${siteConfig.name}`}
+  description="Votre demande de premier rendez-vous EDAME est enregistrée. Un e-mail de confirmation vous a été envoyé."
+  noIndex={true}
+>
+  <Header />
+  <main class="py-12 sm:py-20 bg-surface flex-1">
+    <div class="max-w-xl mx-auto px-4 text-center">
+      <div class="edame-card p-8 sm:p-10">
+        <p class="text-4xl mb-4" aria-hidden="true">✓</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-brand-green-dark">Rendez-vous confirmé</h1>
+        <p class="mt-4 text-ink-muted leading-relaxed">
+          Merci ! Un e-mail récapitulatif vient de vous être envoyé{date ? ` pour le ${date}` : ''}.
+          Le tarif de <strong>38&nbsp;€ TTC</strong> se règle <strong>sur place</strong> le jour du rendez-vous.
+        </p>
+        {ref && (
+          <p class="mt-3 text-sm text-ink-muted">
+            Référence : <span class="font-mono">{ref}</span>
+          </p>
+        )}
+        <p class="mt-4 text-sm text-ink-muted">
+          Un lien d’annulation figure dans votre e-mail si vous devez libérer le créneau.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/" class="edame-btn-secondary">Retour à l'accueil</a>
+          <a href="/contact/" class="edame-btn-primary">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
