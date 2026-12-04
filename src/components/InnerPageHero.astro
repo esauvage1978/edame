@@ -8,11 +8,14 @@ const { title, lead } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-surface border-b border-sand/60">
-  <picture class="pointer-events-none absolute -right-4 top-4 w-32 sm:w-40 opacity-40 lg:opacity-60" aria-hidden="true">
+  <picture
+    class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-28 lg:w-36 opacity-35 hidden lg:block translate-x-1/4"
+    aria-hidden="true"
+  >
     <source srcset="/images/refonte/plantes/plante-feuilles-paire.webp" type="image/webp" />
     <img src="/images/refonte/plantes/plante-feuilles-paire.png" alt="" width="160" height="120" loading="eager" decoding="async" />
   </picture>
-  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+  <div class="relative z-10 max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 bg-surface">
   <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-brand-blue max-w-4xl leading-tight">{title}</h1>
   {lead && <p class="mt-4 text-lg sm:text-xl text-ink-muted max-w-3xl leading-relaxed">{lead}</p>}
   </div>

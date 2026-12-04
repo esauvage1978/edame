@@ -90,8 +90,20 @@
 }
 
 .hero-underline {
-  background: linear-gradient(transparent 62%, #39cb20 62%);
-  padding-inline: 0.05em;
+  display: inline-block;
+  position: relative;
+  background: none;
+}
+
+.hero-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 3px;
+  border-radius: 999px;
+  background: #39cb20;
 }
 
 .mockup-card {

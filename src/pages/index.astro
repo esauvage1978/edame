@@ -49,12 +49,8 @@ const faqJsonLd = {
   <Header />
   <main>
     <section class="relative overflow-hidden bg-surface">
-      <picture class="pointer-events-none absolute left-0 top-0 w-[min(100%,28rem)] lg:w-[36rem] opacity-90 -translate-x-1/4 -translate-y-1/4" aria-hidden="true">
-        <source srcset="/images/refonte/plantes/plante-feuillage-grand.webp" type="image/webp" />
-        <img src="/images/refonte/plantes/plante-feuillage-grand.png" alt="" width="480" height="480" decoding="async" />
-      </picture>
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center relative z-10">
-        <div>
+      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div class="relative z-10 bg-surface lg:pr-4">
           <h1 class="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-brand-blue leading-tight">
             Grandir, apprendre et avancer <span class="hero-underline">ensemble.</span>
           </h1>
@@ -70,12 +66,26 @@ const faqJsonLd = {
             </a>
           </div>
         </div>
-        <div class="flex justify-center lg:justify-end">
+        <div class="relative z-0 flex justify-center lg:justify-end min-h-[14rem] sm:min-h-[18rem] lg:min-h-[22rem]">
+          <picture
+            class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[min(92vw,22rem)] sm:w-[26rem] lg:w-[32rem] xl:w-[36rem] max-w-none opacity-90 translate-x-[8%] lg:translate-x-[12%] z-0"
+            aria-hidden="true"
+          >
+            <source srcset="/images/refonte/plantes/plante-feuillage-grand.webp" type="image/webp" />
+            <img
+              src="/images/refonte/plantes/plante-feuillage-grand.png"
+              alt=""
+              width="480"
+              height="480"
+              decoding="async"
+              class="w-full h-auto"
+            />
+          </picture>
           <img
             src="/images/refonte/hero-illustration.webp"
             srcset="/images/refonte/hero-illustration.webp 1x"
             alt="Illustration : une éducatrice accompagne un enfant et sa mère"
-            class="w-full max-w-md lg:max-w-lg h-auto"
+            class="relative z-10 w-full max-w-md lg:max-w-lg h-auto"
             width="560"
             height="420"
             fetchpriority="high"
@@ -156,7 +166,7 @@ const faqJsonLd = {
     </section>
 
     <section class="py-14 sm:py-20 bg-surface relative" aria-labelledby="faq-titre">
-      <picture class="pointer-events-none absolute left-4 bottom-4 w-20 opacity-40 hidden md:block" aria-hidden="true">
+      <picture class="pointer-events-none absolute right-4 bottom-4 w-20 opacity-35 hidden lg:block" aria-hidden="true">
         <source srcset="/images/refonte/plantes/plante-pousse-petite.webp" type="image/webp" />
         <img src="/images/refonte/plantes/plante-pousse-petite.png" alt="" width="80" height="80" loading="lazy" />
       </picture>

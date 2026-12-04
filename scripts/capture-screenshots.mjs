@@ -29,19 +29,20 @@ try {
 
 const browser = await chromium.launch();
 try {
-  for (const [name, path, width, height] of [
+  const shots = [
     ['accueil-mobile', '/', 390, 844],
     ['accueil-desktop', '/', 1440, 900],
-    ['rdv-mobile', '/rendez-vous/', 390, 844],
-    ['rdv-desktop', '/rendez-vous/', 1440, 900],
     ['qui-suis-je-desktop', '/qui-suis-je/', 1440, 900],
-  ]) {
+  ];
+
+  for (const [name, path, width, height] of shots) {
     const page = await browser.newPage({ viewport: { width, height } });
-    await page.goto(base + path, { waitUntil: 'networkidle' });
-    if (path.includes('rendez-vous')) {
-      await page.waitForSelector('#rdv-app:not(.hidden)', { timeout: 20000 }).catch(() => {});
-      await page.waitForSelector('.rdv-slot-btn, #rdv-slots-empty:not(.hidden)', { timeout: 20000 }).catch(() => {});
-    }
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(400);
+    const refuse = page.locator('#cookie-refuse');
+    await refuse.click({ timeout: 8000 }).catch(() => {});
+    await page.locator('#cookie-banner').evaluate((el) => el.classList.add('hidden')).catch(() => {});
+    await page.waitForTimeout(200);
     await page.screenshot({ path: join(out, `${name}.png`), fullPage: name.includes('mobile') });
     await page.close();
   }
