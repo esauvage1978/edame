@@ -6,7 +6,8 @@ import { spawn } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = '/opt/cursor/artifacts';
-const port = 4173;
+// Éviter 4173 (souvent pris par astro preview / serveur statique qui ne exécute pas PHP).
+const port = 4188;
 const base = `http://127.0.0.1:${port}`;
 
 import { execSync } from 'node:child_process';
