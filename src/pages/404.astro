@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BlogCard from '../components/BlogCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const recent = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="Page introuvable | EDAME"
+  description="Cette page n'existe pas ou a été déplacée. Retrouvez l'accueil, le blog et la prise de rendez-vous d'EDAME, éducatrice spécialisée à Lille, Dunkerque et Armentières."
+  noIndex={true}
+>
+  <Header />
+  <main>
+    <section class="notfound" aria-labelledby="notfound-title">
+      <img src="/images/refonte/blob-hero.svg" alt="" class="notfound-blob" width="900" height="560" aria-hidden="true" />
+      <img src="/images/refonte/plantes/plante-feuillage-grand.webp" alt="" class="notfound-plant" width="542" height="807" aria-hidden="true" />
+      <div class="wrap notfound-inner">
+        <p class="notfound-kicker">Erreur 404</p>
+        <h1 id="notfound-title" class="h-hero">Cette page est introuvable</h1>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <p class="notfound-lead t-lead">
+          Elle n’existe pas, ou elle a été déplacée. Pas d’inquiétude : vous pouvez revenir à l’accueil, parcourir le blog, ou réserver un premier rendez-vous.
+        </p>
+        <div class="notfound-actions">
+          <a href="/" class="btn btn-primary">Accueil</a>
+          <a href="/blog/" class="btn btn-outline">Blog</a>
+          <a href="/rendez-vous/" class="btn btn-green">Prendre rendez-vous</a>
+        </div>
+      </div>
+    </section>
+
+    {recent.length > 0 && (
+      <section class="notfound-posts" aria-labelledby="notfound-posts-title">
+        <div class="wrap">
+          <h2 id="notfound-posts-title" class="h-section">Les derniers articles</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <div class="notfound-grid">
+            {recent.map((post) => (
+              <BlogCard post={post} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 0 40px;
+    background: var(--color-mint-100);
+    text-align: center;
+  }
+  .notfound-blob {
+    position: absolute;
+    width: min(72vw, 640px);
+    height: auto;
+    left: 50%;
+    top: -18%;
+    transform: translateX(-50%);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .notfound-plant {
+    display: none;
+  }
+  .notfound-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+  .notfound-kicker {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-teal-700);
+    margin-bottom: 12px;
+  }
+  .notfound-lead {
+    margin: 18px auto 0;
+    max-width: 38em;
+  }
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .notfound-posts {
+    padding: 40px 0 12px;
+    background: #fff;
+  }
+  .notfound-grid {
+    display: grid;
+    gap: 22px;
+    margin-top: 28px;
+  }
+  @media (min-width: 768px) {
+    .notfound-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .notfound-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); justify-self: center; }
+  }
+  @media (min-width: 1024px) {
+    .notfound { padding: 72px 0 56px; }
+    .notfound-plant {
+      display: block;
+      position: absolute;
+      right: 4%;
+      bottom: -40px;
+      width: 160px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .notfound-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .notfound-grid > :last-child:nth-child(odd) { grid-column: auto; max-width: none; }
+    .notfound-posts { padding: 56px 0 20px; }
+  }
+</style>

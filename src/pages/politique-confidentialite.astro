@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InnerPageHero from '../components/InnerPageHero.astro';
 import { siteConfig } from '../config';
 ---
 
@@ -11,25 +12,24 @@ import { siteConfig } from '../config';
   noIndex
 >
   <Header />
-  <main class="py-16 lg:py-24">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-3xl font-bold text-eerie mb-8">Politique de confidentialité</h1>
-      <p class="text-sm text-eerie/70 mb-8">Dernière mise à jour : 29/11/2026</p>
-      
-      <div class="space-y-8 text-eerie/90">
+  <main>
+    <InnerPageHero title="Politique de confidentialité" lead="Dernière mise à jour : 29/11/2026" />
+    <section class="band py-6 lg:py-8">
+    <div class="wrap max-w-[880px] mockup-card p-8 sm:p-10">
+      <div class="space-y-8 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed">
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">1. Responsable du traitement</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">1. Responsable du traitement</h2>
           <p>
             Le responsable du traitement des données personnelles est <strong>{siteConfig.founderName}</strong>, dans le cadre du projet{' '}
             <strong>{siteConfig.name}</strong> — {siteConfig.title}.<br />
             {siteConfig.legal.adresse}, {siteConfig.legal.codePostal} {siteConfig.legal.ville}<br />
             Email :{' '}
-            <a href={`mailto:${siteConfig.contact.email}`} class="text-sage hover:underline">{siteConfig.contact.email}</a>
+            <a href={`mailto:${siteConfig.contact.email}`} class="text-green-700 font-semibold underline hover:no-underline">{siteConfig.contact.email}</a>
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">2. Données collectées</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">2. Données collectées</h2>
           <p>
             Dans le cadre de l'utilisation de ce site et du formulaire de contact, les données suivantes peuvent être collectées :
           </p>
@@ -39,7 +39,7 @@ import { siteConfig } from '../config';
             <li>Numéro de téléphone</li>
             <li>Commune, profil (parent ou professionnel), objet de la demande et, le cas échéant, structure / société</li>
             <li>Contenu des messages</li>
-            <li>Données de navigation et de mesure d’audience, uniquement si vous acceptez les cookies (voir la <a href="/cookies/" class="text-sage hover:underline">politique de gestion des cookies</a>)</li>
+            <li>Données de navigation et de mesure d’audience, uniquement si vous acceptez les cookies (voir la <a href="/cookies/" class="text-green-700 font-semibold underline hover:no-underline">politique de gestion des cookies</a>)</li>
           </ul>
           <p class="mt-4">
             L’envoi du formulaire de contact n’est possible qu’après acceptation explicite de la présente politique de confidentialité (case à cocher). Cette case constitue le <strong>consentement</strong> au traitement des données pour répondre à votre demande, conformément au RGPD.
@@ -47,7 +47,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">3. Finalités du traitement</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">3. Finalités du traitement</h2>
           <p>
             Vos données sont utilisées pour :
           </p>
@@ -59,7 +59,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">4. Base légale</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">4. Base légale</h2>
           <p>
             Le traitement de vos données repose sur : votre consentement (formulaire de contact et, le cas échéant, mesure d’audience), 
             l'exécution de mesures précontractuelles (devis) et notre intérêt légitime (sécurité et bon fonctionnement du site).
@@ -67,7 +67,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">5. Destinataires et sous-traitants</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">5. Destinataires et sous-traitants</h2>
           <p>
             Les données ne sont pas vendues. Elles peuvent être traitées par les prestataires suivants, uniquement pour les finalités indiquées :
           </p>
@@ -87,7 +87,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">6. Transferts hors de l’Union européenne</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">6. Transferts hors de l’Union européenne</h2>
           <p>
             Si vous acceptez la mesure d’audience, des données de navigation (identifiants techniques, pages consultées, informations
             approximatives sur l’appareil) sont transmises à Google LLC, dont des serveurs peuvent être situés aux États-Unis
@@ -100,7 +100,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">7. Durée de conservation</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">7. Durée de conservation</h2>
           <p>
             Vos données sont conservées pendant la durée nécessaire à la réalisation des finalités indiquées, 
             et au maximum 3 ans après le dernier contact pour les données de prospection. 
@@ -112,7 +112,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">8. Vos droits (RGPD)</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">8. Vos droits (RGPD)</h2>
           <p>
             Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :
           </p>
@@ -126,21 +126,21 @@ import { siteConfig } from '../config';
             <li><strong>Droit de retirer votre consentement</strong> à tout moment, sans remettre en cause la licéité du traitement effectué avant ce retrait</li>
           </ul>
           <p class="mt-4">
-            Pour exercer ces droits, contactez-nous à <a href={`mailto:${siteConfig.contact.email}`} class="text-sage hover:underline">{siteConfig.contact.email}</a>.
-            Vous pouvez également introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">www.cnil.fr</a>.
+            Pour exercer ces droits, contactez-nous à <a href={`mailto:${siteConfig.contact.email}`} class="text-green-700 font-semibold underline hover:no-underline">{siteConfig.contact.email}</a>.
+            Vous pouvez également introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">www.cnil.fr</a>.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">9. Cookies</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">9. Cookies</h2>
           <p>
             Le détail des cookies utilisés, de leur durée et de la manière de modifier votre choix figure dans la
-            <a href="/cookies/" class="text-sage hover:underline">page Gestion des cookies</a>.
+            <a href="/cookies/" class="text-green-700 font-semibold underline hover:no-underline">page Gestion des cookies</a>.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">10. Sécurité</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">10. Sécurité</h2>
           <p>
             Des mesures techniques et organisationnelles sont mises en place pour protéger vos données 
             contre tout accès non autorisé, perte ou destruction.
@@ -148,6 +148,7 @@ import { siteConfig } from '../config';
         </section>
       </div>
     </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="inner-hero" aria-labelledby="page-titre">
+  <img src="/images/refonte/blob-hero.svg" alt="" class="inner-blob" width="900" height="560" aria-hidden="true" />
+  <img src="/images/refonte/plantes/plante-feuillage-grand.webp" alt="" class="inner-plant" width="542" height="807" aria-hidden="true" />
+  <div class="wrap max-w-[1200px] relative z-10">
+    <div class="inner-text">
+      <h1 id="page-titre" class="h-hero inner-title">{title}</h1>
+      <span class="accent-bar" aria-hidden="true"></span>
+      {lead && <p class="mt-4 lg:mt-5 text-[17px] lg:text-[24px] leading-snug max-w-[46rem] font-display font-bold text-teal-900">{lead}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner-hero { position: relative; overflow: hidden; background: #fff; padding: 28px 0 30px; }
+  .inner-blob { position: absolute; right: -60px; top: -30px; width: 340px; height: 210px; opacity: 0.9; }
+  .inner-plant { position: absolute; right: 6px; top: 6px; width: 58px; height: auto; opacity: 0.9; transform: rotate(12deg); }
+  .inner-text { max-width: 100%; padding-right: 56px; }
+  .inner-title { font-size: 30px; }
+  @media (min-width: 1024px) {
+    .inner-hero { padding: 56px 0 60px; }
+    .inner-text { max-width: 860px; padding-right: 0; }
+    .inner-title { font-size: 52px; }
+    .inner-blob { right: -40px; top: -20px; width: 620px; height: 330px; }
+    .inner-plant { right: 180px; top: 28px; width: 150px; }
+  }
+</style>

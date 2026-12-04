@@ -4,17 +4,17 @@ import { siteConfig } from '../config';
 const gaId = siteConfig.googleAnalyticsId;
 ---
 
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 p-4 bg-eerie/95 text-white shadow-lg hidden">
+<div id="cookie-banner" class="fixed left-0 right-0 z-40 p-4 bg-teal-900/95 text-white shadow-lg hidden bottom-[calc(76px+env(safe-area-inset-bottom,0px))] lg:bottom-0 max-h-[40vh] overflow-y-auto">
   <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
     <p class="text-sm sm:text-base">
       Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, un outil de mesure d’audience (Google Analytics).
       <a href="/cookies/" class="underline hover:opacity-90">En savoir plus</a>
     </p>
     <div class="flex gap-3 flex-shrink-0">
-      <button id="cookie-accept" class="px-4 py-2 bg-sage-dark text-white rounded-full text-sm font-medium hover:bg-sage transition-colors">
+      <button id="cookie-accept" class="min-h-11 px-5 py-2 bg-white text-teal-900 rounded-xl text-sm font-bold hover:bg-mint-100 transition-colors">
         Tout accepter
       </button>
-      <button id="cookie-refuse" class="px-4 py-2 bg-white/20 rounded-full text-sm font-medium hover:bg-white/30 transition-colors">
+      <button id="cookie-refuse" class="min-h-11 px-5 py-2 border-2 border-white/70 rounded-xl text-sm font-bold hover:bg-white/10 transition-colors">
         Refuser
       </button>
     </div>

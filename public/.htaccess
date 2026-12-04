@@ -8,6 +8,9 @@ AddDefaultCharset UTF-8
 # Pas de listing des dossiers
 Options -Indexes +FollowSymLinks
 
+# Page 404 personnalisée (préserve le code HTTP 404)
+ErrorDocument 404 /404.html
+
 # Types MIME utiles
 <IfModule mod_mime.c>
   AddType application/xml .xml
@@ -32,6 +35,9 @@ Options -Indexes +FollowSymLinks
   # www → apex
   RewriteCond %{HTTP_HOST} ^www\.edame\.fr [NC]
   RewriteRule ^ https://edame.fr%{REQUEST_URI} [R=301,L]
+
+  # Administration des rendez-vous (page PHP protégée par mot de passe)
+  RewriteRule ^admin/?$ /api/rdv-admin.php [L]
 
   # /sitemap.xml → sitemap-index.xml (URL déclarée dans robots.txt)
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]

@@ -5,9 +5,8 @@ description: "Sommeil, routines, espace de devoirs, rangement et cartable : des 
 pubDate: 2026-08-21
 updatedDate: 2026-08-21
 author: "Leduc Delphine"
-heroImage: ../../assets/blog/rentree-des-classes-enfant.jpg
-heroImageAlt: "Une fillette souriante avec son cartable, tenant une ardoise « Back to School », prête pour la rentrée"
-imageCredit: "Photo : Pavel Danilyuk / Pexels (licence libre)"
+heroImage: ../../assets/blog/preparer-rentree-des-classes-enfant.webp
+heroImageAlt: "Illustration : une éducatrice aide un enfant et sa mère à préparer le cartable pour la rentrée, autour d'une table, avec un planning visuel"
 categories:
   - Parentalité
   - Scolarité

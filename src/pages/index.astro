@@ -2,259 +2,273 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ResaBlock from '../components/ResaBlock.astro';
+import Portrait from '../components/Portrait.astro';
 import { siteConfig } from '../config';
-import HeroImage from '../components/HeroImage.astro';
-import heroHome from '../assets/heroes/hero-home.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
-const phoneTel = siteConfig.contact.phoneTel;
+
+const services = [
+  {
+    icon: 'icone-livre-ouvert-vert.svg',
+    title: 'Soutien à la scolarité',
+    text: "Aider l'enfant à (re)trouver confiance, organisation et plaisir d'apprendre.",
+  },
+  {
+    icon: 'icone-groupe-personnes-vert.svg',
+    title: 'Guidance parentale',
+    text: 'Accompagner les parents au quotidien, en fonction des besoins et des situations.',
+  },
+  {
+    icon: 'icone-maison-coeur-vert.svg',
+    title: 'Lien école – maison – soins',
+    text: 'Favoriser la communication et la cohérence entre les différents acteurs qui entourent l’enfant.',
+  },
+];
+
+const etapes = [
+  { n: 1, icon: 'icone-bulles-dialogue-vert.svg', title: 'Premier échange', text: 'Écoute de votre demande et de vos besoins.' },
+  { n: 2, icon: 'icone-presse-papiers-check-vert.svg', title: 'Construction du projet', text: 'Définition d’objectifs partagés et d’un cadre d’intervention.' },
+  { n: 3, icon: 'icone-graphique-hausse-vert.svg', title: 'Accompagnement', text: 'Un suivi régulier, ajusté au rythme de l’enfant et de sa famille.' },
+];
+
+const faq = [
+  {
+    q: 'À qui s’adresse l’accompagnement ?',
+    a: 'Aux enfants à partir de 6 ans, aux adolescents et à leur famille : TDAH, troubles du neurodéveloppement (TSA…), phobie scolaire ou difficultés scolaires. Les responsables légaux ou le médecin psychiatre peuvent prendre contact.',
+  },
+  {
+    q: 'Où intervenez-vous ?',
+    a: 'Autour de Lille, Dunkerque, Armentières et environs, à domicile ou en milieu scolaire.',
+  },
+  {
+    q: 'Quelle est la durée d’un accompagnement ?',
+    a: 'Un temps d’observation de 1 à 3 séances d’une heure permet de définir les objectifs, puis la durée et la fréquence du suivi : 6 mois ou 1 an, renouvelable une fois. Une séance dure entre 1 h et 3 h.',
+  },
+  {
+    q: 'Comment vous contacter ?',
+    a: `Par téléphone au ${siteConfig.contact.phone}, par e-mail à ${siteConfig.contact.email} ou via le formulaire de contact. Les nouveaux bénéficiaires peuvent aussi réserver un premier rendez-vous en ligne (38 € réglés sur place).`,
+    link: { href: '/rendez-vous/', label: 'Réserver un premier rendez-vous' },
+  },
+];
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'À partir de quel âge peut-on solliciter EDAME ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "L'accompagnement s'adresse à l'enfant à partir de 6 ans, en lien avec la famille et l'établissement scolaire, pour des difficultés scolaires, des situations de prévention ou de maintien de la scolarité.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Qui peut prendre contact en premier ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Les responsables légaux ou le médecin psychiatre peuvent écrire via le formulaire sur edame.fr. C'est le point d'entrée pour un premier échange.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Comment se déroule le premier contact ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Après le message envoyé depuis le site, un entretien téléphonique gratuit d'environ 15 minutes (ou des échanges par courriel) permet de valider la demande.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: "Qu'est-ce qu'une éducatrice spécialisée en libéral ?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "C'est une travailleuse sociale qui intervient à domicile, à l'école ou en extérieur, auprès de l'enfant et de sa famille, avec des outils concrets et personnalisés. Elle ne pose pas de diagnostic et ne remplace aucun soin : elle travaille en complément des professionnels déjà impliqués.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Où intervenez-vous ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'EDAME intervient autour de Lille, Dunkerque, Armentières et environs. Les séances peuvent avoir lieu à domicile ou en milieu scolaire, selon ce qui est convenu avec la famille.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: "EDAME remplace-t-il l'école, les soins ou un suivi médical ?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Non. L'accompagnement est un complément : il vise le lien école–maison–soins, la continuité de la scolarité et le travail avec les professionnels déjà impliqués.",
-      },
-    },
-  ],
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-
-const heroPreload = await getHeroAvifPreload(heroHome);
 ---
 
 <BaseLayout
   title="EDAME — Éducatrice spécialisée libérale à Lille, Dunkerque, Armentières"
   description="EDAME, l'Éduc À la Maison et à l'École : Delphine Leduc, éducatrice spécialisée en libéral, accompagne les familles (TDAH, TND, phobie scolaire) à domicile et à l'école. Lille, Dunkerque, Armentières."
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
+  preloadImageSrcset="/images/refonte/hero-illustration-720.webp 720w, /images/refonte/hero-illustration-1000.webp 1000w, /images/refonte/hero-illustration.webp 1446w"
+  preloadImageSizes="(min-width: 1024px) 62vw, 100vw"
+  preloadImageType="image/webp"
 >
   <Header />
   <main>
-    <section class="relative overflow-hidden min-h-[70vh] flex items-center">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroHome} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-eerie/55"></div>
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-titre">
+      <div class="hero-text">
+        <h1 id="hero-titre" class="h-hero">Grandir, apprendre<br /> et avancer<br /> ensemble.</h1>
+        <span class="accent-bar hidden lg:block" aria-hidden="true"></span>
+        <p class="mt-3 lg:mt-6 font-display font-extrabold text-teal-900 text-[19px] lg:text-[29px]">Éducatrice spécialisée libérale</p>
+        <p class="mt-1 font-display font-bold text-teal-900 text-[17px] lg:text-[24px]">Lille · Dunkerque · Armentières</p>
       </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-        <div class="max-w-2xl">
-          <p class="text-edame-green font-semibold text-lg tracking-wide uppercase">{siteConfig.tagline}</p>
-          <h1 class="mt-2 text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-            {siteConfig.name} : ton éduc à la maison et à l'école
-          </h1>
-          <p class="mt-6 text-xl text-white max-w-xl">
-            Accompagnement des parents d'enfants en <strong class="text-edame-light">difficultés scolaires</strong> : prévention, maintien de la scolarité, lien école–soins et travail avec les professionnels de santé.
-          </p>
-          <div class="mt-10 flex flex-wrap gap-4">
-            <a href="/mes-services/" class="inline-flex items-center px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
-              Modalités & services
-            </a>
-            <a href="/contact/" class="inline-flex items-center px-6 py-3 bg-white text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors shadow-lg">
-              Contact & formulaire
-            </a>
-          </div>
-        </div>
+      <div class="hero-art">
+        <img src="/images/refonte/blob-hero.svg" alt="" class="hero-blob" width="900" height="560" aria-hidden="true" />
+        <img
+          src="/images/refonte/hero-illustration.webp"
+          srcset="/images/refonte/hero-illustration-720.webp 720w, /images/refonte/hero-illustration-1000.webp 1000w, /images/refonte/hero-illustration.webp 1446w"
+          sizes="(min-width: 1024px) 62vw, 100vw"
+          alt="Illustration : une éducatrice accompagne un enfant et sa mère autour d’une table"
+          class="relative w-full h-auto"
+          width="1446"
+          height="728"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
-    </section>
-
-    <section class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl lg:text-4xl font-bold text-eerie text-center">EDAME, c'est quoi ?</h2>
-        <div class="mt-10 max-w-3xl mx-auto space-y-6 text-lg text-eerie leading-relaxed">
-          <p>
-            <strong>{siteConfig.name}</strong> « {siteConfig.tagline} » a été créé en <strong>{siteConfig.projectSince}</strong> par <strong>{siteConfig.founderName}</strong>, éducatrice spécialisée diplômée en <strong>2014</strong> à la <strong>HEH de Tournai</strong>.
-          </p>
-          <p>
-            L'objectif d'EDAME est de permettre un <strong>accompagnement aux parents</strong> qui ont un ou plusieurs enfants présentant des <strong>difficultés scolaires</strong>. Nous visons à <strong>maintenir la scolarité</strong> de chaque enfant, à <strong>soutenir les familles</strong> et à être disponibles pour les <strong>établissements scolaires ordinaires et adaptés</strong>.
-          </p>
-          <p>
-            Parce qu'avoir un trouble psychique ne doit pas être la cause de <strong>déscolarisation</strong>, de <strong>marginalisation</strong> ou de <strong>rupture de soins</strong>, EDAME est là dans les moments où le jeune a besoin d'un <strong>maillage entre la vie scolaire et ses moments de soins</strong>.
-          </p>
-          <p class="font-medium text-sage-dark">
-            Prévention, accompagnement et aide à la scolarité, orientations, soutien à la parentalité, guidance parentale : les grands axes d'EDAME.
-          </p>
-        </div>
-        <div class="text-center mt-12">
-          <a href="/qui-suis-je/" class="inline-flex items-center text-sage-dark font-semibold hover:underline">
-            Qui suis-je ?
-            <span class="ml-2">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 lg:py-24 bg-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-eerie text-center">EDAME, c'est aussi…</h2>
-        <ul class="mt-10 max-w-3xl mx-auto space-y-4 text-lg text-eerie leading-relaxed list-disc pl-6">
-          <li><strong>Ton éduc à la maison et à l'école.</strong></li>
-          <li>Depuis {siteConfig.projectSince}, déjà une <strong>dizaine de familles</strong> dont le quotidien s'est apaisé et pour qui des pistes ont été données.</li>
-          <li>Un <strong>projet unique à chacun</strong>, construit <strong>avec</strong> la famille — accompagnement court ou long, au <strong>rythme du jeune</strong>, avec des <strong>outils réfléchis et personnalisés</strong>.</li>
-          <li>Le <strong>lien entre les familles et les écoles</strong>.</li>
-          <li>Un travail en <strong>collaboration avec les PCPE</strong>, médecins traitants, psychiatres, psychologues…</li>
-        </ul>
-        <div class="text-center mt-10">
-          <a href="/mes-services/" class="inline-flex items-center px-6 py-3 bg-sage-dark text-white font-semibold rounded-full hover:bg-sage transition-colors">
-            Modalité d'un accompagnement & tarifs
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-eerie text-center">Secteur d'intervention</h2>
-        <p class="mt-6 text-xl text-eerie text-center max-w-2xl mx-auto">
-          <strong>Lille</strong> — <strong>Dunkerque</strong> — <strong>Armentières</strong>
-        </p>
-        <p class="mt-6 text-lg text-eerie text-center max-w-2xl mx-auto leading-relaxed">
-          Éducatrice spécialisée <strong>en libéral</strong>, j'interviens à domicile et à l'école auprès des enfants et de leurs parents
-          (TDAH, TND, phobie scolaire…). Pour mieux comprendre ce métier :
-          <a href="/blog/educatrice-specialisee-liberale/" class="text-sage-dark font-semibold underline hover:no-underline">éducatrice spécialisée en libéral : rôle et quand consulter</a>,
-          <a href="/blog/pourquoi-appeler-educateur-specialise-liberal/" class="text-sage-dark font-semibold underline hover:no-underline">pourquoi appeler un éducateur spécialisé en libéral</a>
-          ou <a href="/blog/vivre-avec-enfant-tdah-top/" class="text-sage-dark font-semibold underline hover:no-underline">vivre avec un enfant TDAH-TOP</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-16 lg:py-24 bg-sand" aria-labelledby="faq-titre">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="faq-titre" class="text-3xl font-bold text-eerie text-center">Questions fréquentes</h2>
-        <p class="mt-3 text-center text-eerie/80 text-lg max-w-2xl mx-auto">
-          Réponses courtes — le détail des modalités est sur la page <a href="/mes-services/" class="text-sage-dark font-semibold underline hover:no-underline">Mes services</a>.
-        </p>
-        <div class="mt-10 space-y-3">
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>À partir de quel âge peut-on solliciter EDAME ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              L'accompagnement s'adresse à l'enfant <strong>à partir de 6 ans</strong>, en lien avec la famille et
-              l'établissement scolaire, pour des difficultés scolaires, des situations de prévention ou de
-              maintien de la scolarité.
-            </div>
-          </details>
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>Qui peut prendre contact en premier ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong> peuvent écrire via le
-              formulaire sur edame.fr. C'est le point d'entrée pour un premier échange.
-            </div>
-          </details>
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>Comment se déroule le premier contact ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              Après le message envoyé depuis le site, un <strong>entretien téléphonique gratuit d'environ 15 minutes</strong>{' '}
-              (ou des échanges par courriel) permet de valider la demande. Les modalités complètes et tarifaires sont
-              présentées sur <a href="/mes-services/" class="text-sage-dark font-semibold underline hover:no-underline">Mes services</a>.
-            </div>
-          </details>
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>Qu'est-ce qu'une éducatrice spécialisée en libéral ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              C'est une <strong>travailleuse sociale</strong> qui intervient <strong>à domicile</strong>, à l'école ou en extérieur,
-              auprès de l'enfant et de sa famille, avec des outils concrets et personnalisés. Elle ne pose pas de diagnostic
-              et ne remplace aucun soin : elle travaille <strong>en complément</strong> des professionnels déjà impliqués.
-              <a href="/blog/educatrice-specialisee-liberale/" class="text-sage-dark font-semibold underline hover:no-underline">Lire l'article complet</a>.
-            </div>
-          </details>
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>Où intervenez-vous ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              EDAME intervient autour de <strong>Lille</strong>, <strong>Dunkerque</strong>, <strong>Armentières</strong>{' '}
-              et environs, selon faisabilité — les séances peuvent avoir lieu <strong>à domicile</strong> ou en{' '}
-              <strong>milieu scolaire</strong>, selon ce qui est convenu avec la famille.
-            </div>
-          </details>
-          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
-              <span>EDAME remplace-t-il l'école, les soins ou un suivi médical ?</span>
-              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              Non. L'accompagnement est un <strong>complément</strong> : il vise le lien <strong>école–maison–soins</strong>, la
-              continuité de la scolarité et le travail avec les professionnels déjà impliqués (école, santé, réseau).
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
-
-    <section class="py-16 lg:py-24 bg-sage-dark">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl font-bold text-white">Premier contact</h2>
-        <p class="mt-4 text-white text-lg">
-          Les responsables légaux ou le médecin psychiatre peuvent nous joindre via le <strong>formulaire sur edame.fr</strong>, puis un appel gratuit de 15 minutes permet de valider la demande.
-        </p>
-        <p class="mt-2 text-white">
-          <a href={`tel:${phoneTel}`} class="underline font-semibold">{siteConfig.contact.phone}</a>
-          {' · '}
-          <a href={`mailto:${siteConfig.contact.email}`} class="underline font-semibold break-all">{siteConfig.contact.email}</a>
-        </p>
-        <a href="/contact/" class="inline-flex items-center mt-8 px-8 py-4 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
-          Formulaire de contact
+      <div class="hero-btns">
+        <a href="/contact/" class="btn btn-primary btn-lg w-full">
+          <img src="/images/refonte/icones/icone-enveloppe-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
+          Prendre contact
         </a>
+        <a href="/mes-services/" class="btn btn-outline btn-lg w-full">Découvrir mes services</a>
       </div>
     </section>
+
+    <!-- Accompagnements -->
+    <section class="band" aria-labelledby="acc-titre">
+      <div class="wrap pt-6 pb-6 lg:pt-6 lg:pb-8">
+        <h2 id="acc-titre" class="h-section text-center max-w-[12em] lg:max-w-none mx-auto">Un accompagnement adapté à chaque enfant</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <ul class="mt-6 lg:mt-11 grid gap-3 lg:gap-8 lg:grid-cols-3">
+          {services.map((s) => (
+            <li class="card service-card">
+              <img src={`/images/refonte/icones/${s.icon}`} alt="" width="64" height="64" class="service-icon" aria-hidden="true" />
+              <div>
+                <h3 class="h-card">{s.title}</h3>
+                <p class="service-text">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Qui suis-je -->
+    <section class="wrap py-2 lg:py-2" aria-labelledby="qui-titre">
+      <div class="qui-grid">
+        <Portrait class="qui-portrait" />
+        <div>
+          <h2 id="qui-titre" class="h-section">Qui suis-je ?</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="mt-4 lg:mt-6 font-display font-extrabold text-teal-900 text-[17px] lg:text-[28px] leading-snug">Delphine Leduc, éducatrice spécialisée diplômée.</p>
+          <p class="hidden sm:block mt-3 t-body lg:!text-[23px] max-w-[52rem]">J’accompagne les enfants, les adolescents et leurs familles dans leurs parcours, en lien avec leur environnement scolaire, familial et de soin.</p>
+          <a href="/qui-suis-je/" class="btn btn-outline mt-4 lg:mt-6 min-w-[11rem] lg:min-w-[16rem] lg:!text-[21px]">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étapes -->
+    <section class="band" aria-labelledby="etapes-titre">
+      <div class="wrap pt-6 pb-6 lg:pt-6 lg:pb-8">
+        <h2 id="etapes-titre" class="h-section text-center max-w-[13em] lg:max-w-none mx-auto">Comment se déroule un accompagnement ?</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <ol class="steps">
+          {etapes.map((e, i) => (
+            <>
+              {i > 0 && (
+                <li class="step-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h35M30 2l7 6-7 6" /></svg>
+                </li>
+              )}
+              <li class="step">
+                <span class="step-icon icon-blob" aria-hidden="true">
+                  <img src={`/images/refonte/icones/${e.icon}`} alt="" width="56" height="56" />
+                </span>
+                <div class="step-body">
+                  <span class="num">{e.n}</span>
+                  <div>
+                    <h3 class="h-card !text-[19px] lg:!text-[25px] lg:whitespace-nowrap">{e.title}</h3>
+                    <p class="mt-1 text-[16px] lg:text-[20px] font-medium leading-snug text-ink-strong lg:max-w-[16rem]">{e.text}</p>
+                  </div>
+                </div>
+              </li>
+            </>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <ResaBlock />
+
+    <!-- FAQ -->
+    <section class="wrap relative pt-2 pb-4 lg:pt-0 lg:pb-4" aria-labelledby="faq-titre">
+      <img src="/images/refonte/plantes/plante-pousse-petite.webp" alt="" width="80" height="70" loading="lazy" class="hidden lg:block absolute right-[17%] top-0 w-[62px] h-auto rotate-[24deg]" aria-hidden="true" />
+      <h2 id="faq-titre" class="h-section text-left lg:text-center">Questions fréquentes</h2>
+      <span class="accent-bar hidden lg:block is-center" aria-hidden="true"></span>
+      <div class="mt-5 lg:mt-9 mx-auto max-w-[1060px] space-y-2 lg:space-y-2">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>
+              {f.q}
+              <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+            </summary>
+            <p class="faq-a">
+              {f.a}
+              {f.link && (<> <a href={f.link.href} class="text-green-700 font-semibold underline">{f.link.label}</a></>)}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <CtaBand />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'text' 'art' 'btns';
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+  .hero-text { grid-area: text; padding-inline: 12px; }
+  .hero-btns { padding-inline: 14px; }
+  @media (min-width: 1024px) { .hero-text, .hero-btns { padding-inline: 0; } }
+  .hero-art { grid-area: art; position: relative; margin: 18px -20px 0; padding: 22px 0 6px; }
+  .hero-blob { position: absolute; inset: 0 2% 0 6%; width: 92%; height: 100%; }
+  .hero-btns { grid-area: btns; display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  @media (min-width: 640px) {
+    .hero-art { margin-inline: 0; }
+    .hero-btns { flex-direction: row; }
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: 460px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'text art' 'btns art';
+      column-gap: 10px;
+      padding-top: 40px;
+      padding-bottom: 0;
+      padding-left: 64px;
+      padding-right: 14px;
+    }
+    .hero-art { margin: 0; padding: 70px 0 0 8px; align-self: start; }
+    .hero-text h1 { white-space: nowrap; position: relative; z-index: 2; }
+    .hero-blob { inset: 0 0 4% 2%; width: 98%; height: 96%; }
+    .hero-btns { flex-direction: column; gap: 16px; margin-top: 34px; width: 340px; align-self: start; }
+  }
+
+  .service-card { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; }
+  .service-icon { width: 42px; height: 42px; flex-shrink: 0; margin-top: 2px; }
+  .service-text { margin-top: 4px; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--color-ink-strong); }
+  @media (min-width: 1024px) {
+    .service-card { flex-direction: column; align-items: center; gap: 16px; padding: 30px 24px 34px; }
+    .service-card > div { align-self: stretch; }
+    .service-card .h-card { text-align: center; }
+    .service-icon { width: 76px; height: 76px; margin: 0; }
+    .service-text { margin-top: 12px; font-size: 22px; line-height: 1.45; text-align: left; padding-inline: 24px; }
+  }
+
+  .qui-grid { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+  @media (min-width: 640px) { .qui-grid { grid-template-columns: 220px 1fr; gap: 32px; } }
+  @media (min-width: 1024px) { .qui-grid { grid-template-columns: 330px 1fr; gap: 60px; padding-left: 120px; } }
+
+  .steps { margin-top: 26px; display: grid; gap: 0; position: relative; }
+  .step-arrow { display: none; }
+  .step-icon { display: none; }
+  .step-body { display: flex; gap: 16px; align-items: flex-start; position: relative; padding-bottom: 16px; padding-left: 24px; }
+  .step:not(:last-child) .step-body::before {
+    content: '';
+    position: absolute;
+    left: 43px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-green-500);
+    opacity: 0.55;
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      column-gap: 14px;
+      margin: 40px auto 0;
+      max-width: 1200px;
+    }
+    .step-arrow { display: flex; align-items: center; height: 54px; margin-top: 134px; color: var(--color-teal-900); }
+    .step-arrow svg { width: 48px; height: 20px; }
+    .step { display: flex; flex-direction: column; }
+    .step-icon { display: flex; width: 180px; height: 112px; margin-left: 40px; margin-bottom: 22px; }
+    .step-icon img { width: 76px; height: 76px; }
+    .step-body { padding-bottom: 0; gap: 18px; padding-left: 0; }
+    .step:not(:last-child) .step-body::before { display: none; }
+  }
+</style>

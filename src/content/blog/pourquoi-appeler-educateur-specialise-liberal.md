@@ -5,9 +5,8 @@ description: "Pourquoi faire appel à un éducateur spécialisé à domicile ? R
 pubDate: 2026-07-16
 updatedDate: 2026-12-04
 author: "Leduc Delphine"
-heroImage: ../../assets/blog/educateur-specialise-liberal.jpg
-heroImageAlt: "Une éducatrice accompagne un enfant à son bureau, dans un moment de soutien calme et bienveillant à la maison"
-imageCredit: "Photo : Julia M Cameron / Pexels (licence libre)"
+heroImage: ../../assets/blog/pourquoi-appeler-educateur-specialise-liberal.webp
+heroImageAlt: "Illustration : une éducatrice spécialisée arrive au domicile d'une famille, sac d'outils pédagogiques à l'épaule, accueillie à la porte par un enfant et sa mère"
 categories:
   - Parentalité
   - Accompagnement

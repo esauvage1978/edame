@@ -1,79 +1,69 @@
 ---
-import { siteConfig } from '../config';
+import SiteLogo from './SiteLogo.astro';
 
 const currentPath = Astro.url.pathname;
-
 const navLinks = [
-  { href: '/', label: 'Accueil' },
   { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
   { href: '/mes-services/', label: 'Mes services' },
   { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' },
 ];
+const active = (href: string) =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
-<header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-sand shadow-sm">
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
-    <div class="flex items-center justify-between h-16 lg:h-20">
-      <a href="/" class="flex items-center gap-3 hover:opacity-90 transition-opacity">
-        <picture>
-          <source
-            type="image/avif"
-            srcset="/image/logo-96.avif 1x, /image/logo-192.avif 2x, /image/logo-288.avif 3x"
-          />
-          <source
-            type="image/webp"
-            srcset="/image/logo-96.webp 1x, /image/logo-192.webp 2x, /image/logo-288.webp 3x"
-          />
-          <img
-            src="/image/logo-192.png"
-            alt="EDAME"
-            class="h-10 lg:h-12 w-auto object-contain"
-            width="96"
-            height="75"
-            decoding="async"
-          />
-        </picture>
+<header class="relative z-40 bg-white border-b border-line">
+  <nav class="wrap" aria-label="Navigation principale">
+    <div class="flex items-center justify-between gap-6 py-2.5 lg:py-2">
+      <a href="/" class="shrink-0 rounded-lg focus-visible:outline-3 focus-visible:outline-green-500 lg:ml-6" aria-label="EDAME — accueil">
+        <SiteLogo size="header" />
       </a>
 
-      <button id="menu-toggle" class="lg:hidden p-2 rounded-lg text-sage-dark hover:bg-sand transition-colors" aria-label="Ouvrir le menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      <div class="hidden lg:flex items-center gap-8 xl:gap-12 lg:mr-2 xl:mr-6">
+        <ul class="flex items-center gap-6 xl:gap-10">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active(link.href) ? 'page' : undefined}
+                class:list={[
+                  'font-display text-[18px] xl:text-[22px] whitespace-nowrap py-2 border-b-2 transition-colors',
+                  active(link.href)
+                    ? 'font-black text-teal-900 border-green-500'
+                    : 'font-extrabold text-teal-900 border-transparent hover:border-green-500',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/rendez-vous/" class="btn btn-primary whitespace-nowrap">
+          <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="22" height="22" aria-hidden="true" />
+          Prendre rendez-vous
+        </a>
+      </div>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="lg:hidden min-h-12 min-w-12 -mr-2 flex items-center justify-center rounded-xl text-teal-900 hover:bg-mint-100"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Ouvrir le menu"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
-
-      <ul class="hidden lg:flex items-center gap-8">
-        {navLinks.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class:list={[
-                'font-medium transition-colors py-2',
-                currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                  ? 'text-sage-dark font-semibold'
-                  : 'text-eerie hover:text-sage-dark',
-              ]}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden pb-4">
-      <ul class="flex flex-col gap-2">
+    <div id="mobile-menu" class="lg:hidden pb-5" hidden>
+      <ul class="flex flex-col gap-1 border-t border-line pt-3">
+        <li><a href="/" class="block py-3 px-3 rounded-xl font-display font-bold text-teal-900 hover:bg-mint-100">Accueil</a></li>
         {navLinks.map((link) => (
           <li>
-            <a
-              href={link.href}
-              class:list={[
-                'block py-3 px-4 rounded-lg font-medium transition-colors',
-                currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                  ? 'bg-sand text-sage-dark font-semibold'
-                  : 'text-eerie hover:bg-sand hover:text-sage-dark',
-              ]}
-            >
+            <a href={link.href} aria-current={active(link.href) ? 'page' : undefined} class:list={['block py-3 px-3 rounded-xl font-display font-bold text-teal-900', active(link.href) ? 'bg-mint-100' : 'hover:bg-mint-100']}>
               {link.label}
             </a>
           </li>
@@ -84,7 +74,13 @@ const navLinks = [
 </header>
 
 <script>
-  document.getElementById('menu-toggle')?.addEventListener('click', () => {
-    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    if (!menu) return;
+    const open = menu.hidden;
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   });
 </script>

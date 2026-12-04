@@ -2,11 +2,16 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ResaBlock from '../components/ResaBlock.astro';
+import Portrait from '../components/Portrait.astro';
+import BlogCard from '../components/BlogCard.astro';
 import ArticleJsonLd from '../components/ArticleJsonLd.astro';
 import { siteConfig } from '../config';
 import { formatDateFr } from '../utils/format';
 import { getImageAbsoluteUrl, getImageSrc } from '../utils/images';
 import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
 import '../styles/article-prose.css';
 
 interface Props {
@@ -19,9 +24,11 @@ interface Props {
   heroImage: ImageMetadata;
   heroImageAlt: string;
   imageCredit?: string;
+  heroPublicBase?: string;
   categories: string[];
   tags: string[];
-  relatedLinks: { href: string; label: string }[];
+  relatedPosts: CollectionEntry<'blog'>[];
+  otherRelated: { href: string; label: string }[];
   faqSchema: { question: string; answer: string }[];
   articleJsonLd?: boolean;
   breadcrumbSchema?: boolean;
@@ -37,9 +44,11 @@ const {
   heroImage,
   heroImageAlt,
   imageCredit,
+  heroPublicBase,
   categories,
   tags,
-  relatedLinks,
+  relatedPosts,
+  otherRelated,
   faqSchema,
   articleJsonLd = true,
   breadcrumbSchema = true,
@@ -47,11 +56,30 @@ const {
 
 const pageTitle = `${title} | Blog ${siteConfig.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
-const heroSrc = getImageSrc(heroImage);
-const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
+const hero640 = heroPublicBase ? `${heroPublicBase}-640.webp` : undefined;
+const hero1200 = heroPublicBase ? `${heroPublicBase}-1200.webp` : undefined;
+const heroSrc = hero1200 ?? getImageSrc(heroImage);
+const heroSrcset = hero640 && hero1200 ? `${hero640} 640w, ${hero1200} 1200w` : undefined;
+const heroSizes = '(min-width: 960px) 880px, calc(100vw - 32px)';
+const heroAbsoluteUrl = getImageAbsoluteUrl(hero1200 ?? heroImage, Astro.site);
+const heroWidth = heroPublicBase ? 1200 : heroImage.width;
+const heroHeight = heroPublicBase ? 675 : heroImage.height;
 ---
 
-<BaseLayout title={pageTitle} description={description} image={heroAbsoluteUrl} ogType="article" preloadImage={heroSrc}>
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  image={heroAbsoluteUrl}
+  ogType="article"
+  ogImageWidth={heroWidth}
+  ogImageHeight={heroHeight}
+  ogImageType="image/webp"
+  ogImageAlt={heroImageAlt}
+  preloadImage={heroSrc}
+  preloadImageSrcset={heroSrcset}
+  preloadImageSizes={heroSizes}
+  preloadImageType="image/webp"
+>
   <ArticleJsonLd
     title={title}
     description={description}
@@ -67,38 +95,26 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
   <Header />
   <main>
     <article>
-      <header class="relative py-16 lg:py-24 overflow-hidden">
-        <div class="absolute inset-0 z-0">
-          <img
-            src={heroSrc}
-            alt={heroImageAlt}
-            class="w-full h-full object-cover"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            width={heroImage.width}
-            height={heroImage.height}
-          />
-          <div class="absolute inset-0 bg-eerie/60"></div>
-        </div>
-        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav class="text-sm text-white/90 mb-4" aria-label="Fil d'Ariane">
-            <ol class="flex flex-wrap items-center gap-2">
-              <li><a href="/" class="hover:underline">Accueil</a></li>
+      <header class="article-hero">
+        <img src="/images/refonte/blob-hero.svg" alt="" class="article-hero-blob" width="900" height="560" aria-hidden="true" />
+        <img src="/images/refonte/plantes/plante-feuillage-grand.webp" alt="" class="article-hero-plant" width="542" height="807" aria-hidden="true" />
+        <div class="wrap article-head">
+          <nav class="article-crumb" aria-label="Fil d'Ariane">
+            <ol>
+              <li><a href="/">Accueil</a></li>
               <li aria-hidden="true">/</li>
-              <li><a href="/blog/" class="hover:underline">Blog</a></li>
+              <li><a href="/blog/">Blog</a></li>
             </ol>
           </nav>
-          <div class="flex flex-wrap gap-2 mb-4">
+          <div class="article-badges">
             {categories.map((cat) => (
-              <span class="text-xs font-semibold uppercase tracking-wide text-white bg-white/20 px-2 py-1 rounded backdrop-blur-sm">
-                {cat}
-              </span>
+              <span class="article-badge">{cat}</span>
             ))}
           </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">{headline}</h1>
-          <p class="mt-4 text-lg text-white/95 leading-relaxed">{description}</p>
-          <p class="mt-6 text-sm text-white/80">
+          <h1 class="h-hero article-title">{headline}</h1>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="article-lead">{description}</p>
+          <p class="article-meta">
             <time datetime={pubDate.toISOString()}>Publié le {formatDateFr(pubDate)}</time>
             {updatedDate && updatedDate.getTime() !== pubDate.getTime() && (
               <>
@@ -107,63 +123,239 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
               </>
             )}
             {' '}
-            · Par {author}
+            · Par {author}, éducatrice spécialisée
           </p>
           {imageCredit && (
-            <p class="mt-2 text-xs text-white/70">{imageCredit}</p>
+            <p class="article-credit">{imageCredit}</p>
           )}
         </div>
       </header>
 
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div class="article-prose">
-          <slot />
+      <div class="article-illu-wrap">
+        <div class="wrap">
+          <div class="article-illu">
+            <img src="/images/refonte/blob-hero.svg" alt="" class="article-illu-blob" width="900" height="560" aria-hidden="true" />
+            <figure class="article-figure">
+              <img
+                src={heroSrc}
+                srcset={heroSrcset}
+                sizes={heroSizes}
+                alt={heroImageAlt}
+                width={heroWidth}
+                height={heroHeight}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+          </div>
         </div>
+      </div>
 
-        {relatedLinks.length > 0 && (
-          <aside class="mt-12 p-6 bg-sand rounded-2xl border border-sage/20" aria-labelledby="related-heading">
-            <h2 id="related-heading" class="text-lg font-bold text-eerie mb-4">
-              Pour aller plus loin sur le site
-            </h2>
-            <ul class="space-y-2">
-              {relatedLinks.map((link) => (
+      <div class="article-body-band">
+        <div class="wrap">
+          <div class="article-prose">
+            <slot />
+          </div>
+        </div>
+      </div>
+
+      <aside class="wrap article-author" aria-labelledby="auteur-titre">
+        <Portrait class="article-author-photo" eager />
+        <div>
+          <p class="article-author-kicker">L’auteure</p>
+          <h2 id="auteur-titre" class="h-card">Delphine Leduc</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="t-body mt-4">Éducatrice spécialisée diplômée, fondatrice d’EDAME. J’accompagne les enfants, les adolescents et leurs familles à domicile et à l’école, autour de Lille, Dunkerque et Armentières.</p>
+          <a href="/qui-suis-je/" class="btn btn-outline mt-5">En savoir plus</a>
+        </div>
+      </aside>
+    </article>
+
+    {(relatedPosts.length > 0 || otherRelated.length > 0) && (
+      <section class="band article-related" aria-labelledby="related-heading">
+        <div class="wrap">
+          <h2 id="related-heading" class="h-section">Pour aller plus loin</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          {relatedPosts.length > 0 && (
+            <div class="article-related-grid">
+              {relatedPosts.map((post) => (
+                <BlogCard post={post} />
+              ))}
+            </div>
+          )}
+          {otherRelated.length > 0 && (
+            <ul class="article-related-links">
+              {otherRelated.map((link) => (
                 <li>
-                  <a href={link.href} class="text-edame-dark font-medium hover:underline">
-                    {link.label}
-                  </a>
+                  <a href={link.href} class="card article-related-link">{link.label}</a>
                 </li>
               ))}
             </ul>
-          </aside>
-        )}
+          )}
+        </div>
+      </section>
+    )}
 
-        {tags.length > 0 && (
-          <p class="mt-8 text-sm text-sage-dark">
-            <span class="font-semibold text-eerie">Mots-clés :</span>{' '}
-            {tags.join(' · ')}
-          </p>
-        )}
+    {tags.length > 0 && (
+      <p class="wrap article-tags">
+        <span>Mots-clés :</span> {tags.join(' · ')}
+      </p>
+    )}
 
-        <aside
-          class="mt-12 p-8 bg-white rounded-2xl shadow border border-sand text-center"
-          aria-labelledby="cta-article-heading"
-        >
-          <h2 id="cta-article-heading" class="text-2xl font-bold text-eerie">
-            Besoin d'un accompagnement personnalisé ?
-          </h2>
-          <p class="mt-3 text-eerie/90 max-w-xl mx-auto">
-            Chaque famille est unique. Un premier échange permet de faire le point sur votre situation et de voir comment
-            une éducatrice spécialisée peut vous soutenir au quotidien.
-          </p>
-          <a
-            href="/contact/"
-            class="mt-6 inline-block bg-edame-btn hover:bg-edame-btn-hover text-white font-semibold px-8 py-3 rounded-xl transition-colors"
-          >
-            Parler de votre situation
-          </a>
-        </aside>
-      </div>
-    </article>
+    <ResaBlock />
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .article-hero {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    padding: 28px 0 8px;
+  }
+  .article-hero-blob {
+    position: absolute;
+    right: -80px;
+    top: -40px;
+    width: 320px;
+    height: 200px;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .article-hero-plant {
+    position: absolute;
+    right: 4px;
+    top: 8px;
+    width: 52px;
+    height: auto;
+    opacity: 0.9;
+    transform: rotate(12deg);
+    pointer-events: none;
+  }
+  .article-head { position: relative; z-index: 1; max-width: 880px; padding-right: 56px; }
+  .article-crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--color-teal-900); }
+  .article-crumb a:hover { text-decoration: underline; }
+  .article-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; }
+  .article-badge {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-teal-900);
+    background: var(--color-mint-100);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .article-title { font-size: 28px; }
+  .article-lead {
+    margin-top: 18px;
+    max-width: 46rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--color-teal-900);
+  }
+  .article-meta { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--color-ink-muted); }
+  .article-credit { margin-top: 8px; font-size: 12px; color: var(--color-ink-muted); }
+
+  .article-illu-wrap { position: relative; padding: 12px 0 8px; background: #fff; }
+  .article-illu { position: relative; max-width: 880px; margin-inline: auto; padding: 18px 0 10px; }
+  .article-illu-blob {
+    position: absolute;
+    inset: 0 0 0 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .article-figure {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .article-figure img { display: block; width: 100%; height: auto; }
+
+  .article-body-band { background: #fff; padding: 28px 0 12px; }
+
+  .article-author {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 18px;
+    align-items: center;
+    max-width: 880px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-block: 28px;
+  }
+  .article-author-photo { max-width: 110px; }
+  .article-author-kicker {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-teal-700);
+  }
+
+  .article-related { padding-block: 36px; margin-block: 28px; }
+  .article-related-grid {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .article-related-links {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .article-related-link {
+    display: block;
+    padding: 16px 18px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--color-teal-900);
+    text-decoration: none;
+  }
+  .article-related-link:hover { background: var(--color-mint-50); }
+
+  .article-tags {
+    max-width: 880px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+  .article-tags span { font-weight: 800; color: var(--color-teal-900); }
+
+  @media (min-width: 1024px) {
+    .article-hero { padding: 52px 0 16px; }
+    .article-hero-blob { right: -40px; top: -24px; width: 580px; height: 310px; }
+    .article-hero-plant { right: 160px; top: 28px; width: 130px; }
+    .article-head { padding-right: 0; }
+    .article-title { font-size: 46px; line-height: 1.12; }
+    .article-lead { margin-top: 22px; font-size: 22px; }
+    .article-meta { font-size: 16px; }
+    .article-illu-wrap { padding: 8px 0 20px; }
+    .article-illu { padding: 28px 0 16px; }
+    .article-body-band { padding: 40px 0 20px; }
+    .article-author {
+      grid-template-columns: 180px 1fr;
+      gap: 36px;
+      padding-block: 48px;
+    }
+    .article-author-photo { max-width: 180px; }
+    .article-related { padding-block: 56px; margin-block: 40px; }
+    .article-related-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 32px; }
+    .article-related-links { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .article-related-link { padding: 20px 24px; font-size: 19px; }
+  }
+</style>

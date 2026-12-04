@@ -1,39 +1,287 @@
 @import "tailwindcss";
 
-/* DM Sans auto-hébergée (variable, latin, SIL OFL) — plus d’appel à fonts.googleapis.com */
+/* ——— Design system EDAME — refonte v2 (couleurs échantillonnées sur la maquette cible) ——— */
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
 }
 
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
 
 @theme {
-  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-cream: #f0fafc;
-  --color-eerie: #1a2e33;
-  /* Marque EDAME */
-  --color-edame: #2cafc4;
-  --color-edame-dark: #1f8fa5;
-  --color-edame-light: #5bc4d6;
-  --color-edame-green: #30d431;
-  --color-edame-green-dark: #26b028;
-  /* Boutons verts : contraste suffisant avec texte blanc (WCAG) */
-  --color-edame-btn: #115c12;
-  --color-edame-btn-hover: #0d4810;
-  /* Alias rétrocompatibilité utilitaires existants */
-  --color-sage: #2cafc4;
-  --color-sage-dark: #1a6b7a;
-  --color-sage-light: #5bc4d6;
-  --color-terracotta: #2cafc4;
-  --color-warm-beige: #e8f7f9;
-  --color-sand: #e2f4f8;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Nunito Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette unique */
+  --color-teal-900: #0b4c58;   /* titres, boutons principaux, navigation */
+  --color-teal-800: #0a5c68;   /* survol */
+  --color-teal-700: #00646f;   /* bandeau CTA, barre de pied de page */
+  --color-green-500: #45ad12;  /* décor : icônes, filets, feuilles */
+  --color-green-600: #3a9d0c;  /* pastilles numérotées, bouton Appeler (texte ≥ 19 px gras) */
+  --color-green-700: #2f840f;  /* liens / texte vert (contraste AA) */
+  --color-mint-50: #f4fbfa;
+  --color-mint-100: #e8f5f3;   /* bandes de section */
+  --color-mint-200: #dcefe6;   /* blobs, cercle portrait */
+  --color-line: #dbe9e7;       /* bordures douces */
+  --color-ink: #17384a;        /* texte courant */
+  --color-ink-strong: #13293a; /* texte des cartes / FAQ (plus soutenu, comme la maquette) */
+  --color-ink-muted: #3e5c68;
+
+  /* Alias historiques → palette unique (homogénéité de toutes les pages) */
+  --color-surface: #ffffff;
+  --color-brand-green: #3a9d0c;
+  --color-brand-green-dark: #2f840f;
+  --color-brand-turquoise: #00646f;
+  --color-brand-blue: #0b4c58;
+  --color-cream: #f4fbfa;
+  --color-eerie: #17384a;
+  --color-edame: #00646f;
+  --color-edame-dark: #0b4c58;
+  --color-edame-light: #dcefe6;
+  --color-edame-green: #45ad12;
+  --color-edame-green-dark: #2f840f;
+  --color-edame-btn: #0b4c58;
+  --color-edame-btn-hover: #0a5c68;
+  --color-sage: #00646f;
+  --color-sage-dark: #0b4c58;
+  --color-sage-light: #dcefe6;
+  --color-sand: #e8f5f3;
+  --color-warm-beige: #f4fbfa;
+  --color-terracotta: #00646f;
+
+  --radius-card: 18px;
+  --radius-btn: 12px;
+  --shadow-card: 0 6px 24px rgba(11, 76, 88, 0.07);
 }
 
-/* Portrait « détouré » visuel : fondu sur les bords (me.jpg) */
-.portrait-edame {
-  -webkit-mask-image: radial-gradient(ellipse 90% 94% at 50% 38%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 90% 94% at 50% 38%, #000 55%, transparent 100%);
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    overflow-x: hidden;
+    color: var(--color-ink);
+    background: #fff;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-teal-900);
+    letter-spacing: -0.01em;
+  }
+  a { text-underline-offset: 3px; }
+}
+
+@layer components {
+/* ——— Mise en page ——— */
+.wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+@media (min-width: 640px) { .wrap { padding-inline: 32px; } }
+@media (min-width: 1024px) { .wrap { padding-inline: 40px; } }
+.wrap-narrow { max-width: 1060px; }
+.wrap-text { max-width: 880px; }
+
+.section { padding-block: 48px; position: relative; }
+@media (min-width: 1024px) { .section { padding-block: 72px; } }
+.section-tight { padding-block: 36px; }
+@media (min-width: 1024px) { .section-tight { padding-block: 52px; } }
+
+/* Bande menthe avec bords ondulés (haut et bas) */
+.band {
+  position: relative;
+  background: var(--color-mint-100);
+  margin-block: 28px;
+}
+.band::before,
+.band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--color-mint-100);
+  -webkit-mask: url('/images/refonte/vague.svg') center / 100% 100% no-repeat;
+  mask: url('/images/refonte/vague.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.band::before { top: -27px; }
+.band::after { bottom: -27px; transform: scale(-1, -1); }
+@media (min-width: 1024px) {
+  .band { margin-block: 40px; }
+  .band::before, .band::after { height: 44px; }
+  .band::before { top: -43px; }
+  .band::after { bottom: -43px; }
+}
+
+/* ——— Typographie ——— */
+.h-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-teal-900);
+  font-size: 35px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 640px) { .h-hero { font-size: 42px; } }
+@media (min-width: 1024px) { .h-hero { font-size: 60px; line-height: 1.1; } }
+
+.h-section {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-teal-900);
+  font-size: 27px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 640px) { .h-section { font-size: 34px; } }
+@media (min-width: 1024px) { .h-section { font-size: 46px; } }
+
+.h-card {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-teal-900);
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (min-width: 1024px) { .h-card { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; } }
+
+.t-body { font-size: 16px; line-height: 1.55; font-weight: 500; color: var(--color-ink-strong); }
+@media (min-width: 1024px) { .t-body { font-size: 21px; line-height: 1.5; } }
+.t-lead { font-size: 16px; line-height: 1.6; color: var(--color-ink); }
+@media (min-width: 1024px) { .t-lead { font-size: 21px; } }
+
+/* Filet vert sous les titres */
+.accent-bar {
+  display: block;
+  width: 64px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--color-green-500);
+  margin-top: 14px;
+}
+.accent-bar.is-center { margin-inline: auto; }
+@media (min-width: 1024px) { .accent-bar { width: 96px; height: 5px; margin-top: 18px; } }
+
+/* ——— Boutons ——— */
+.btn, .edame-btn-primary, .edame-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+.btn:focus-visible, .edame-btn-primary:focus-visible, .edame-btn-secondary:focus-visible { outline: 3px solid var(--color-green-500); outline-offset: 2px; }
+.btn img, .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+@media (min-width: 1024px) { .btn, .edame-btn-primary, .edame-btn-secondary { min-height: 58px; font-size: 20px; padding: 12px 30px; } .btn img, .btn svg { width: 24px; height: 24px; } }
+@media (min-width: 1024px) { .btn-lg { min-height: 64px; padding-inline: 34px; font-size: 21px; } .btn-lg img { width: 26px; height: 26px; } }
+.btn-primary, .edame-btn-primary { background: var(--color-teal-900); color: #fff; box-shadow: 0 4px 14px rgba(11, 76, 88, 0.22); }
+.btn-primary:hover, .edame-btn-primary:hover { background: var(--color-teal-800); }
+.btn-outline, .edame-btn-secondary { background: #fff; color: var(--color-teal-900); border-color: var(--color-teal-900); }
+.btn-outline:hover, .edame-btn-secondary:hover { background: var(--color-mint-100); }
+.btn-white { background: #fff; color: var(--color-teal-900); }
+.btn-white:hover { background: var(--color-mint-100); }
+.btn-green { background: var(--color-green-600); color: #fff; }
+.btn-ghost-white { background: transparent; color: #fff; border-color: #fff; }
+.btn-ghost-white:hover { background: rgba(255, 255, 255, 0.12); }
+.btn-green:hover { background: var(--color-green-700); }
+
+/* Anciennes classes conservées, alignées sur le nouveau système */
+
+/* ——— Cartes ——— */
+.card, .mockup-card, .edame-card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.edame-input {
+  @apply w-full min-h-12 px-4 py-3 rounded-xl border border-[#73969a] bg-white text-ink placeholder:text-ink-muted/70 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 outline-none transition-all;
+}
+
+/* Pastille icône (étapes) */
+.icon-blob {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 48% 52% 46% 54% / 58% 50% 50% 42%;
+  box-shadow: 0 4px 16px rgba(11, 76, 88, 0.05);
+}
+
+/* Pastille numérotée */
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-green-600);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+}
+@media (min-width: 1024px) { .num { width: 54px; height: 54px; font-size: 26px; } }
+
+/* FAQ */
+.faq-item { background:#fff; border:1.5px solid #b7d0cd; border-radius: 12px; box-shadow: 0 3px 10px rgba(11, 76, 88, 0.06); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  padding: 13px 14px;
+  min-height: 54px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-teal-900);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .chev { width: 22px; height: 22px; color: var(--color-teal-900); stroke-width: 2.8; transition: transform .2s; flex-shrink: 0; }
+.faq-item[open] summary .chev { transform: rotate(180deg); }
+.faq-item .faq-a { padding: 0 16px 14px; color: var(--color-ink-muted); line-height: 1.6; font-size: 15px; }
+@media (min-width: 1024px) {
+  .faq-item summary { padding: 12px 30px; min-height: 60px; font-size: 23px; font-weight: 900; }
+  .faq-item summary .chev { width: 28px; height: 28px; }
+  .faq-item .faq-a { padding: 0 28px 20px; font-size: 20px; font-weight: 500; }
+}
+
+/* Espace pour la barre mobile fixe */
+.has-mobile-bar { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 1024px) { .has-mobile-bar { padding-bottom: 0; } }
+
+/* Contenu riche des pages intérieures */
+.prose-edame h2 { font-weight: 800; color: var(--color-teal-900); }
+.prose-edame a { color: var(--color-green-700); font-weight: 600; text-decoration: underline; }
+
+/* Compat : ancien soulignement du hero */
+.hero-underline { display: inline; }
+
 }

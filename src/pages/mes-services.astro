@@ -2,86 +2,73 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InnerPageHero from '../components/InnerPageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { siteConfig } from '../config';
-import HeroImage from '../components/HeroImage.astro';
-import heroMesServices from '../assets/heroes/hero-mes-services.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
 
-const heroPreload = await getHeroAvifPreload(heroMesServices);
+const rdvPrice = siteConfig.rendezVous.firstAppointmentPriceEur;
 ---
 
 <BaseLayout
   title="Mes services : accompagnement éducatif à domicile et à l'école | EDAME"
-  description="Modalités d'accompagnement EDAME : premier entretien gratuit, séances à domicile ou école, public à partir de 6 ans (TSA, TDAH, phobie scolaire). Lille, Dunkerque, Armentières."
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
+  description="Modalités d'accompagnement EDAME : séances à domicile ou école, public à partir de 6 ans (TSA, TDAH, phobie scolaire). Lille, Dunkerque, Armentières."
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroMesServices} class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-eerie/45"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Mes services</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl">
-          Livret d'accueil : accompagnement personnalisé, école–maison–soins
-        </p>
-      </div>
-    </section>
+    <InnerPageHero title="Mes services" lead="Livret d'accueil : accompagnement personnalisé, école–maison–soins" />
 
-    <section class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-eerie text-center mb-4">Pour qui ?</h2>
-        <p class="text-lg text-eerie text-center max-w-3xl mx-auto mb-8">
+    <section class="py-12 lg:py-16 bg-white">
+      <div class="wrap max-w-[1200px]">
+        <h2 class="h-section text-center mb-4">Pour qui ?</h2>
+        <p class="t-body text-center max-w-3xl mx-auto mb-8">
           EDAME accompagne l'enfant <strong>à partir de 6 ans</strong>, en lien avec la famille et l'établissement scolaire.
         </p>
-        <div class="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow border border-sand">
-          <p class="text-eerie leading-relaxed">
+        <div class="max-w-3xl mx-auto bg-white card p-8">
+          <p class="t-body">
             <strong>Profils fréquents :</strong> TSA, TDA, TDAH, TOP, phobie scolaire, difficultés scolaires, instabilités psychiques avec situation de crise au domicile.
           </p>
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-          <div class="bg-white rounded-xl p-6 text-center shadow border-t-4 border-edame-green">
-            <span class="text-3xl" aria-hidden="true">🧒</span>
-            <p class="mt-2 font-semibold text-eerie">Enfants & jeunes</p>
-            <p class="text-sm text-eerie/80 mt-1">À partir de 6 ans</p>
+          <div class="card p-6 text-center">
+            <img src="/images/refonte/icones/icone-bulles-dialogue-vert.svg" alt="" width="56" height="56" class="mx-auto w-14 h-14" aria-hidden="true" />
+            <p class="mt-3 h-card !text-[18px]">Enfants & jeunes</p>
+            <p class="text-[14px] font-medium text-ink-strong mt-1">À partir de 6 ans</p>
           </div>
-          <div class="bg-white rounded-xl p-6 text-center shadow border-t-4 border-sage">
-            <span class="text-3xl" aria-hidden="true">👨‍👩‍👧</span>
-            <p class="mt-2 font-semibold text-eerie">Familles</p>
+          <div class="card p-6 text-center">
+            <img src="/images/refonte/icones/icone-groupe-personnes-vert.svg" alt="" width="56" height="56" class="mx-auto w-14 h-14" aria-hidden="true" />
+            <p class="mt-3 h-card !text-[18px]">Familles</p>
           </div>
-          <div class="bg-white rounded-xl p-6 text-center shadow border-t-4 border-edame-green">
-            <span class="text-3xl" aria-hidden="true">🏫</span>
-            <p class="mt-2 font-semibold text-eerie">Écoles</p>
-            <p class="text-sm text-eerie/80 mt-1">Ordinaires & adaptées</p>
+          <div class="card p-6 text-center">
+            <img src="/images/refonte/icones/icone-livre-ouvert-vert.svg" alt="" width="56" height="56" class="mx-auto w-14 h-14" aria-hidden="true" />
+            <p class="mt-3 h-card !text-[18px]">Écoles</p>
+            <p class="text-[14px] font-medium text-ink-strong mt-1">Ordinaires & adaptées</p>
           </div>
-          <div class="bg-white rounded-xl p-6 text-center shadow border-t-4 border-sage">
-            <span class="text-3xl" aria-hidden="true">🏥</span>
-            <p class="mt-2 font-semibold text-eerie">Réseau de soins</p>
+          <div class="card p-6 text-center">
+            <img src="/images/refonte/icones/icone-maison-coeur-vert.svg" alt="" width="56" height="56" class="mx-auto w-14 h-14" aria-hidden="true" />
+            <p class="mt-3 h-card !text-[18px]">Réseau de soins</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 lg:py-24 bg-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section class="band py-6 lg:py-8">
+      <div class="wrap max-w-[1200px] space-y-16">
         <div>
-          <h2 class="text-2xl font-bold text-eerie flex items-center gap-3">
-            <span class="w-3 h-10 bg-edame-green rounded-full" aria-hidden="true"></span>
+          <h2 class="h-section !text-[26px] lg:!text-[34px] flex items-center gap-3">
+            <span class="w-2 h-10 bg-green-500 rounded-full" aria-hidden="true"></span>
             Modalité pour un accompagnement
           </h2>
-          <ol class="mt-6 space-y-4 text-lg text-eerie max-w-3xl list-decimal pl-6 leading-relaxed">
+          <ol class="mt-6 space-y-4 t-body max-w-[52rem] list-decimal pl-6">
             <li>
-              Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong> contactent EDAME via le <strong>formulaire de contact</strong> sur <a href="https://edame.fr" class="text-sage font-semibold underline hover:no-underline">edame.fr</a>.
+              Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong> contactent EDAME via le <strong>formulaire de contact</strong> sur{' '}
+              <a href={siteConfig.siteUrl} class="text-green-700 font-semibold underline hover:no-underline">{siteConfig.siteUrl.replace(/^https:\/\//, '')}</a>.
             </li>
             <li>
-              Un <strong>entretien téléphonique gratuit (15 minutes)</strong>, ou des <strong>échanges par courriel</strong>, permettent de valider la demande d'accompagnement (secteur, besoin) ou d'orienter. Le <strong>livret d'accueil</strong> est envoyé par mail après cet échange.
+              Un <strong>premier échange</strong> par téléphone ou par e-mail permet de valider la demande d'accompagnement (secteur, besoin) ou d'orienter. Le <strong>livret d'accueil</strong> est envoyé par mail après cet échange.
             </li>
             <li>
-              Un <strong>premier rendez-vous</strong> est proposé, <strong>facturé 36&nbsp;€</strong> : rencontrer la famille, cibler la problématique et déterminer un temps d'observation.
+              Un <strong>premier rendez-vous</strong> à domicile (1 h 30) est proposé, <strong>facturé {rdvPrice}&nbsp;€</strong> sur place : rencontrer la famille, cibler la problématique et déterminer un temps d'observation. Les <strong>nouveaux bénéficiaires</strong> peuvent le réserver sur la page{' '}
+              <a href="/rendez-vous/" class="text-green-700 font-semibold underline hover:no-underline">Prendre rendez-vous</a>.
             </li>
             <li>
               Un <strong>temps d'observation</strong> de <strong>1 à 3 séances d'une heure</strong> permet de définir les objectifs, la durée et la fréquence du suivi (<strong>6 mois ou 1 an</strong>, renouvelable <strong>une fois</strong>), ainsi que le <strong>coût du suivi</strong> et les modalités de facturation.
@@ -93,32 +80,32 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold text-eerie flex items-center gap-3">
-            <span class="w-3 h-10 bg-sage rounded-full" aria-hidden="true"></span>
+          <h2 class="h-section !text-[26px] lg:!text-[34px] flex items-center gap-3">
+            <span class="w-2 h-10 bg-green-500 rounded-full" aria-hidden="true"></span>
             Séances organisées et personnalisées
           </h2>
           <div class="mt-6 grid gap-4 max-w-3xl">
-            <article class="rounded-xl border border-sand bg-white p-5 sm:p-6 shadow-sm">
-              <h3 class="text-base font-bold text-sage-dark tracking-tight">Récupération à l’établissement scolaire</h3>
-              <p class="mt-2 text-eerie leading-relaxed text-[17px]">
+            <article class="card p-5 sm:p-6">
+              <h3 class="h-card !text-[18px] lg:!text-[20px]">Récupération à l’établissement scolaire</h3>
+              <p class="mt-2 t-body">
                 Le jeune est récupéré à son établissement scolaire dès que c’est possible, pour <strong class="text-eerie">maintenir le lien avec les équipes pédagogiques</strong> et ancrer le travail dans le quotidien scolaire.
               </p>
             </article>
-            <article class="rounded-xl border border-sand bg-white p-5 sm:p-6 shadow-sm">
-              <h3 class="text-base font-bold text-sage-dark tracking-tight">Lieu de la séance</h3>
-              <p class="mt-2 text-eerie leading-relaxed text-[17px]">
+            <article class="card p-5 sm:p-6">
+              <h3 class="h-card !text-[18px] lg:!text-[20px]">Lieu de la séance</h3>
+              <p class="mt-2 t-body">
                 La rencontre a lieu au <strong class="text-eerie">domicile de la famille</strong>, ou en <strong class="text-eerie">extérieur</strong> (lieu adapté) lorsque cela permet de mieux travailler les objectifs convenus.
               </p>
             </article>
-            <article class="rounded-xl border border-sand bg-white p-5 sm:p-6 shadow-sm">
-              <h3 class="text-base font-bold text-sage-dark tracking-tight">Durée</h3>
-              <p class="mt-2 text-eerie leading-relaxed text-[17px]">
+            <article class="card p-5 sm:p-6">
+              <h3 class="h-card !text-[18px] lg:!text-[20px]">Durée</h3>
+              <p class="mt-2 t-body">
                 Une séance dure <strong class="text-eerie">entre 1 h et 3 h</strong> au maximum, selon le besoin du jeune et le périmètre défini avec la famille.
               </p>
             </article>
-            <article class="rounded-xl border border-sand bg-white p-5 sm:p-6 shadow-sm">
-              <h3 class="text-base font-bold text-sage-dark tracking-tight">Format : individuel ou en famille</h3>
-              <dl class="mt-3 space-y-3 text-eerie text-[17px] leading-relaxed">
+            <article class="card p-5 sm:p-6">
+              <h3 class="h-card !text-[18px] lg:!text-[20px]">Format : individuel ou en famille</h3>
+              <dl class="mt-3 space-y-3 t-body">
                 <div>
                   <dt class="font-semibold text-eerie">Individuel</dt>
                   <dd class="mt-0.5 text-eerie/90">Éducatrice spécialisée et jeune.</dd>
@@ -133,41 +120,39 @@ const heroPreload = await getHeroAvifPreload(heroMesServices);
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold text-eerie flex items-center gap-3">
-            <span class="w-3 h-10 bg-edame-green rounded-full" aria-hidden="true"></span>
+          <h2 class="h-section !text-[26px] lg:!text-[34px] flex items-center gap-3">
+            <span class="w-2 h-10 bg-green-500 rounded-full" aria-hidden="true"></span>
             Rendez-vous pluridisciplinaires &amp; trajets
           </h2>
-          <p class="mt-6 text-lg text-eerie max-w-3xl leading-relaxed">
+          <p class="mt-6 t-body max-w-[52rem]">
             EDAME propose des prestations à domicile en <strong>libéral</strong> ; l'éducatrice spécialisée ne travaille pas seule : elle se met en relation avec les <strong>médecins, psychologues, enseignants</strong>, etc. Des réunions peuvent avoir lieu à l'école, en cabinet, etc.
           </p>
-          <p class="mt-4 text-lg text-eerie max-w-3xl leading-relaxed">
+          <p class="mt-4 t-body max-w-[52rem]">
             EDAME s'engage à favoriser la <strong>continuité des soins</strong> et la <strong>scolarité</strong>, en permettant aux responsables légaux de maintenir leur activité professionnelle — notamment en assurant les trajets <strong>école – maison – établissements de soin</strong>, avec ou sans présence des parents.
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-xl border border-sand">
-          <h2 class="text-2xl font-bold text-eerie">Secteur géographique &amp; tarifs</h2>
-          <p class="mt-4 text-eerie leading-relaxed">
+        <div class="card p-8 lg:p-10">
+          <h2 class="h-section !text-[26px] lg:!text-[34px]">Secteur géographique &amp; tarifs</h2>
+          <p class="mt-4 t-body">
             <strong>Zone d'intervention :</strong> Lille, Dunkerque, Armentières (et demandes voisines selon faisabilité).
           </p>
-          <p class="mt-3 text-eerie leading-relaxed">
-            <strong>Tarifs du suivi :</strong> communiqués après le temps d'observation et formalisés dans le contrat de prestation. Pour toute précision, <a href="/contact/" class="text-sage font-semibold underline hover:no-underline">contactez EDAME</a>.
+          <p class="mt-3 t-body">
+            <strong>Tarifs du suivi :</strong> communiqués après le temps d'observation et formalisés dans le contrat de prestation. Pour toute précision, <a href="/contact/" class="text-green-700 font-semibold underline hover:no-underline">contactez EDAME</a>.
           </p>
-          <a href="/contact/" class="inline-flex items-center mt-6 px-6 py-3 bg-sage-dark text-white font-semibold rounded-full hover:bg-sage transition-colors">
-            Formulaire de contact
-          </a>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/rendez-vous/" class="btn btn-primary">
+              Prendre rendez-vous
+            </a>
+            <a href="/contact/" class="btn btn-outline">
+              Formulaire de contact
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 bg-sage-dark">
-      <div class="max-w-4xl mx-auto px-4 text-center">
-        <h2 class="text-2xl font-bold text-white">Une question sur le déroulement ?</h2>
-        <a href="/contact/" class="inline-flex items-center mt-6 px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors">
-          Nous contacter
-        </a>
-      </div>
-    </section>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

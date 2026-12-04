@@ -4,70 +4,37 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormationsCertifications from '../components/FormationsCertifications.astro';
 import { siteConfig } from '../config';
-import HeroImage from '../components/HeroImage.astro';
-import heroQuiSuisJe from '../assets/heroes/hero-qui-suis-je.jpg';
-import { getHeroAvifPreload } from '../utils/hero';
-
-const heroPreload = await getHeroAvifPreload(heroQuiSuisJe);
+import InnerPageHero from '../components/InnerPageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
 ---
 
 <BaseLayout
   title="Delphine Leduc, éducatrice spécialisée libérale à Lille | EDAME"
   description={`Qui est Delphine Leduc (${siteConfig.founderName}) ? Éducatrice spécialisée diplômée HEH Tournai 2014, fondatrice d'EDAME (${siteConfig.projectSince}), en libéral à Lille, Dunkerque et Armentières.`}
-  preloadImageSrcset={heroPreload.srcset}
-  preloadImageSizes={heroPreload.sizes}
-  preloadImageType={heroPreload.type}
 >
   <Header />
   <main>
-    <section class="relative py-20 lg:py-28 overflow-hidden min-h-[280px]">
-      <div class="absolute inset-0 z-0">
-        <HeroImage src={heroQuiSuisJe} class="w-full h-full object-cover object-center" />
-        <div class="absolute inset-0 bg-eerie/50"></div>
-      </div>
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white">Qui suis-je ? Delphine Leduc, éducatrice spécialisée</h1>
-        <p class="mt-4 text-xl text-white max-w-2xl">
-          Delphine Leduc ({siteConfig.founderName}) — {siteConfig.tagline}
-        </p>
-      </div>
-    </section>
+    <InnerPageHero title="Qui suis-je ?" lead={`Delphine Leduc (${siteConfig.founderName}) — ${siteConfig.tagline}`} />
 
-    <section class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section class="py-12 lg:py-16 bg-white">
+      <div class="wrap max-w-[1200px]">
+        <div class="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
           <div class="order-2 lg:order-1">
-            <h2 class="text-3xl lg:text-4xl font-bold text-eerie">Mon parcours & EDAME</h2>
-            <p class="mt-6 text-lg text-eerie leading-relaxed">
+            <h2 class="h-section">Mon parcours & EDAME</h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+            <p class="mt-6 t-body">
               Je suis <strong>{siteConfig.founderName}</strong>, éducatrice spécialisée diplômée en <strong>2014</strong> à la <strong>Haute École en Hainaut (HEH) de Tournai</strong>. J'ai créé <strong>{siteConfig.name}</strong> « {siteConfig.tagline} » en <strong>{siteConfig.projectSince}</strong>.
             </p>
-            <p class="mt-4 text-lg text-eerie leading-relaxed">
+            <p class="mt-4 t-body">
               Mon objectif : permettre un accompagnement aux parents d'enfants en difficultés scolaires, <strong>maintenir la scolarité</strong>, soutenir les familles et être présente pour les écoles ordinaires et adaptées — pour que la santé psychique ne soit pas une cause de déscolarisation ou de rupture de soins, mais un maillage entre l'école et les soins.
             </p>
-            <p class="mt-4 text-lg text-eerie leading-relaxed">
+            <p class="mt-4 t-body">
               <strong>Prévention</strong>, accompagnement et aide à la scolarité, <strong>orientations</strong>, <strong>soutien à la parentalité</strong> et <strong>guidance parentale</strong> structurent mon intervention au quotidien.
             </p>
           </div>
-          <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm">
-              <div
-                class="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-br from-sage/40 to-edame-green/30 blur-sm"
-                aria-hidden="true"
-              />
-              <div class="relative rounded-[2rem] p-1 bg-gradient-to-br from-sage to-edame-green shadow-2xl">
-                <div class="rounded-[1.85rem] overflow-hidden bg-cream">
-                  <img
-                    src="/image/me.jpg"
-                    alt={`Portrait de ${siteConfig.founderName}, fondatrice d'EDAME`}
-                    class="portrait-edame w-full max-w-[320px] lg:max-w-[400px] mx-auto object-cover object-top max-h-[520px]"
-                    width="704"
-                    height="1024"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            </div>
+          <div class="order-1 lg:order-2 flex justify-center">
+            <Portrait large eager />
           </div>
         </div>
       </div>
@@ -75,46 +42,41 @@ const heroPreload = await getHeroAvifPreload(heroQuiSuisJe);
 
     <FormationsCertifications />
 
-    <section class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl lg:text-4xl font-bold text-eerie text-center">Travail en réseau</h2>
-        <p class="mt-8 max-w-3xl mx-auto text-lg text-eerie leading-relaxed text-center">
+    <section class="py-12 lg:py-16 bg-white">
+      <div class="wrap max-w-[1200px]">
+        <h2 class="h-section text-center">Travail en réseau</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <p class="mt-6 max-w-3xl mx-auto t-body text-center">
           EDAME, c'est le lien avec les <strong>familles</strong> et les <strong>écoles</strong>, et un travail en collaboration avec les <strong>PCPE</strong>, <strong>médecins traitants</strong>, <strong>psychiatres</strong>, <strong>psychologues</strong> et autres partenaires du projet du jeune.
         </p>
       </div>
     </section>
 
-    <section class="py-16 lg:py-24 bg-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl lg:text-4xl font-bold text-eerie text-center">Valeurs</h2>
+    <section class="band py-6 lg:py-8">
+      <div class="wrap max-w-[1200px]">
+        <h2 class="h-section text-center">Valeurs</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
         <div class="mt-12 grid md:grid-cols-3 gap-8">
-          <div class="bg-white rounded-2xl p-8 text-center shadow-md border border-sand">
-            <span class="text-4xl" aria-hidden="true">💚</span>
-            <h3 class="mt-4 text-xl font-semibold text-eerie">Projet avec la famille</h3>
-            <p class="mt-2 text-eerie">Un dispositif unique, construit avec vous, au rythme du jeune.</p>
+          <div class="bg-white card p-8 text-center">
+            <img src="/images/refonte/icones/icone-groupe-personnes-vert.svg" alt="" width="64" height="64" class="mx-auto w-16 h-16" aria-hidden="true" />
+            <h3 class="mt-4 h-card">Projet avec la famille</h3>
+            <p class="mt-2 t-body">Un dispositif unique, construit avec vous, au rythme du jeune.</p>
           </div>
-          <div class="bg-white rounded-2xl p-8 text-center shadow-md border border-sand">
-            <span class="text-4xl" aria-hidden="true">🎯</span>
-            <h3 class="mt-4 text-xl font-semibold text-eerie">Outils personnalisés</h3>
-            <p class="mt-2 text-eerie">Des pistes concrètes pour apaiser le quotidien.</p>
+          <div class="bg-white card p-8 text-center">
+            <img src="/images/refonte/icones/icone-presse-papiers-check-vert.svg" alt="" width="64" height="64" class="mx-auto w-16 h-16" aria-hidden="true" />
+            <h3 class="mt-4 h-card">Outils personnalisés</h3>
+            <p class="mt-2 t-body">Des pistes concrètes pour apaiser le quotidien.</p>
           </div>
-          <div class="bg-white rounded-2xl p-8 text-center shadow-md border border-sand">
-            <span class="text-4xl" aria-hidden="true">🤝</span>
-            <h3 class="mt-4 text-xl font-semibold text-eerie">Continuité scolaire & soins</h3>
-            <p class="mt-2 text-eerie">Maillage entre l'école, le domicile et les soins.</p>
+          <div class="bg-white card p-8 text-center">
+            <img src="/images/refonte/icones/icone-maison-coeur-vert.svg" alt="" width="64" height="64" class="mx-auto w-16 h-16" aria-hidden="true" />
+            <h3 class="mt-4 h-card">Continuité scolaire & soins</h3>
+            <p class="mt-2 t-body">Maillage entre l'école, le domicile et les soins.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 bg-sage-dark">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl font-bold text-white">Prendre contact</h2>
-        <a href="/contact/" class="inline-flex items-center mt-6 px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors">
-          Formulaire de contact
-        </a>
-      </div>
-    </section>
+    <CtaBand />
   </main>
   <Footer />
 </BaseLayout>

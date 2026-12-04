@@ -1,0 +1,71 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  cta?: string;
+  showRdv?: boolean;
+}
+const {
+  title = 'Un premier échange gratuit de 15 minutes',
+  text = 'Pour faire le point sur votre situation et voir ensemble comment je peux vous accompagner.',
+  href = '/contact/',
+  cta = 'Prendre contact',
+  showRdv = true,
+} = Astro.props;
+---
+
+<section class="wrap pt-6 pb-2 lg:pt-6 lg:pb-2" aria-labelledby="cta-echange-titre">
+  <div class="cta-band">
+    <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="76" height="76" class="cta-icon" aria-hidden="true" />
+    <span class="cta-div" aria-hidden="true"></span>
+    <h2 id="cta-echange-titre" class="cta-title">{title}</h2>
+    <p class="cta-text">{text}</p>
+    <div class="cta-btns">
+      <a href={href} class="btn btn-white btn-lg">
+        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="22" height="22" aria-hidden="true" />
+        {cta}
+      </a>
+      {showRdv && <a href="/rendez-vous/" class="btn btn-ghost-white btn-lg">
+        <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="22" height="22" aria-hidden="true" />
+        Prendre rendez-vous
+      </a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'icon title' 'text text' 'btn btn';
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 14px;
+    background: var(--color-teal-700);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: 0 10px 30px rgba(0, 100, 111, 0.18);
+  }
+  .cta-icon { grid-area: icon; width: 56px; height: 56px; }
+  .cta-div { display: none; }
+  .cta-title { grid-area: title; color: #fff; font-weight: 800; font-size: 22px; line-height: 1.2; }
+  .cta-text { grid-area: text; color: rgba(255, 255, 255, 0.95); font-size: 15px; line-height: 1.55; }
+  .cta-btns { grid-area: btn; justify-self: center; width: 100%; max-width: 340px; margin-top: 4px; display: grid; gap: 12px; }
+  @media (min-width: 1024px) {
+    .cta-band {
+      grid-template-columns: auto auto 1fr auto;
+      grid-template-areas: 'icon div title btn' 'icon div text btn';
+      column-gap: 0;
+      row-gap: 6px;
+      border-radius: 22px;
+      padding: 42px 60px;
+    }
+    .cta-icon { width: 84px; height: 84px; }
+    .cta-div { display: block; grid-area: div; width: 1px; height: 96px; background: rgba(255, 255, 255, 0.45); margin-inline: 40px; }
+    .cta-title { font-size: 34px; align-self: end; }
+    .cta-text { font-size: 20px; max-width: 40rem; align-self: start; }
+    .cta-btns { width: auto; min-width: 310px; margin: 0 0 0 32px; }
+  }
+</style>

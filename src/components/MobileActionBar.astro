@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../config';
+---
+
+<nav
+  class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-line shadow-[0_-6px_20px_rgba(11,76,88,0.08)] pb-[env(safe-area-inset-bottom,0px)]"
+  aria-label="Actions rapides"
+>
+  <ul class="grid grid-cols-3 gap-2 px-3 py-3 max-w-lg mx-auto">
+    <li>
+      <a href={`tel:${siteConfig.contact.phoneTel}`} class="btn btn-outline w-full !px-2 !gap-1.5 !text-[16px] !min-h-[50px]">
+        <img src="/images/refonte/icones/icone-telephone-teal.svg" alt="" width="20" height="20" aria-hidden="true" />
+        Appeler
+      </a>
+    </li>
+    <li>
+      <a href="/contact/" class="btn btn-outline w-full !px-2 !gap-1.5 !text-[16px] !min-h-[50px]">
+        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="20" height="20" aria-hidden="true" />
+        Écrire
+      </a>
+    </li>
+    <li>
+      <a href="/rendez-vous/" class="btn btn-primary w-full !px-2 !gap-1.5 !text-[16px] !min-h-[50px]">
+        <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
+        Réserver
+      </a>
+    </li>
+  </ul>
+</nav>
