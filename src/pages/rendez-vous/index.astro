@@ -21,11 +21,11 @@ const fieldClass = 'edame-input';
       lead={`Premier rendez-vous à domicile pour les nouveaux bénéficiaires : créneaux de 1 h 30, ${rdv.firstAppointmentPriceEur} € réglés sur place (aucun paiement en ligne).`}
     />
 
-    <section class="py-14 sm:py-20 bg-white">
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 lg:py-16 bg-white">
+      <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <div class="mockup-card p-6 sm:p-8 lg:p-10">
-            <h2 class="text-2xl font-bold mb-6">Réserver un créneau</h2>
+            <h2 class="h-section !text-[24px] lg:!text-[30px] mb-6">Réserver un créneau</h2>
             <p id="rdv-status" class="hidden rounded-lg px-4 py-3 text-sm font-medium mb-6" role="status" aria-live="polite"></p>
 
             <div id="rdv-loading" class="text-eerie text-center py-6">Chargement des créneaux disponibles…</div>
@@ -56,7 +56,7 @@ const fieldClass = 'edame-input';
                   <input type="text" name="website" id="rdv-website" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <div class="flex items-start gap-3 rounded-lg border border-sand bg-cream/80 p-4">
+                <div class="flex items-start gap-3 rounded-xl border border-line bg-mint-50 p-4">
                   <input
                     type="checkbox"
                     id="nouveau_beneficiaire"
@@ -73,19 +73,19 @@ const fieldClass = 'edame-input';
                 </div>
 
                 <div>
-                  <label for="parent_prenom" class="block text-sm font-medium text-eerie mb-2">Prénom du parent / demandeur</label>
+                  <label for="parent_prenom" class="block text-[15px] font-bold text-teal-900 mb-2">Prénom du parent / demandeur</label>
                   <input type="text" id="parent_prenom" name="parent_prenom" required class={fieldClass} autocomplete="given-name" />
                 </div>
                 <div>
-                  <label for="parent_nom" class="block text-sm font-medium text-eerie mb-2">Nom du parent / demandeur</label>
+                  <label for="parent_nom" class="block text-[15px] font-bold text-teal-900 mb-2">Nom du parent / demandeur</label>
                   <input type="text" id="parent_nom" name="parent_nom" required class={fieldClass} autocomplete="family-name" />
                 </div>
                 <div>
-                  <label for="enfant_prenom" class="block text-sm font-medium text-eerie mb-2">Prénom de l’enfant / bénéficiaire</label>
+                  <label for="enfant_prenom" class="block text-[15px] font-bold text-teal-900 mb-2">Prénom de l’enfant / bénéficiaire</label>
                   <input type="text" id="enfant_prenom" name="enfant_prenom" required class={fieldClass} />
                 </div>
                 <div>
-                  <label for="enfant_age" class="block text-sm font-medium text-eerie mb-2">Âge de l’enfant / bénéficiaire</label>
+                  <label for="enfant_age" class="block text-[15px] font-bold text-teal-900 mb-2">Âge de l’enfant / bénéficiaire</label>
                   <input
                     type="text"
                     id="enfant_age"
@@ -97,15 +97,15 @@ const fieldClass = 'edame-input';
                   />
                 </div>
                 <div>
-                  <label for="telephone" class="block text-sm font-medium text-eerie mb-2">Téléphone</label>
+                  <label for="telephone" class="block text-[15px] font-bold text-teal-900 mb-2">Téléphone</label>
                   <input type="tel" id="telephone" name="telephone" required class={fieldClass} autocomplete="tel" placeholder="06 00 00 00 00" />
                 </div>
                 <div>
-                  <label for="email" class="block text-sm font-medium text-eerie mb-2">E-mail</label>
+                  <label for="email" class="block text-[15px] font-bold text-teal-900 mb-2">E-mail</label>
                   <input type="email" id="email" name="email" required class={fieldClass} autocomplete="email" placeholder="votre@email.fr" />
                 </div>
                 <div>
-                  <label for="adresse_domicile" class="block text-sm font-medium text-eerie mb-2">Adresse du domicile (lieu du rendez-vous)</label>
+                  <label for="adresse_domicile" class="block text-[15px] font-bold text-teal-900 mb-2">Adresse du domicile (lieu du rendez-vous)</label>
                   <textarea
                     id="adresse_domicile"
                     name="adresse_domicile"
@@ -117,7 +117,7 @@ const fieldClass = 'edame-input';
                   ></textarea>
                 </div>
                 <div>
-                  <label for="motif" class="block text-sm font-medium text-eerie mb-2">Motif du premier rendez-vous (texte court)</label>
+                  <label for="motif" class="block text-[15px] font-bold text-teal-900 mb-2">Motif du premier rendez-vous (texte court)</label>
                   <textarea
                     id="motif"
                     name="motif"
@@ -129,7 +129,7 @@ const fieldClass = 'edame-input';
                   ></textarea>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-lg border border-sand bg-cream/80 p-4">
+                <div class="flex items-start gap-3 rounded-xl border border-line bg-mint-50 p-4">
                   <input
                     type="checkbox"
                     id="rgpd_consent"
@@ -157,7 +157,7 @@ const fieldClass = 'edame-input';
                   type="submit"
                   id="rdv-submit"
                   disabled
-                  class="w-full py-4 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  class="btn btn-primary btn-lg w-full disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Confirmer la réservation
                 </button>
@@ -167,11 +167,11 @@ const fieldClass = 'edame-input';
           </div>
 
           <div class="space-y-6">
-            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
-              <span class="text-2xl" aria-hidden="true">🕐</span>
+            <div class="flex items-start gap-4 p-5 card">
+              <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-calendrier-check-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-semibold text-eerie">Créneaux proposés</h3>
-                <ul class="mt-2 text-eerie text-[17px] leading-relaxed list-disc pl-5 space-y-1">
+                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Créneaux proposés</h3>
+                <ul class="mt-2 t-body list-disc pl-5 space-y-1">
                   <li>Lundi 9h00 – 10h30</li>
                   <li>Mardi 18h00 – 19h30</li>
                   <li>Vendredi 9h00 – 10h30</li>
@@ -182,25 +182,25 @@ const fieldClass = 'edame-input';
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
-              <span class="text-2xl" aria-hidden="true">🏠</span>
+            <div class="flex items-start gap-4 p-5 card">
+              <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-maison-coeur-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-semibold text-eerie">Lieu du rendez-vous</h3>
-                <p class="mt-1 text-eerie leading-relaxed">
+                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Lieu du rendez-vous</h3>
+                <p class="mt-1 t-body">
                   À votre <strong>domicile</strong> (adresse obligatoire dans le formulaire), dans le secteur EDAME : Lille, Dunkerque, Armentières et environs.
                 </p>
               </div>
             </div>
-            <div class="flex items-start gap-4 p-4 mockup-card shadow-md">
-              <span class="text-2xl" aria-hidden="true">💶</span>
+            <div class="flex items-start gap-4 p-5 card">
+              <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true"><img src="/images/refonte/icones/icone-presse-papiers-check-vert.svg" alt="" width="28" height="28" class="w-7 h-7" /></span>
               <div>
-                <h3 class="font-semibold text-eerie">Tarif</h3>
-                <p class="mt-1 text-eerie leading-relaxed">
+                <h3 class="font-display font-extrabold text-[18px] text-teal-900">Tarif</h3>
+                <p class="mt-1 t-body">
                   Premier rendez-vous : <strong>{rdv.firstAppointmentPriceEur}&nbsp;€</strong>, réglé <strong>sur place</strong>. Aucun paiement en ligne.
                 </p>
               </div>
             </div>
-            <p class="text-eerie leading-relaxed">
+            <p class="t-body">
               Déjà suivi par EDAME ? Utilisez le{' '}
               <a href="/contact/" class="text-brand-blue font-semibold underline hover:no-underline">formulaire de contact</a>{' '}
               pour la suite de l’accompagnement.
@@ -236,8 +236,8 @@ const fieldClass = 'edame-input';
       startedEl.value = String(Math.floor(Date.now() / 1000));
 
       const slotBase =
-        'rdv-slot-btn w-full min-h-[3.25rem] text-left px-4 py-3 rounded-lg border border-sand bg-cream focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition-all hover:border-sage/80';
-      const slotSelected = '!border-sage !bg-white ring-2 ring-sage/25';
+        'rdv-slot-btn shrink-0 w-full min-h-[3.5rem] text-left px-4 py-3 rounded-xl border border-line bg-white focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 outline-none transition-all hover:border-teal-700/60';
+      const slotSelected = '!border-teal-700 !bg-mint-100 ring-2 ring-teal-700/25';
 
       function showStatus(kind, text) {
         statusEl.textContent = text;
@@ -292,7 +292,7 @@ const fieldClass = 'edame-input';
             btn.setAttribute('role', 'radio');
             btn.setAttribute('aria-checked', 'false');
             btn.innerHTML =
-              '<span class="block font-semibold text-eerie">' +
+              '<span class="block font-display font-extrabold text-teal-900">' +
               parts.dayCap +
               '</span><span class="block text-sm text-ink-muted mt-0.5">' +
               parts.time +

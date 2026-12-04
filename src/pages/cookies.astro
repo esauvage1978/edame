@@ -14,11 +14,11 @@ import { siteConfig } from '../config';
   <Header />
   <main>
     <InnerPageHero title="Gestion des cookies" lead="Dernière mise à jour : 29/11/2026" />
-    <section class="py-14 bg-surface">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mockup-card p-8 sm:p-10">
-      <div class="space-y-8 text-ink-muted">
+    <section class="band py-6 lg:py-8">
+    <div class="wrap max-w-[880px] mockup-card p-8 sm:p-10">
+      <div class="space-y-8 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed">
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">1. Qu'est-ce qu'un cookie ?</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">1. Qu'est-ce qu'un cookie ?</h2>
           <p>
             Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, tablette, smartphone) 
             lors de la visite d'un site. Il permet de mémoriser des informations sur votre navigation.
@@ -26,7 +26,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">2. Cookies utilisés sur ce site</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">2. Cookies utilisés sur ce site</h2>
           
           <h3 class="text-lg font-medium text-eerie mt-6 mb-2">Cookies strictement nécessaires</h3>
           <p>
@@ -54,7 +54,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">3. Gérer vos préférences</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">3. Gérer vos préférences</h2>
           <p>
             Vous pouvez à tout moment modifier vos préférences en matière de cookies :
           </p>
@@ -70,7 +70,7 @@ import { siteConfig } from '../config';
             <button
               type="button"
               data-cookie-preferences
-              class="inline-flex items-center px-5 py-2.5 rounded-full bg-sage-dark text-white text-sm font-semibold hover:bg-sage transition-colors"
+              class="btn btn-primary"
             >
               Modifier mes choix (réafficher le bandeau)
             </button>
@@ -81,22 +81,22 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">4. Paramètres du navigateur</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">4. Paramètres du navigateur</h2>
           <p>
             Vous pouvez configurer votre navigateur pour refuser ou accepter les cookies :
           </p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
-            <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">Chrome</a></li>
-            <li><a href="https://support.mozilla.org/fr/kb/activer-desactiver-cookies" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">Firefox</a></li>
-            <li><a href="https://support.apple.com/fr-fr/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">Safari</a></li>
-            <li><a href="https://support.microsoft.com/fr-fr/microsoft-edge/supprimer-les-cookies-dans-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">Edge</a></li>
+            <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">Chrome</a></li>
+            <li><a href="https://support.mozilla.org/fr/kb/activer-desactiver-cookies" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">Firefox</a></li>
+            <li><a href="https://support.apple.com/fr-fr/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">Safari</a></li>
+            <li><a href="https://support.microsoft.com/fr-fr/microsoft-edge/supprimer-les-cookies-dans-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">Edge</a></li>
           </ul>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">5. Contact</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">5. Contact</h2>
           <p>
-            Pour toute question relative aux cookies : <a href={`mailto:${siteConfig.contact.email}`} class="text-sage hover:underline">{siteConfig.contact.email}</a>
+            Pour toute question relative aux cookies : <a href={`mailto:${siteConfig.contact.email}`} class="text-green-700 font-semibold underline hover:no-underline">{siteConfig.contact.email}</a>
           </p>
         </section>
       </div>

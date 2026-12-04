@@ -5,6 +5,8 @@ declare(strict_types=1);
  * Logique partagée — créneaux, stockage, blocages.
  */
 
+require_once __DIR__ . '/rdv-holidays.php';
+
 function rdv_config(): array
 {
     static $cfg = null;
@@ -200,7 +202,7 @@ function rdv_generate_available_slots(): array
     $slots = [];
     for ($cursor = $minDate; $cursor <= $maxDate; $cursor = $cursor->modify('+1 day')) {
         $ymd = $cursor->format('Y-m-d');
-        if (isset($blocked[$ymd])) {
+        if (isset($blocked[$ymd]) || rdv_is_french_public_holiday($ymd)) {
             continue;
         }
         foreach (rdv_slot_templates_for_date($cursor) as $slot) {
@@ -242,6 +244,9 @@ function rdv_is_slot_bookable(string $slotId): bool
         return false;
     }
     if (isset(array_flip(rdv_load_blocked_dates())[$slot['date']])) {
+        return false;
+    }
+    if (rdv_is_french_public_holiday($slot['date'])) {
         return false;
     }
     if (isset(rdv_load_booked_slot_ids()[$slotId])) {

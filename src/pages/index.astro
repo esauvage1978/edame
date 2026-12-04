@@ -3,205 +3,182 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
 import { siteConfig } from '../config';
 
 const services = [
   {
     icon: 'icone-livre-ouvert-vert.svg',
     title: 'Soutien à la scolarité',
-    text: "Aider l'enfant à (re)trouver confiance, organisation et plaisir d'apprendre, en lien avec l'école.",
+    text: "Aider l'enfant à (re)trouver confiance, organisation et plaisir d'apprendre.",
   },
   {
     icon: 'icone-groupe-personnes-vert.svg',
     title: 'Guidance parentale',
-    text: 'Accompagner les parents au quotidien, selon les besoins de la famille et du jeune.',
+    text: 'Accompagner les parents au quotidien, en fonction des besoins et des situations.',
   },
   {
     icon: 'icone-maison-coeur-vert.svg',
     title: 'Lien école – maison – soins',
-    text: 'Favoriser la communication et la cohérence entre les professionnels qui entourent l’enfant.',
+    text: 'Favoriser la communication et la cohérence entre les différents acteurs qui entourent l’enfant.',
   },
 ];
 
 const etapes = [
-  { n: 1, icon: 'icone-bulles-dialogue-vert.svg', title: 'Premier échange', text: 'Par téléphone, e-mail ou rendez-vous en ligne pour comprendre la demande et le contexte familial.' },
-  { n: 2, icon: 'icone-presse-papiers-check-vert.svg', title: 'Construction du projet', text: 'Rencontre à domicile, observation si besoin, définition des objectifs et du contrat de prestation.' },
-  { n: 3, icon: 'icone-graphique-hausse-vert.svg', title: 'Accompagnement', text: 'Séances personnalisées à domicile ou à l’école, en lien avec le réseau de soins et l’établissement.' },
+  { n: 1, icon: 'icone-bulles-dialogue-vert.svg', title: 'Premier échange', text: 'Écoute de votre demande et de vos besoins.' },
+  { n: 2, icon: 'icone-presse-papiers-check-vert.svg', title: 'Construction du projet', text: 'Définition d’objectifs partagés et d’un cadre d’intervention.' },
+  { n: 3, icon: 'icone-graphique-hausse-vert.svg', title: 'Accompagnement', text: 'Un suivi régulier, ajusté au rythme de l’enfant et de sa famille.' },
+];
+
+const faq = [
+  {
+    q: 'À qui s’adresse l’accompagnement ?',
+    a: 'Aux enfants à partir de 6 ans, aux adolescents et à leur famille : TDAH, troubles du neurodéveloppement (TSA…), phobie scolaire ou difficultés scolaires. Les responsables légaux ou le médecin psychiatre peuvent prendre contact.',
+  },
+  {
+    q: 'Où intervenez-vous ?',
+    a: 'Autour de Lille, Dunkerque, Armentières et environs, à domicile ou en milieu scolaire.',
+  },
+  {
+    q: 'Quelle est la durée d’un accompagnement ?',
+    a: 'Un temps d’observation de 1 à 3 séances d’une heure permet de définir les objectifs, puis la durée et la fréquence du suivi : 6 mois ou 1 an, renouvelable une fois. Une séance dure entre 1 h et 3 h.',
+  },
+  {
+    q: 'Comment vous contacter ?',
+    a: `Par téléphone au ${siteConfig.contact.phone}, par e-mail à ${siteConfig.contact.email} ou via le formulaire de contact. Les nouveaux bénéficiaires peuvent aussi réserver un premier rendez-vous en ligne (38 € réglés sur place).`,
+    link: { href: '/rendez-vous/', label: 'Réserver un premier rendez-vous' },
+  },
 ];
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'À partir de quel âge peut-on solliciter EDAME ?', acceptedAnswer: { '@type': 'Answer', text: "L'accompagnement s'adresse à l'enfant à partir de 6 ans, en lien avec la famille et l'établissement scolaire." } },
-    { '@type': 'Question', name: 'Qui peut prendre contact en premier ?', acceptedAnswer: { '@type': 'Answer', text: 'Les responsables légaux ou le médecin psychiatre peuvent nous contacter via le formulaire ou la prise de rendez-vous en ligne.' } },
-    { '@type': 'Question', name: 'Comment réserver un premier rendez-vous ?', acceptedAnswer: { '@type': 'Answer', text: 'Sur la page Rendez-vous, pour les nouveaux bénéficiaires : choix d’un créneau et adresse du domicile, 38 € sur place.' } },
-    { '@type': 'Question', name: 'Où intervenez-vous ?', acceptedAnswer: { '@type': 'Answer', text: 'Autour de Lille, Dunkerque, Armentières et environs, à domicile ou en milieu scolaire.' } },
-    { '@type': 'Question', name: "EDAME remplace-t-il l'école ou un suivi médical ?", acceptedAnswer: { '@type': 'Answer', text: "Non. L'accompagnement éducatif est un complément au travail des professionnels déjà impliqués." } },
-  ],
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
 
 <BaseLayout
   title="EDAME — Éducatrice spécialisée libérale à Lille, Dunkerque, Armentières"
   description="EDAME, l'Éduc À la Maison et à l'École : Delphine Leduc, éducatrice spécialisée en libéral, accompagne les familles (TDAH, TND, phobie scolaire) à domicile et à l'école. Lille, Dunkerque, Armentières."
+  preloadImageSrcset="/images/refonte/hero-illustration-720.webp 720w, /images/refonte/hero-illustration-1000.webp 1000w, /images/refonte/hero-illustration.webp 1446w"
+  preloadImageSizes="(min-width: 1024px) 62vw, 100vw"
+  preloadImageType="image/webp"
 >
   <Header />
   <main>
-    <section class="relative overflow-hidden bg-surface">
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-        <div class="relative z-10 bg-surface lg:pr-4">
-          <h1 class="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-brand-blue leading-tight">
-            Grandir, apprendre et avancer <span class="hero-underline">ensemble.</span>
-          </h1>
-          <p class="mt-4 text-lg sm:text-xl text-ink-muted font-medium">Éducatrice spécialisée libérale</p>
-          <p class="mt-1 text-brand-turquoise font-semibold">Lille · Dunkerque · Armentières</p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="/contact/" class="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 bg-brand-turquoise text-white font-bold rounded-full shadow-md hover:opacity-95">
-              <img src="/images/refonte/icones/icone-enveloppe-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
-              Prendre contact
-            </a>
-            <a href="/mes-services/" class="inline-flex items-center justify-center min-h-11 px-6 py-3 bg-white border-2 border-brand-turquoise text-brand-blue font-bold rounded-full hover:bg-sand">
-              Découvrir mes services
-            </a>
-          </div>
-        </div>
-        <div class="relative z-0 flex justify-center lg:justify-end min-h-[14rem] sm:min-h-[18rem] lg:min-h-[22rem]">
-          <picture
-            class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-[min(92vw,22rem)] sm:w-[26rem] lg:w-[32rem] xl:w-[36rem] max-w-none opacity-90 translate-x-[8%] lg:translate-x-[12%] z-0"
-            aria-hidden="true"
-          >
-            <source srcset="/images/refonte/plantes/plante-feuillage-grand.webp" type="image/webp" />
-            <img
-              src="/images/refonte/plantes/plante-feuillage-grand.png"
-              alt=""
-              width="480"
-              height="480"
-              decoding="async"
-              class="w-full h-auto"
-            />
-          </picture>
-          <img
-            src="/images/refonte/hero-illustration.webp"
-            srcset="/images/refonte/hero-illustration.webp 1x"
-            alt="Illustration : une éducatrice accompagne un enfant et sa mère"
-            class="relative z-10 w-full max-w-md lg:max-w-lg h-auto"
-            width="560"
-            height="420"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-titre">
+      <div class="hero-text">
+        <h1 id="hero-titre" class="h-hero">Grandir, apprendre<br /> et avancer<br /> ensemble.</h1>
+        <span class="accent-bar hidden lg:block" aria-hidden="true"></span>
+        <p class="mt-3 lg:mt-6 font-display font-extrabold text-teal-900 text-[19px] lg:text-[29px]">Éducatrice spécialisée libérale</p>
+        <p class="mt-1 font-display font-bold text-teal-900 text-[17px] lg:text-[24px]">Lille · Dunkerque · Armentières</p>
+      </div>
+      <div class="hero-art">
+        <img src="/images/refonte/blob-hero.svg" alt="" class="hero-blob" width="900" height="560" aria-hidden="true" />
+        <img
+          src="/images/refonte/hero-illustration.webp"
+          srcset="/images/refonte/hero-illustration-720.webp 720w, /images/refonte/hero-illustration-1000.webp 1000w, /images/refonte/hero-illustration.webp 1446w"
+          sizes="(min-width: 1024px) 62vw, 100vw"
+          alt="Illustration : une éducatrice accompagne un enfant et sa mère autour d’une table"
+          class="relative w-full h-auto"
+          width="1446"
+          height="728"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-btns">
+        <a href="/contact/" class="btn btn-primary btn-lg w-full">
+          <img src="/images/refonte/icones/icone-enveloppe-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
+          Prendre contact
+        </a>
+        <a href="/mes-services/" class="btn btn-outline btn-lg w-full">Découvrir mes services</a>
       </div>
     </section>
 
-    <section class="py-14 sm:py-20 bg-white relative" aria-labelledby="acc-titre">
-      <picture class="pointer-events-none absolute right-0 top-8 w-24 opacity-50 hidden sm:block" aria-hidden="true">
-        <source srcset="/images/refonte/plantes/plante-pousse-petite.webp" type="image/webp" />
-        <img src="/images/refonte/plantes/plante-pousse-petite.png" alt="" width="96" height="96" loading="lazy" />
-      </picture>
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="acc-titre" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-blue text-center max-w-3xl mx-auto">
-          Un accompagnement adapté à chaque enfant
-        </h2>
-        <ul class="mt-10 grid gap-6 md:grid-cols-3">
+    <!-- Accompagnements -->
+    <section class="band" aria-labelledby="acc-titre">
+      <div class="wrap pt-6 pb-6 lg:pt-6 lg:pb-8">
+        <h2 id="acc-titre" class="h-section text-center max-w-[12em] lg:max-w-none mx-auto">Un accompagnement adapté à chaque enfant</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <ul class="mt-6 lg:mt-11 grid gap-3 lg:gap-8 lg:grid-cols-3">
           {services.map((s) => (
-            <li class="mockup-card p-6 sm:p-8 text-center">
-              <img src={`/images/refonte/icones/${s.icon}`} alt="" width="48" height="48" class="mx-auto" aria-hidden="true" />
-              <h3 class="mt-5 text-lg font-bold text-ink">{s.title}</h3>
-              <p class="mt-3 text-ink-muted leading-relaxed text-[15px]">{s.text}</p>
+            <li class="card service-card">
+              <img src={`/images/refonte/icones/${s.icon}`} alt="" width="64" height="64" class="service-icon" aria-hidden="true" />
+              <div>
+                <h3 class="h-card">{s.title}</h3>
+                <p class="service-text">{s.text}</p>
+              </div>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
-    <section class="py-14 sm:py-20 bg-surface" aria-labelledby="qui-titre">
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
-        <div class="relative flex justify-center">
-          <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-[#d4f0eb] flex items-center justify-center shadow-inner">
-            <img
-              src="/images/refonte/portrait-delphine.webp"
-              alt="Portrait de Delphine Leduc"
-              class="w-[88%] h-[88%] object-cover rounded-full"
-              width="256"
-              height="256"
-              loading="lazy"
-            />
-          </div>
-          <picture class="absolute -bottom-2 -left-2 w-16 opacity-80" aria-hidden="true">
-            <source srcset="/images/refonte/plantes/plante-feuilles-paire.webp" type="image/webp" />
-            <img src="/images/refonte/plantes/plante-feuilles-paire.png" alt="" width="64" height="48" loading="lazy" />
-          </picture>
-        </div>
+    <!-- Qui suis-je -->
+    <section class="wrap py-2 lg:py-2" aria-labelledby="qui-titre">
+      <div class="qui-grid">
+        <Portrait class="qui-portrait" />
         <div>
-          <h2 id="qui-titre" class="text-2xl sm:text-3xl font-bold text-brand-blue">Qui suis-je ?</h2>
-          <p class="mt-4 text-ink-muted leading-relaxed text-lg">
-            <strong class="text-ink">Delphine Leduc</strong>, éducatrice spécialisée diplômée (HEH Tournai, 2014), fondatrice d’<strong>EDAME</strong> — {siteConfig.tagline}. J’accompagne les enfants à partir de 6 ans et leur famille avec des outils concrets, en lien avec l’école et le réseau de soins.
-          </p>
-          <a href="/qui-suis-je/" class="inline-flex items-center justify-center min-h-11 mt-6 px-6 py-3 border-2 border-brand-turquoise text-brand-blue font-bold rounded-full hover:bg-white">
-            En savoir plus
-          </a>
+          <h2 id="qui-titre" class="h-section">Qui suis-je ?</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="mt-4 lg:mt-6 font-display font-extrabold text-teal-900 text-[17px] lg:text-[28px] leading-snug">Delphine Leduc, éducatrice spécialisée diplômée.</p>
+          <p class="hidden sm:block mt-3 t-body lg:!text-[23px] max-w-[52rem]">J’accompagne les enfants, les adolescents et leurs familles dans leurs parcours, en lien avec leur environnement scolaire, familial et de soin.</p>
+          <a href="/qui-suis-je/" class="btn btn-outline mt-4 lg:mt-6 min-w-[11rem] lg:min-w-[16rem] lg:!text-[21px]">En savoir plus</a>
         </div>
       </div>
     </section>
 
-    <section class="py-14 sm:py-20 bg-white" aria-labelledby="etapes-titre">
-      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="etapes-titre" class="text-2xl sm:text-3xl font-bold text-brand-blue text-center">Comment se déroule un accompagnement ?</h2>
-        <ol class="mt-10 max-w-4xl mx-auto flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-4">
+    <!-- Étapes -->
+    <section class="band" aria-labelledby="etapes-titre">
+      <div class="wrap pt-6 pb-6 lg:pt-6 lg:pb-8">
+        <h2 id="etapes-titre" class="h-section text-center max-w-[13em] lg:max-w-none mx-auto">Comment se déroule un accompagnement ?</h2>
+        <span class="accent-bar is-center" aria-hidden="true"></span>
+        <ol class="steps">
           {etapes.map((e, i) => (
-            <li class="flex-1 flex lg:flex-col items-start lg:items-center text-left lg:text-center gap-4 lg:gap-0 relative">
-              {i > 0 && <span class="hidden lg:block absolute -left-3 top-8 text-brand-turquoise text-2xl" aria-hidden="true">→</span>}
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-green text-white font-bold text-lg">{e.n}</span>
-              <img src={`/images/refonte/icones/${e.icon}`} alt="" width="40" height="40" class="lg:mt-4 shrink-0" aria-hidden="true" />
-              <div class="lg:mt-3">
-                <h3 class="font-bold text-ink">{e.title}</h3>
-                <p class="mt-2 text-sm text-ink-muted leading-relaxed">{e.text}</p>
-              </div>
-            </li>
+            <>
+              {i > 0 && (
+                <li class="step-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h35M30 2l7 6-7 6" /></svg>
+                </li>
+              )}
+              <li class="step">
+                <span class="step-icon icon-blob" aria-hidden="true">
+                  <img src={`/images/refonte/icones/${e.icon}`} alt="" width="56" height="56" />
+                </span>
+                <div class="step-body">
+                  <span class="num">{e.n}</span>
+                  <div>
+                    <h3 class="h-card !text-[19px] lg:!text-[25px] lg:whitespace-nowrap">{e.title}</h3>
+                    <p class="mt-1 text-[16px] lg:text-[20px] font-medium leading-snug text-ink-strong lg:max-w-[16rem]">{e.text}</p>
+                  </div>
+                </div>
+              </li>
+            </>
           ))}
         </ol>
       </div>
     </section>
 
-    <section class="py-14 sm:py-20 bg-surface relative" aria-labelledby="faq-titre">
-      <picture class="pointer-events-none absolute right-4 bottom-4 w-20 opacity-35 hidden lg:block" aria-hidden="true">
-        <source srcset="/images/refonte/plantes/plante-pousse-petite.webp" type="image/webp" />
-        <img src="/images/refonte/plantes/plante-pousse-petite.png" alt="" width="80" height="80" loading="lazy" />
-      </picture>
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
-        <h2 id="faq-titre" class="text-2xl sm:text-3xl font-bold text-brand-blue text-center">Questions fréquentes</h2>
-        <div class="mt-8 space-y-3">
-          <details class="mockup-card group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-brand-blue rounded-3xl">
-              À partir de quel âge peut-on solliciter EDAME ?
-              <span class="text-brand-turquoise group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">▾</span>
+    <!-- FAQ -->
+    <section class="wrap relative pt-2 pb-4 lg:pt-0 lg:pb-4" aria-labelledby="faq-titre">
+      <img src="/images/refonte/plantes/plante-pousse-petite.webp" alt="" width="80" height="70" loading="lazy" class="hidden lg:block absolute right-[17%] top-0 w-[62px] h-auto rotate-[24deg]" aria-hidden="true" />
+      <h2 id="faq-titre" class="h-section text-left lg:text-center">Questions fréquentes</h2>
+      <span class="accent-bar hidden lg:block is-center" aria-hidden="true"></span>
+      <div class="mt-5 lg:mt-9 mx-auto max-w-[1060px] space-y-2 lg:space-y-2">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>
+              {f.q}
+              <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
             </summary>
-            <p class="px-5 pb-5 text-ink-muted leading-relaxed">À partir de <strong>6 ans</strong>, en lien avec la famille et l’établissement scolaire.</p>
+            <p class="faq-a">
+              {f.a}
+              {f.link && (<> <a href={f.link.href} class="text-green-700 font-semibold underline">{f.link.label}</a></>)}
+            </p>
           </details>
-          <details class="mockup-card group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-brand-blue rounded-3xl">
-              Qui peut prendre contact en premier ?
-              <span class="text-brand-turquoise group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">▾</span>
-            </summary>
-            <p class="px-5 pb-5 text-ink-muted leading-relaxed">Les <strong>responsables légaux</strong> ou le <strong>médecin psychiatre</strong>, via le formulaire de contact ou la page <a href="/rendez-vous/" class="text-brand-green-dark font-semibold underline">Prendre rendez-vous</a>.</p>
-          </details>
-          <details class="mockup-card group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-brand-blue rounded-3xl">
-              Comment réserver un premier rendez-vous ?
-              <span class="text-brand-turquoise group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">▾</span>
-            </summary>
-            <p class="px-5 pb-5 text-ink-muted leading-relaxed">Réservation en ligne pour les <strong>nouveaux bénéficiaires</strong> : créneau, adresse du domicile, <strong>38&nbsp;€</strong> réglés sur place.</p>
-          </details>
-          <details class="mockup-card group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-brand-blue rounded-3xl">
-              EDAME remplace-t-il l’école ou un suivi médical ?
-              <span class="text-brand-turquoise group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">▾</span>
-            </summary>
-            <p class="px-5 pb-5 text-ink-muted leading-relaxed">Non : un <strong>complément</strong> pour le lien école–maison–soins.</p>
-          </details>
-        </div>
+        ))}
       </div>
     </section>
 
@@ -210,3 +187,85 @@ const faqJsonLd = {
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'text' 'art' 'btns';
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+  .hero-text { grid-area: text; padding-inline: 12px; }
+  .hero-btns { padding-inline: 14px; }
+  @media (min-width: 1024px) { .hero-text, .hero-btns { padding-inline: 0; } }
+  .hero-art { grid-area: art; position: relative; margin: 18px -20px 0; padding: 22px 0 6px; }
+  .hero-blob { position: absolute; inset: 0 2% 0 6%; width: 92%; height: 100%; }
+  .hero-btns { grid-area: btns; display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  @media (min-width: 640px) {
+    .hero-art { margin-inline: 0; }
+    .hero-btns { flex-direction: row; }
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: 460px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'text art' 'btns art';
+      column-gap: 10px;
+      padding-top: 40px;
+      padding-bottom: 0;
+      padding-left: 64px;
+      padding-right: 14px;
+    }
+    .hero-art { margin: 0; padding: 70px 0 0 8px; align-self: start; }
+    .hero-text h1 { white-space: nowrap; position: relative; z-index: 2; }
+    .hero-blob { inset: 0 0 4% 2%; width: 98%; height: 96%; }
+    .hero-btns { flex-direction: column; gap: 16px; margin-top: 34px; width: 340px; align-self: start; }
+  }
+
+  .service-card { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; }
+  .service-icon { width: 42px; height: 42px; flex-shrink: 0; margin-top: 2px; }
+  .service-text { margin-top: 4px; font-size: 15px; line-height: 1.5; font-weight: 500; color: var(--color-ink-strong); }
+  @media (min-width: 1024px) {
+    .service-card { flex-direction: column; align-items: center; gap: 16px; padding: 30px 24px 34px; }
+    .service-card > div { align-self: stretch; }
+    .service-card .h-card { text-align: center; }
+    .service-icon { width: 76px; height: 76px; margin: 0; }
+    .service-text { margin-top: 12px; font-size: 22px; line-height: 1.45; text-align: left; padding-inline: 24px; }
+  }
+
+  .qui-grid { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+  @media (min-width: 640px) { .qui-grid { grid-template-columns: 220px 1fr; gap: 32px; } }
+  @media (min-width: 1024px) { .qui-grid { grid-template-columns: 330px 1fr; gap: 60px; padding-left: 120px; } }
+
+  .steps { margin-top: 26px; display: grid; gap: 0; position: relative; }
+  .step-arrow { display: none; }
+  .step-icon { display: none; }
+  .step-body { display: flex; gap: 16px; align-items: flex-start; position: relative; padding-bottom: 16px; padding-left: 24px; }
+  .step:not(:last-child) .step-body::before {
+    content: '';
+    position: absolute;
+    left: 43px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-green-500);
+    opacity: 0.55;
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      column-gap: 14px;
+      margin: 40px auto 0;
+      max-width: 1200px;
+    }
+    .step-arrow { display: flex; align-items: center; height: 54px; margin-top: 134px; color: var(--color-teal-900); }
+    .step-arrow svg { width: 48px; height: 20px; }
+    .step { display: flex; flex-direction: column; }
+    .step-icon { display: flex; width: 180px; height: 112px; margin-left: 40px; margin-bottom: 22px; }
+    .step-icon img { width: 76px; height: 76px; }
+    .step-body { padding-bottom: 0; gap: 18px; padding-left: 0; }
+    .step:not(:last-child) .step-body::before { display: none; }
+  }
+</style>

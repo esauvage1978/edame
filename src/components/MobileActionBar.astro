@@ -3,35 +3,20 @@ import { siteConfig } from '../config';
 ---
 
 <nav
-  class="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t border-sand bg-white/98 backdrop-blur-md shadow-[0_-4px_24px_rgba(20,101,117,0.1)] pb-[env(safe-area-inset-bottom,0px)]"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-line shadow-[0_-6px_20px_rgba(11,76,88,0.08)] pb-[env(safe-area-inset-bottom,0px)]"
   aria-label="Actions rapides"
 >
-  <ul class="grid grid-cols-3 gap-2 px-2 py-2 max-w-lg mx-auto">
+  <ul class="grid grid-cols-2 gap-3 px-4 py-3 max-w-lg mx-auto">
     <li>
-      <a
-        href={`tel:${siteConfig.contact.phoneTel}`}
-        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl bg-brand-green text-white font-bold text-xs gap-0.5"
-      >
-        <img src="/images/refonte/icones/icone-telephone-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
+      <a href={`tel:${siteConfig.contact.phoneTel}`} class="btn btn-green w-full !text-[19px] !min-h-[50px]">
+        <img src="/images/refonte/icones/icone-telephone-blanc.svg" alt="" width="22" height="22" aria-hidden="true" />
         Appeler
       </a>
     </li>
     <li>
-      <a
-        href="/contact/"
-        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl border-2 border-brand-turquoise text-brand-blue font-bold text-xs gap-0.5 bg-white"
-      >
-        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="20" height="20" aria-hidden="true" />
+      <a href="/contact/" class="btn btn-outline w-full !text-[19px] !min-h-[50px]">
+        <img src="/images/refonte/icones/icone-enveloppe-teal.svg" alt="" width="22" height="22" aria-hidden="true" />
         Écrire
-      </a>
-    </li>
-    <li>
-      <a
-        href="/rendez-vous/"
-        class="flex flex-col items-center justify-center min-h-11 py-2 rounded-2xl bg-brand-turquoise text-white font-bold text-xs gap-0.5"
-      >
-        <img src="/images/refonte/icones/icone-calendrier-check-blanc.svg" alt="" width="20" height="20" aria-hidden="true" />
-        Réserver
       </a>
     </li>
   </ul>

@@ -21,8 +21,8 @@ const posts = (await getCollection('blog')).sort(
   <main>
     <InnerPageHero title="Blog" lead="Comprendre, se sentir moins seul et trouver des pistes concrètes pour accompagner votre enfant au quotidien." />
 
-    <section class="py-14 sm:py-20 bg-surface">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 lg:py-16 bg-surface">
+      <div class="wrap max-w-[1200px]">
         {posts.length === 0 ? (
           <p class="text-center text-eerie text-lg">De nouveaux articles arrivent bientôt.</p>
         ) : (

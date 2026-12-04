@@ -92,5 +92,38 @@ $ics = rdv_build_ics(
 );
 assert_true(str_contains($ics, 'BEGIN:VCALENDAR'), 'génération ICS');
 
+
+// Jours fériés métropolitains (calcul, sans extension calendar)
+assert_true(rdv_easter_sunday(2025) === '2025-04-20', 'Pâques 2025');
+assert_true(rdv_easter_sunday(2026) === '2026-04-05', 'Pâques 2026');
+assert_true(rdv_easter_sunday(2027) === '2027-03-28', 'Pâques 2027');
+
+$h2026 = rdv_french_metropolitan_holidays(2026);
+foreach ([
+    '2026-01-01',
+    '2026-04-06', // lundi de Pâques
+    '2026-05-01',
+    '2026-05-08',
+    '2026-05-14', // Ascension
+    '2026-05-25', // lundi de Pentecôte
+    '2026-07-14',
+    '2026-08-15',
+    '2026-11-01',
+    '2026-11-11',
+    '2026-12-25',
+] as $d) {
+    assert_true(in_array($d, $h2026, true), "férié 2026 $d");
+}
+assert_true(count($h2026) === 11, '11 jours fériés en 2026');
+assert_true(rdv_is_french_public_holiday('2027-01-01'), '1er janvier 2027 férié');
+assert_true(!rdv_is_french_public_holiday('2026-12-24'), '24 décembre 2026 non férié');
+
+$holidayIds = ['2026-12-25_ven', '2027-01-01_ven'];
+$availableIds = array_column(rdv_generate_available_slots(), 'id');
+foreach ($holidayIds as $hid) {
+    assert_true(!in_array($hid, $availableIds, true), "créneau $hid absent de la liste");
+    assert_true(!rdv_is_slot_bookable($hid), "réservation $hid refusée");
+}
+
 echo $failures === 0 ? "\nTous les tests RDV sont passés.\n" : "\n{$failures} échec(s).\n";
 exit($failures === 0 ? 0 : 1);

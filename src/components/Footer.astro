@@ -3,57 +3,59 @@ import { siteConfig } from '../config';
 import SiteLogo from './SiteLogo.astro';
 
 const year = new Date().getFullYear();
+const links = [
+  { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
+  { href: '/mes-services/', label: 'Mes services' },
+  { href: '/rendez-vous/', label: 'Prendre rendez-vous' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
+];
 ---
 
-<footer class="mt-auto bg-surface">
-  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 relative">
-    <picture class="hidden lg:block absolute right-8 bottom-8 w-28 opacity-90 pointer-events-none" aria-hidden="true">
-      <source srcset="/images/refonte/plantes/plante-plante-pot-trait.webp" type="image/webp" />
-      <img src="/images/refonte/plantes/plante-plante-pot-trait.png" alt="" width="112" height="140" loading="lazy" decoding="async" />
-    </picture>
-    <div class="grid md:grid-cols-3 gap-10 lg:gap-12">
-      <div>
-        <div class="inline-block rounded-2xl bg-white p-3 shadow-sm border border-sand/50">
-          <SiteLogo size="footer" />
-        </div>
-        <p class="mt-4 text-sm text-ink-muted leading-relaxed">
-          Éducatrice spécialisée en libéral · {siteConfig.contact.zone}
+<footer class="mt-auto bg-white">
+  <div class="wrap relative">
+    <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-10 lg:gap-14 py-8 lg:py-6 lg:pl-10">
+      <a href="/" class="shrink-0 self-start md:self-center" aria-label="EDAME — accueil">
+        <SiteLogo size="footer" />
+      </a>
+      <div class="hidden md:block w-px self-stretch my-4 bg-teal-900/70" aria-hidden="true"></div>
+      <div class="font-display font-semibold text-teal-900 leading-snug text-[17px] lg:text-[23px]">
+        <p class="font-black text-[18px] lg:text-[23px]">{siteConfig.name}</p>
+        <p class="mt-1">Éducatrice spécialisée libérale</p>
+        <p>Lille · Dunkerque · Armentières</p>
+        <p class="mt-3 text-[15px] lg:text-[18px]">
+          <a href={`tel:${siteConfig.contact.phoneTel}`} class="font-bold hover:underline">{siteConfig.contact.phone}</a>
+          <span class="mx-2 text-teal-900/40" aria-hidden="true">|</span>
+          <a href={`mailto:${siteConfig.contact.email}`} class="font-bold hover:underline">{siteConfig.contact.email}</a>
         </p>
       </div>
-      <div>
-        <h3 class="font-display font-bold text-ink mb-3">Coordonnées</h3>
-        <p class="text-sm text-ink-muted leading-relaxed">
-          {siteConfig.contact.addressLine}<br />
-          {siteConfig.contact.codePostal} {siteConfig.contact.ville}
-        </p>
-        <p class="mt-3 text-sm">
-          <a href={`tel:${siteConfig.contact.phoneTel}`} class="inline-flex items-center min-h-9 py-1 text-brand-blue font-semibold hover:underline">{siteConfig.contact.phone}</a>
-        </p>
-        <p class="mt-3 text-sm">
-          <a href={`mailto:${siteConfig.contact.email}`} class="inline-flex items-center min-h-9 py-1 text-brand-blue font-semibold hover:underline break-all">{siteConfig.contact.email}</a>
-        </p>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-ink mb-3">Navigation</h3>
-        <ul class="space-y-1 text-sm">
-          <li><a href="/qui-suis-je/" class="inline-flex min-h-9 items-center text-ink-muted hover:text-brand-blue">Qui suis-je ?</a></li>
-          <li><a href="/mes-services/" class="inline-flex min-h-9 items-center text-ink-muted hover:text-brand-blue">Mes services</a></li>
-          <li><a href="/rendez-vous/" class="inline-flex min-h-9 items-center text-ink-muted hover:text-brand-blue">Prendre rendez-vous</a></li>
-          <li><a href="/blog/" class="inline-flex min-h-9 items-center text-ink-muted hover:text-brand-blue">Blog</a></li>
-          <li><a href="/contact/" class="inline-flex min-h-9 items-center text-ink-muted hover:text-brand-blue">Contact</a></li>
+      <nav class="md:ml-auto lg:ml-24 lg:mr-auto" aria-label="Liens du pied de page">
+        <ul class="grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-0.5 font-display font-bold text-teal-900 text-[16px] lg:text-[21px]">
+          {links.map((l) => (
+            <li><a href={l.href} class="inline-flex min-h-8 items-center hover:underline">{l.label}</a></li>
+          ))}
         </ul>
-      </div>
+      </nav>
+      <img
+        src="/images/refonte/plantes/plante-tige-trait.webp"
+        alt=""
+        width="120"
+        height="146"
+        loading="lazy"
+        decoding="async"
+        class="hidden lg:block w-[150px] h-auto self-end mr-10 -mb-1"
+        aria-hidden="true"
+      />
     </div>
   </div>
-  <div class="bg-brand-blue text-white text-sm py-4 px-4">
-    <p class="max-w-[90rem] mx-auto text-center leading-relaxed">
-      © {year} {siteConfig.name} — Tous droits réservés
-      <span class="hidden sm:inline"> · </span>
-      <span class="block sm:inline mt-1 sm:mt-0">
-        <a href="/mentions-legales/" class="underline hover:no-underline">Mentions légales</a>
-        {' · '}
-        <a href="/politique-confidentialite/" class="underline hover:no-underline">Politique de confidentialité</a>
-      </span>
-    </p>
+  <div class="bg-teal-700 text-white">
+    <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-2 py-3.5 text-[14px] lg:text-[16px] font-medium lg:px-16">
+      <p>© {year} {siteConfig.name} – Tous droits réservés</p>
+      <p class="flex items-center gap-3">
+        <a href="/mentions-legales/" class="hover:underline">Mentions légales</a>
+        <span aria-hidden="true" class="opacity-60">|</span>
+        <a href="/politique-confidentialite/" class="hover:underline">Politique de confidentialité</a>
+      </p>
+    </div>
   </div>
 </footer>

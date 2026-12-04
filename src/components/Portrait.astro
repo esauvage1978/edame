@@ -1,0 +1,44 @@
+---
+/** Photo réelle de Delphine Leduc, détourée avec Canva (suppression d'arrière-plan), posée sur un cercle menthe. */
+interface Props {
+  class?: string;
+  eager?: boolean;
+  large?: boolean;
+}
+const { class: className = '', eager = false, large = false } = Astro.props;
+---
+
+<div class:list={['portrait', large && 'is-large', className]}>
+  <img src="/images/refonte/blob-doux.svg" alt="" class="portrait-blob" width="400" height="400" aria-hidden="true" />
+  <img src="/images/refonte/plantes/plante-feuilles-paire.webp" alt="" class="portrait-leaf" width="120" height="88" loading="lazy" aria-hidden="true" />
+  <div class="portrait-disc">
+    <img
+      src="/images/refonte/photo/delphine-cercle-640.webp"
+      srcset="/images/refonte/photo/delphine-cercle-360.webp 360w, /images/refonte/photo/delphine-cercle-640.webp 640w"
+      sizes={large ? "(min-width: 1024px) 420px, 260px" : "(min-width: 1024px) 330px, 150px"}
+      alt="Photo de Delphine Leduc, éducatrice spécialisée, fondatrice d’EDAME"
+      width="640"
+      height="640"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .portrait { position: relative; width: 100%; aspect-ratio: 1; max-width: 330px; margin-inline: auto; }
+  .portrait.is-large { max-width: 260px; }
+  @media (min-width: 1024px) { .portrait.is-large { max-width: 420px; } }
+  .portrait-blob { position: absolute; width: 58%; right: -12%; top: 4%; opacity: 0.9; }
+  .portrait-leaf { position: absolute; width: 26%; left: -10%; bottom: 14%; transform: rotate(-28deg); z-index: 2; }
+  .portrait-disc {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #eef8ef 0%, #dcefe0 70%, #d2eadb 100%);
+  }
+  .portrait-disc img { position: absolute; left: 4%; top: 5%; width: 92%; height: auto; }
+</style>

@@ -14,11 +14,11 @@ import { siteConfig } from '../config';
   <Header />
   <main>
     <InnerPageHero title="Mentions légales" />
-    <section class="py-14 bg-surface">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mockup-card p-8 sm:p-10">
-      <div class="space-y-8 text-ink-muted leading-relaxed">
+    <section class="band py-6 lg:py-8">
+    <div class="wrap max-w-[880px] mockup-card p-8 sm:p-10">
+      <div class="space-y-8 text-[16px] lg:text-[18px] font-medium text-ink-strong leading-relaxed">
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">1. Éditeur du site</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">1. Éditeur du site</h2>
           <p>
             Le site {siteConfig.siteUrl} est édité par :<br />
             <strong>{siteConfig.name}</strong> — {siteConfig.tagline}<br />
@@ -45,36 +45,36 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">2. Contact</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">2. Contact</h2>
           <p>
-            Email : <a href={`mailto:${siteConfig.contact.email}`} class="text-sage hover:underline">{siteConfig.contact.email}</a><br />
+            Email : <a href={`mailto:${siteConfig.contact.email}`} class="text-green-700 font-semibold underline hover:no-underline">{siteConfig.contact.email}</a><br />
             Téléphone : {siteConfig.contact.phone}
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">3. Hébergement</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">3. Hébergement</h2>
           <p>
             Ce site est hébergé par :<br />
             <strong>{siteConfig.legal.hebergeur.nom}</strong><br />
             {siteConfig.legal.hebergeur.adresse}<br />
             Téléphone : {siteConfig.legal.hebergeur.telephone}<br />
-            Site internet : <a href={siteConfig.legal.hebergeur.site} target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">www.ionos.fr</a><br />
+            Site internet : <a href={siteConfig.legal.hebergeur.site} target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">www.ionos.fr</a><br />
             Serveurs exploités par {siteConfig.legal.hebergeur.exploitant}.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">4. Conception du site</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">4. Conception du site</h2>
           <p>
             Ce site a été conçu et réalisé par <strong>Emmanuel SAUVAGE</strong>.<br />
-            Contact : <a href="mailto:contact@emmanuelsauvage.fr" class="text-sage hover:underline">contact@emmanuelsauvage.fr</a><br />
-            Site internet : <a href="https://emmanuelsauvage.fr" target="_blank" rel="noopener noreferrer" class="text-sage hover:underline">emmanuelsauvage.fr</a>
+            Contact : <a href="mailto:contact@emmanuelsauvage.fr" class="text-green-700 font-semibold underline hover:no-underline">contact@emmanuelsauvage.fr</a><br />
+            Site internet : <a href="https://emmanuelsauvage.fr" target="_blank" rel="noopener noreferrer" class="text-green-700 font-semibold underline hover:no-underline">emmanuelsauvage.fr</a>
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">5. Propriété intellectuelle</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">5. Propriété intellectuelle</h2>
           <p>
             L'ensemble du contenu de ce site (textes, images, logo, structure) est protégé par le droit d'auteur 
             et le droit des marques. Toute reproduction, même partielle, sans autorisation écrite préalable est interdite.
@@ -82,7 +82,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">6. Limitation de responsabilité</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">6. Limitation de responsabilité</h2>
           <p>
             Les informations contenues sur ce site sont fournies à titre indicatif. L'éditeur s'efforce de les maintenir 
             à jour mais ne garantit pas leur exhaustivité ou exactitude. L'utilisateur utilise le site sous sa seule responsabilité.
@@ -90,7 +90,7 @@ import { siteConfig } from '../config';
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-eerie mb-4">7. Liens hypertextes</h2>
+          <h2 class="text-[21px] lg:text-[24px] font-extrabold text-teal-900 mb-4">7. Liens hypertextes</h2>
           <p>
             Les liens vers des sites externes n'engagent pas la responsabilité de l'éditeur quant à leur contenu. 
             La création de liens vers ce site est autorisée sous réserve de l'accord préalable de l'éditeur.

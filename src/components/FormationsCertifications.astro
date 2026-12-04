@@ -75,14 +75,15 @@ const accentBorder: Record<Formation['accent'], string> = {
 };
 ---
 
-<section class="py-16 lg:py-24 bg-sand" aria-labelledby="formations-title">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="band py-6 lg:py-8" aria-labelledby="formations-title">
+  <div class="wrap max-w-[1200px]">
     <div class="text-center max-w-3xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-wider text-sage-dark">Parcours de formation</p>
-      <h2 id="formations-title" class="mt-3 text-3xl lg:text-4xl font-bold text-eerie">
+      <p class="text-sm font-bold uppercase tracking-wider text-green-700">Parcours de formation</p>
+      <h2 id="formations-title" class="mt-3 h-section">
         Formations & certifications
       </h2>
-      <p class="mt-6 text-lg text-eerie leading-relaxed">
+      <span class="accent-bar is-center" aria-hidden="true"></span>
+      <p class="mt-6 t-body">
         Au-delà du diplôme d'éducatrice spécialisée, je me forme en continu pour répondre aux besoins
         des jeunes, des familles et du réseau de soins — de la prévention à l'urgence, en passant par
         la communication et le cadre juridique.
@@ -95,7 +96,7 @@ const accentBorder: Record<Formation['accent'], string> = {
     >
       {domaines.map((domaine) => (
         <li>
-          <span class="inline-flex items-center rounded-full bg-white/80 border border-sage/30 px-4 py-1.5 text-sm font-medium text-sage-dark shadow-sm">
+          <span class="inline-flex items-center rounded-full bg-white border border-line px-4 py-1.5 text-sm font-semibold text-teal-900">
             {domaine}
           </span>
         </li>
@@ -107,32 +108,28 @@ const accentBorder: Record<Formation['accent'], string> = {
         <li>
           <article
             class:list={[
-              'h-full rounded-2xl bg-white p-6 shadow-md border border-sand border-t-4 transition-shadow hover:shadow-lg',
-              accentBorder[formation.accent],
+              'h-full card p-6',
             ]}
           >
             <div class="flex items-start gap-4">
-              <span
-                class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-cream text-2xl"
-                aria-hidden="true"
-              >
-                {formation.icon}
+              <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-mint-100" aria-hidden="true">
+                <img src="/images/refonte/icones/icone-presse-papiers-check-vert.svg" alt="" width="30" height="30" class="w-[30px] h-[30px]" />
               </span>
               <div class="min-w-0 flex-1">
-                <p class="text-xs font-semibold uppercase tracking-wide text-sage-dark">
+                <p class="text-xs font-bold uppercase tracking-wide text-green-700">
                   {formation.category}
                 </p>
-                <h3 class="mt-1 text-base font-bold text-eerie leading-snug">
+                <h3 class="mt-1 text-[17px] font-extrabold text-teal-900 leading-snug">
                   {formation.title}
                 </h3>
-                <p class="mt-3 text-sm text-eerie/80 leading-relaxed">
+                <p class="mt-3 text-[15px] font-medium text-ink-strong leading-relaxed">
                   <span class="sr-only">Organisme : </span>
                   {formation.organizationUrl ? (
                     <a
                       href={formation.organizationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-sage font-semibold underline hover:no-underline"
+                      class="text-green-700 font-semibold underline hover:no-underline"
                     >
                       {formation.organization}
                     </a>

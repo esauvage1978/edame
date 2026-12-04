@@ -68,7 +68,7 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
   <Header />
   <main>
     <article>
-      <header class="relative py-16 lg:py-24 overflow-hidden">
+      <header class="relative py-12 lg:py-16 overflow-hidden">
         <div class="absolute inset-0 z-0">
           <img
             src={heroSrc}
@@ -82,7 +82,7 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
           />
           <div class="absolute inset-0 bg-brand-blue/55"></div>
         </div>
-        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative z-10 wrap max-w-[880px]">
           <nav class="text-sm text-white/90 mb-4" aria-label="Fil d'Ariane">
             <ol class="flex flex-wrap items-center gap-2">
               <li><a href="/" class="hover:underline">Accueil</a></li>
@@ -117,7 +117,7 @@ const heroAbsoluteUrl = getImageAbsoluteUrl(heroImage, Astro.site);
       </header>
 
       <div class="bg-surface">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="wrap max-w-[880px] py-12 lg:py-16">
         <div class="article-prose">
           <slot />
         </div>
