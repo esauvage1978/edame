@@ -33,7 +33,15 @@ const faqJsonLd = {
       name: 'Comment se déroule le premier contact ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Après le message envoyé depuis le site, un entretien téléphonique gratuit d'environ 15 minutes (ou des échanges par courriel) permet de valider la demande.",
+        text: "Les nouveaux bénéficiaires peuvent réserver un premier rendez-vous à domicile en ligne (page Rendez-vous). Sinon, un message via le formulaire de contact permet un entretien téléphonique gratuit d'environ 15 minutes (ou des échanges par courriel) pour valider la demande.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Comment réserver un premier rendez-vous en ligne ?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "Sur edame.fr/rendez-vous/, pour les nouveaux bénéficiaires uniquement : choisissez un créneau (lundi, mardi, vendredi ou premier samedi du mois), renseignez le formulaire avec l'adresse du domicile. Le premier rendez-vous dure 1 h 30, coûte 38 € TTC réglés sur place, sans paiement en ligne.",
       },
     },
     {
@@ -90,10 +98,13 @@ const heroPreload = await getHeroAvifPreload(heroHome);
             Accompagnement des parents d'enfants en <strong class="text-edame-light">difficultés scolaires</strong> : prévention, maintien de la scolarité, lien école–soins et travail avec les professionnels de santé.
           </p>
           <div class="mt-10 flex flex-wrap gap-4">
-            <a href="/mes-services/" class="inline-flex items-center px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
+            <a href="/rendez-vous/" class="inline-flex items-center px-6 py-3 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
+              Prendre rendez-vous
+            </a>
+            <a href="/mes-services/" class="inline-flex items-center px-6 py-3 bg-white text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors shadow-lg">
               Modalités & services
             </a>
-            <a href="/contact/" class="inline-flex items-center px-6 py-3 bg-white text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors shadow-lg">
+            <a href="/contact/" class="inline-flex items-center px-6 py-3 bg-white/90 text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors shadow-lg border border-white/40">
               Contact & formulaire
             </a>
           </div>
@@ -195,9 +206,22 @@ const heroPreload = await getHeroAvifPreload(heroHome);
               <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
             </summary>
             <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
-              Après le message envoyé depuis le site, un <strong>entretien téléphonique gratuit d'environ 15 minutes</strong>{' '}
-              (ou des échanges par courriel) permet de valider la demande. Les modalités complètes et tarifaires sont
-              présentées sur <a href="/mes-services/" class="text-sage-dark font-semibold underline hover:no-underline">Mes services</a>.
+              Les <strong>nouveaux bénéficiaires</strong> peuvent réserver un premier rendez-vous à domicile sur la page{' '}
+              <a href="/rendez-vous/" class="text-sage-dark font-semibold underline hover:no-underline">Prendre rendez-vous</a>.
+              Vous pouvez aussi envoyer un message : un <strong>entretien téléphonique gratuit d'environ 15 minutes</strong>{' '}
+              (ou des échanges par courriel) permet de valider la demande. Détail sur{' '}
+              <a href="/mes-services/" class="text-sage-dark font-semibold underline hover:no-underline">Mes services</a>.
+            </div>
+          </details>
+          <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-eerie focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark/40 rounded-xl marker:content-none">
+              <span>Comment réserver un premier rendez-vous en ligne ?</span>
+              <span class="shrink-0 text-sage-dark transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <div class="border-t border-sand px-5 pb-5 pt-4 text-eerie/90 leading-relaxed">
+              Rendez-vous sur <a href="/rendez-vous/" class="text-sage-dark font-semibold underline hover:no-underline">edame.fr/rendez-vous/</a>{' '}
+              (nouveaux bénéficiaires). Choisissez un créneau, indiquez l'<strong>adresse du domicile</strong>.
+              Durée <strong>1 h 30</strong>, tarif <strong>38&nbsp;€ TTC</strong> réglé <strong>sur place</strong>.
             </div>
           </details>
           <details class="group rounded-xl border border-sand bg-white shadow-sm open:shadow-md transition-shadow [open]:ring-2 [open]:ring-sage/20">
@@ -250,9 +274,14 @@ const heroPreload = await getHeroAvifPreload(heroHome);
           {' · '}
           <a href={`mailto:${siteConfig.contact.email}`} class="underline font-semibold break-all">{siteConfig.contact.email}</a>
         </p>
-        <a href="/contact/" class="inline-flex items-center mt-8 px-8 py-4 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
-          Formulaire de contact
-        </a>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="/rendez-vous/" class="inline-flex items-center px-8 py-4 bg-edame-btn text-white font-semibold rounded-full hover:bg-edame-btn-hover transition-colors shadow-lg">
+            Prendre rendez-vous
+          </a>
+          <a href="/contact/" class="inline-flex items-center px-8 py-4 bg-white text-sage-dark font-semibold rounded-full hover:bg-sand transition-colors shadow-lg">
+            Formulaire de contact
+          </a>
+        </div>
       </div>
     </section>
   </main>

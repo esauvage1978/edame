@@ -20,6 +20,17 @@ Site statique pour **EDAME** — *l'Éduc À la Maison et à l'École* ([edame.f
 
 Éditer `src/config.ts` (SIRET, adresse, hébergeur, URL LinkedIn si besoin).
 
+### URL du site et préproduction
+
+La variable d’environnement **`SITE_URL`** (voir `.env.example`) alimente `site` dans `astro.config.mjs`, les balises canonical / Open Graph, le sitemap et `siteConfig.siteUrl`.
+
+| Cible | Commande |
+|-------|----------|
+| Production (`edame.fr`) | `npm run build` |
+| Préproduction (`edame.manuso.fr`) | `SITE_URL=https://edame.manuso.fr npm run build` |
+
+Sur un hôte dont l’URL contient `manuso.fr`, ou si **`SITE_NOINDEX=true`**, le site est émis avec **`noindex, nofollow`** sur toutes les pages et le sitemap est vide.
+
 ## Commandes
 
 | Commande | Action |

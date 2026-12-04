@@ -7,6 +7,7 @@ const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
   { href: '/mes-services/', label: 'Mes services' },
+  { href: '/rendez-vous/', label: 'Rendez-vous', highlight: true },
   { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -49,9 +50,14 @@ const navLinks = [
               href={link.href}
               class:list={[
                 'font-medium transition-colors py-2',
+                link.highlight && currentPath !== link.href
+                  ? 'text-edame-btn font-semibold hover:text-edame-btn-hover'
+                  : '',
                 currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
                   ? 'text-sage-dark font-semibold'
-                  : 'text-eerie hover:text-sage-dark',
+                  : !link.highlight
+                    ? 'text-eerie hover:text-sage-dark'
+                    : '',
               ]}
             >
               {link.label}
@@ -69,9 +75,12 @@ const navLinks = [
               href={link.href}
               class:list={[
                 'block py-3 px-4 rounded-lg font-medium transition-colors',
+                link.highlight && currentPath !== link.href ? 'text-edame-btn font-semibold' : '',
                 currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
                   ? 'bg-sand text-sage-dark font-semibold'
-                  : 'text-eerie hover:bg-sand hover:text-sage-dark',
+                  : !link.highlight
+                    ? 'text-eerie hover:bg-sand hover:text-sage-dark'
+                    : 'hover:bg-sand',
               ]}
             >
               {link.label}

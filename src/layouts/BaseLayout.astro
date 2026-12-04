@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { siteConfig } from '../config';
+import { isSiteNoIndex } from '../utils/site';
 
 interface Props {
   title: string;
@@ -20,13 +21,14 @@ const {
   title,
   description,
   image = siteConfig.ogImage,
-  noIndex = false,
+  noIndex: noIndexProp = false,
   preloadImage,
   preloadImageSrcset,
   preloadImageSizes = '100vw',
   preloadImageType = 'image/avif',
   ogType = 'website',
 } = Astro.props;
+const noIndex = noIndexProp || isSiteNoIndex();
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 const isDefaultOg = image === siteConfig.ogImage;
