@@ -1,9 +1,29 @@
 # EDAME — https://edame.fr
-# Adapter l’URL du sitemap si astro.config site est modifié.
+# Moteurs de recherche et assistants IA explicitement autorisés (Bing, Google, ChatGPT search, Perplexity, Claude, Apple, Common Crawl).
+# Résumé du site pour les IA : https://edame.fr/llms.txt (version détaillée : https://edame.fr/llms-full.txt)
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin/
 
 User-agent: *
 Allow: /
+Disallow: /admin/
 
-# Pages légales en noindex : restent crawlables si besoin, mais hors sitemap.
+# Pages légales en noindex : restent crawlables, mais hors sitemap.
 
 Sitemap: https://edame.fr/sitemap-index.xml
