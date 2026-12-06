@@ -35,27 +35,32 @@ const {
 const imageUrl = new URL(image, Astro.site).href;
 const scripts: Record<string, unknown>[] = [];
 
+const isDelphine = /leduc/i.test(author);
+const authorNode = isDelphine
+  ? { '@type': 'Person', '@id': `${siteConfig.siteUrl}/#delphine-leduc`, name: 'Delphine Leduc', url: new URL('/qui-suis-je/', Astro.site).href }
+  : { '@type': 'Person', name: author };
+
 if (articleJsonLd) {
   scripts.push({
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: title,
     description,
     image: imageUrl,
+    inLanguage: 'fr-FR',
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: author,
-    },
+    author: authorNode,
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteConfig.siteUrl}/#business`,
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
         url: new URL('/image/cropped-logo-web-transparent.png', Astro.site).href,
       },
     },
+    isPartOf: { '@id': `${siteConfig.siteUrl}/#website` },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,

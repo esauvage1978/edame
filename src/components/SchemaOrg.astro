@@ -1,21 +1,47 @@
 ---
 import { siteConfig } from '../config';
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+const base = siteConfig.siteUrl;
+const ids = {
+  website: `${base}/#website`,
+  business: `${base}/#business`,
+  person: `${base}/#delphine-leduc`,
+};
+const price = siteConfig.rendezVous.firstAppointmentPriceEur;
+
+const areaServed = [
+  { '@type': 'City', name: 'Lille' },
+  { '@type': 'City', name: 'Dunkerque' },
+  { '@type': 'City', name: 'Armentières' },
+];
+
+const website = {
+  '@type': 'WebSite',
+  '@id': ids.website,
+  url: `${base}/`,
+  name: siteConfig.name,
+  description: `${siteConfig.name}, ${siteConfig.tagline} : éducatrice spécialisée libérale à Lille, Dunkerque et Armentières.`,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': ids.business },
+};
+
+const business = {
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': ids.business,
   name: `${siteConfig.name} — ${siteConfig.tagline}`,
+  alternateName: siteConfig.name,
   description:
-    "Accompagnement des familles dont les enfants ont des difficultés scolaires : maintien de la scolarité, prévention, phobie scolaire, travail avec l'école et le réseau de soins. Public à partir de 6 ans. Lille, Dunkerque, Armentières.",
-  url: siteConfig.siteUrl,
+    "Accompagnement des familles dont les enfants ont des difficultés scolaires ou un trouble du neurodéveloppement (TDAH, TND, TSA, TOP, phobie scolaire) : éducatrice spécialisée libérale, à domicile et en lien avec l'école et le réseau de soins. Public à partir de 6 ans. Lille, Dunkerque, Armentières.",
+  url: `${base}/`,
+  logo: `${base}/image/cropped-logo-web-transparent.png`,
+  image: `${base}${siteConfig.ogImage}`,
   email: siteConfig.contact.email,
   telephone: siteConfig.contact.phoneTel,
   serviceType: 'Accompagnement éducatif spécialisé à domicile et en milieu scolaire',
-  areaServed: [
-    { '@type': 'City', name: 'Lille' },
-    { '@type': 'City', name: 'Dunkerque' },
-    { '@type': 'City', name: 'Armentières' },
-  ],
+  knowsLanguage: 'fr',
+  founder: { '@id': ids.person },
+  employee: { '@id': ids.person },
+  areaServed,
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.contact.addressLine,
@@ -23,15 +49,95 @@ const schema = {
     addressLocality: siteConfig.contact.ville,
     addressCountry: 'FR',
   },
-  potentialAction: {
-    '@type': 'ContactAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `mailto:${siteConfig.contact.email}`,
-      actionPlatform: 'http://schema.org/ContactAction',
+  sameAs: [siteConfig.linkedinUrl],
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'Entretien téléphonique de 15 minutes',
+      description: 'Premier échange gratuit avec les responsables légaux pour présenter la situation.',
+      price: '0',
+      priceCurrency: 'EUR',
+      areaServed,
+      url: `${base}/contact/`,
     },
-  },
+    {
+      '@type': 'Offer',
+      name: 'Premier rendez-vous (1 h 30)',
+      description: `Premier rendez-vous avec la famille, tarif ${price} €, réglé sur place. Réservation en ligne au moins ${siteConfig.rendezVous.minDaysAhead} jours à l'avance.`,
+      price: String(price),
+      priceCurrency: 'EUR',
+      areaServed,
+      url: `${base}/rendez-vous/`,
+      availability: 'https://schema.org/InStock',
+    },
+  ],
+  potentialAction: [
+    {
+      '@type': 'ReserveAction',
+      name: 'Réserver un premier rendez-vous',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${base}/rendez-vous/`,
+        actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+      },
+    },
+    {
+      '@type': 'ContactAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `mailto:${siteConfig.contact.email}`,
+        actionPlatform: 'http://schema.org/ContactAction',
+      },
+    },
+  ],
 };
+
+const person = {
+  '@type': 'Person',
+  '@id': ids.person,
+  name: 'Delphine Leduc',
+  jobTitle: 'Éducatrice spécialisée libérale',
+  description:
+    "Éducatrice spécialisée diplômée en 2014, à son compte depuis 2024 : accompagnement à domicile et en lien avec l'école des enfants à partir de 6 ans.",
+  url: `${base}/qui-suis-je/`,
+  worksFor: { '@id': ids.business },
+  alumniOf: { '@type': 'EducationalOrganization', name: 'HEH Tournai' },
+  knowsAbout: [
+    'TDAH',
+    'TDA',
+    'TSA',
+    'TOP (trouble oppositionnel avec provocation)',
+    'troubles du neurodéveloppement',
+    'phobie scolaire',
+    'psychoéducation',
+    'PECS',
+  ],
+  areaServed,
+};
+
+// Fil d'Ariane des pages de premier niveau (les articles ont le leur dans ArticleJsonLd)
+const crumbs: Record<string, string> = {
+  '/qui-suis-je/': 'Qui suis-je ?',
+  '/mes-services/': 'Mes services',
+  '/rendez-vous/': 'Prendre rendez-vous',
+  '/contact/': 'Contact',
+  '/blog/': 'Blog',
+};
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const label = crumbs[path];
+
+const graph: Record<string, unknown>[] = [website, business, person];
+if (label) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: label, item: `${base}${path}` },
+    ],
+  });
+}
+
+const schema = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -25,6 +25,7 @@ const SITEMAP_EXCLUDE_PATHS = new Set([
   '/cookies/',
   '/mentions-legales/',
   '/politique-confidentialite/',
+  '/rendez-vous/confirmation/',
 ]);
 
 // https://astro.build/config

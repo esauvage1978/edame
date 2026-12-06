@@ -1,0 +1,37 @@
+# EDAME – Delphine Leduc, éducatrice spécialisée libérale (Lille, Dunkerque, Armentières)
+
+> EDAME (« l'Educ A la Maison et à l'Ecole ») est l'activité libérale de Delphine Leduc, éducatrice spécialisée diplômée en 2014 (HEH Tournai), créée en 2024. Elle accompagne, à domicile et en lien avec l'école, les enfants à partir de 6 ans présentant des difficultés scolaires ou des troubles du neurodéveloppement (TSA, TDA, TDAH, TOP, phobie scolaire), ainsi que leurs familles. Zone d'intervention : Lille, Dunkerque, Armentières et environs.
+
+Informations clés (issues des pages du site) :
+
+- Public : enfants et jeunes à partir de 6 ans, familles, écoles ordinaires et adaptées, réseau de soins.
+- Zones desservies : Lille, Dunkerque, Armentières et environs (séances au domicile de la famille ou en extérieur).
+- Premier contact : les responsables légaux ou le médecin psychiatre appellent le 06 79 92 74 53, écrivent à contact@edame.fr ou laissent un message via le formulaire ; entretien téléphonique gratuit de 15 minutes.
+- Premier rendez-vous (1 h 30, à domicile) : 38 €, réglés sur place (aucun paiement en ligne). Il peut être réservé en ligne par les nouveaux bénéficiaires, au moins 7 jours à l'avance, sur https://edame.fr/rendez-vous/ (créneaux : lundi 9h, mardi 18h, vendredi 9h, premier samedi du mois 9h).
+- Ensuite : 1 à 3 séances d'observation d'une heure ; suivi de 6 mois ou 1 an, renouvelable une fois ; tarifs du suivi communiqués après l'observation et formalisés dans un contrat de prestation.
+- Séances de 1 h à 3 h, au domicile de la famille ou en extérieur, en individuel ou en famille ; travail en réseau avec médecins, psychologues, enseignants, PCPE ; trajets école – maison – établissements de soin possibles.
+- EDAME ne remplace ni l'école, ni les soins, ni un suivi médical : c'est un complément.
+
+## Pages principales
+
+- [Accueil](https://edame.fr/): présentation d'EDAME, secteur d'intervention et questions fréquentes.
+- [Qui suis-je ?](https://edame.fr/qui-suis-je/): parcours, formations et certifications (TDAH, PECS), travail en réseau et valeurs de Delphine Leduc.
+- [Mes services](https://edame.fr/mes-services/): public accompagné, modalités d'accompagnement, déroulé des séances, secteur géographique et tarifs.
+- [Prendre rendez-vous](https://edame.fr/rendez-vous/): réservation en ligne du premier rendez-vous à domicile (1 h 30, 38 € réglés sur place).
+- [Contact](https://edame.fr/contact/): téléphone et formulaire pour un entretien téléphonique gratuit de 15 minutes.
+
+## Blog (conseils pour les parents)
+
+- [Blog](https://edame.fr/blog/): conseils d'une éducatrice spécialisée pour les parents d'enfants TDAH, TOP ou TND.
+- [Éducatrice spécialisée en libéral : son rôle et quand la consulter](https://edame.fr/blog/educatrice-specialisee-liberale/): ce que fait une éducatrice spécialisée libérale, ce qui la distingue des autres professionnels, signes qui doivent amener à consulter, déroulé d'un premier contact.
+- [Accompagner son enfant à réussir sa rentrée](https://edame.fr/blog/preparer-rentree-des-classes-enfant/): sommeil, routines, espace de devoirs, cartable ; préparer la rentrée, notamment avec un enfant TDAH.
+- [Pourquoi appeler un éducateur spécialisé en libéral ?](https://edame.fr/blog/pourquoi-appeler-educateur-specialise-liberal/): rôle de l'éducateur spécialisé à domicile, situations fréquentes, déroulé des séances, critères de choix.
+- [Psychoéducation et TDAH enfant](https://edame.fr/blog/psychoeducation-tdah-enfant/): pourquoi la psychoéducation est la première étape, ce qu'elle change, livres utiles.
+- [Organiser ses vacances avec un enfant TND](https://edame.fr/blog/organiser-vacances-enfant-tnd/): pourquoi la rupture des routines déstabilise et astuces pour préparer le voyage.
+- [Vivre avec son enfant TDAH-TOP](https://edame.fr/blog/vivre-avec-enfant-tdah-top/): comprendre le quotidien d'un parent d'enfant TDAH ou TOP et outils concrets.
+
+## Optional
+
+- [Version détaillée pour les assistants IA (llms-full.txt)](https://edame.fr/llms-full.txt): texte intégral des pages principales et des articles.
+- [Mentions légales](https://edame.fr/mentions-legales/): éditeur (micro-entreprise, SIRET 928 785 542) et hébergeur.
+- [Plan du site (sitemap)](https://edame.fr/sitemap-index.xml)
