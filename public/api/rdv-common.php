@@ -627,6 +627,48 @@ function rdv_mail_utf8_with_ics(string $to, string $subject, string $body, strin
     return @mail($to, $encodedSubject, $message, implode("\r\n", $headers));
 }
 
+/**
+ * Journalise le résultat d'un envoi mail() lié à une réservation :
+ * - dans la réservation elle-même (clé mail_log : liste {at, event, to, ok}) ;
+ * - dans data/mail-log.jsonl (même dossier protégé), une ligne JSON par envoi.
+ * $to : 'famille' ou 'delphine'. Un échec de journalisation n'interrompt rien.
+ */
+function rdv_log_mail_result(string $bookingId, string $event, string $to, ?bool $ok): void
+{
+    try {
+        $entry = [
+            'at' => rdv_now()->format(DateTimeInterface::ATOM),
+            'event' => $event,
+            'to' => $to,
+            'ok' => $ok,
+        ];
+        $line = json_encode(['booking_id' => $bookingId] + $entry, JSON_UNESCAPED_UNICODE);
+        if ($line !== false) {
+            @file_put_contents(rdv_data_dir() . '/mail-log.jsonl', $line . "\n", FILE_APPEND | LOCK_EX);
+        }
+        if ($bookingId === '') {
+            return;
+        }
+        rdv_with_bookings_lock(static function (array $data) use ($bookingId, $entry): array {
+            $changed = false;
+            foreach ($data['bookings'] as &$b) {
+                if (is_array($b) && (string) ($b['id'] ?? '') === $bookingId) {
+                    if (!isset($b['mail_log']) || !is_array($b['mail_log'])) {
+                        $b['mail_log'] = [];
+                    }
+                    $b['mail_log'][] = $entry;
+                    $changed = true;
+                    break;
+                }
+            }
+            unset($b);
+            return $changed ? ['ok' => true, 'data' => $data] : ['ok' => false];
+        });
+    } catch (\Throwable $e) {
+        error_log('[rdv-mail-log] ' . $e->getMessage());
+    }
+}
+
 /** Libellé lisible du créneau d'une réservation (ex. « Lundi 9h00 – 10h30 — 2026-12-14 »). */
 function rdv_booking_slot_text(array $b): string
 {
@@ -665,6 +707,7 @@ function rdv_notify_cancellation(array $b, string $by = 'famille', bool $notifyF
         ]);
         $subject = '[EDAME] Annulation RDV — ' . ($b['slot_id'] ?? '');
         $delphine = rdv_mail_utf8($cfg['contact_email'], $subject, $adminBody, $cfg['contact_email']);
+        rdv_log_mail_result((string) ($b['id'] ?? ''), 'annulation_admin', 'delphine', $delphine);
     } else {
         $adminBody = implode("\n", [
             'Annulation en ligne d’un rendez-vous',
@@ -675,6 +718,7 @@ function rdv_notify_cancellation(array $b, string $by = 'famille', bool $notifyF
             'E-mail : ' . ($b['email'] ?? ''),
         ]);
         $delphine = rdv_mail_utf8($cfg['contact_email'], '[EDAME] Annulation RDV — ' . ($b['slot_id'] ?? ''), $adminBody, $email !== '' ? $email : $cfg['contact_email']);
+        rdv_log_mail_result((string) ($b['id'] ?? ''), 'annulation_famille', 'delphine', $delphine);
     }
 
     $famille = null;
@@ -693,6 +737,7 @@ function rdv_notify_cancellation(array $b, string $by = 'famille', bool $notifyF
             'Référence : ' . ($b['id'] ?? ''),
         ]);
         $famille = rdv_mail_utf8($email, 'Annulation de votre rendez-vous EDAME', $body, $cfg['contact_email']);
+        rdv_log_mail_result((string) ($b['id'] ?? ''), 'annulation_admin', 'famille', $famille);
     }
     return ['delphine' => $delphine, 'famille' => $famille];
 }

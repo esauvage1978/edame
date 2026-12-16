@@ -35,3 +35,8 @@ public/api/data/blocked.lock
 public/api/data/sessions/
 public/api/data/*.tmp
 staging-deploy/
+
+# Configuration Webhooky (secret) et stockage local
+public/contact-webhook-config.php
+public/_edame-store/
+public/api/data/mail-log.jsonl
