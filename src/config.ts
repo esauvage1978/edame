@@ -17,9 +17,9 @@ export const siteConfig = {
   ogImage: '/image/og-edame.png',
 
   contact: {
-    phone: '06 79 92 74 53',
+    phone: '07 44 86 82 35',
     /** Lien tel: au format E.164, à utiliser dans tous les href */
-    phoneTel: '+33679927453',
+    phoneTel: '+33744868235',
     email: 'contact@edame.fr',
     /** Secteur d'intervention */
     zone: 'Lille, Dunkerque, Armentières et environs',

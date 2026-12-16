@@ -7,7 +7,7 @@ Site statique pour **EDAME** — *l'Éduc À la Maison et à l'École* ([edame.f
 - **Accueil** — Présentation, objectifs, axes d'intervention
 - **Qui suis-je ?** — Portrait (`public/image/me.jpg`) avec effet de fondu sur les bords
 - **Mes services** — Publics, objectifs, modalités, devis
-- **Contact** — 06 79 92 74 53, contact@edame.fr, 266 rue nationale Lille
+- **Contact** — 07 44 86 82 35, contact@edame.fr, 266 rue nationale Lille
 - Pages légales (mentions, confidentialité, cookies, CGV, CGU)
 
 ## Identité visuelle
