@@ -164,7 +164,7 @@ $familyBody = implode("\n", [
 ]);
 
 $ics = rdv_build_ics($booking, $slot);
-rdv_mail_utf8_with_ics(
+$mailDelphine = rdv_mail_utf8_with_ics(
     $contactEmail,
     '[EDAME] Nouveau rendez-vous — ' . $slot['date'],
     $adminBody . "\n\nFichier joint : export agenda (.ics).",
@@ -172,7 +172,9 @@ rdv_mail_utf8_with_ics(
     $ics,
     'edame-rdv-' . $booking['id'] . '.ics'
 );
-rdv_mail_utf8($email, 'Confirmation de votre rendez-vous EDAME', $familyBody, $contactEmail);
+rdv_log_mail_result((string) $booking['id'], 'reservation', 'delphine', $mailDelphine);
+$mailFamille = rdv_mail_utf8($email, 'Confirmation de votre rendez-vous EDAME', $familyBody, $contactEmail);
+rdv_log_mail_result((string) $booking['id'], 'reservation', 'famille', $mailFamille);
 
 rdv_json_response([
     'ok' => true,
