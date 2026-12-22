@@ -15,7 +15,7 @@ Informations clés (issues des pages du site) :
 ## Pages principales
 
 - [Accueil](https://edame.fr/): présentation d'EDAME, secteur d'intervention et questions fréquentes.
-- [Qui suis-je ?](https://edame.fr/qui-suis-je/): parcours, formations et certifications (TDAH, PECS), travail en réseau et valeurs de Delphine Leduc.
+- [Qui suis-je ?](https://edame.fr/qui-suis-je/): parcours, formations et certifications (TDAH, habiletés parentales TDAH — certification RS7295 avec IDEEREKA, PECS), travail en réseau et valeurs de Delphine Leduc.
 - [Mes services](https://edame.fr/mes-services/): public accompagné, modalités d'accompagnement, déroulé des séances, secteur géographique et tarifs.
 - [Prendre rendez-vous](https://edame.fr/rendez-vous/): réservation en ligne du premier rendez-vous à domicile (1 h 30, 38 € réglés sur place).
 - [Contact](https://edame.fr/contact/): téléphone et formulaire pour un entretien téléphonique gratuit de 15 minutes.
