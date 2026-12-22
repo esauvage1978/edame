@@ -34,33 +34,11 @@ return [
      */
     'schedule' => [
         [
-            'dow' => 1,
-            'start' => '09:00',
-            'end' => '10:30',
-            'suffix' => 'lun',
-            'label' => 'Lundi 9h00 – 10h30',
-        ],
-        [
-            'dow' => 2,
-            'start' => '18:00',
-            'end' => '19:30',
-            'suffix' => 'mar',
-            'label' => 'Mardi 18h00 – 19h30',
-        ],
-        [
             'dow' => 5,
             'start' => '09:00',
             'end' => '10:30',
             'suffix' => 'ven',
             'label' => 'Vendredi 9h00 – 10h30',
-        ],
-        [
-            'dow' => 6,
-            'start' => '09:00',
-            'end' => '10:30',
-            'suffix' => 'sam1',
-            'label' => 'Samedi (1er du mois) 9h00 – 10h30',
-            'first_saturday_of_month' => true,
         ],
     ],
     /** Fichier JSON des dates bloquées (relatif à public/api/data/) */
