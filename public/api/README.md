@@ -53,9 +53,6 @@ ajout d’un rendez-vous pris par téléphone.
 
 ## Créneaux
 
-- Lundi 9h00–10h30  
-- Mardi 18h00–19h30  
-- Vendredi 9h00–10h30  
-- Premier samedi de chaque mois 9h00–10h30  
+- Vendredi 9h00–10h30 (seul créneau depuis le 22/12/2026)  
 
 Un seul créneau par demi-journée ; réservation réservée aux **nouveaux** bénéficiaires.
