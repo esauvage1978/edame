@@ -75,9 +75,10 @@ const faqJsonLd = {
     <!-- Hero -->
     <section class="hero wrap" aria-labelledby="hero-titre">
       <div class="hero-text">
-        <h1 id="hero-titre" class="h-hero">Éducatrice<br /> spécialisée<br /> libérale</h1>
+        <p class="h-hero hero-slogan">Grandir, apprendre<br /> et avancer<br /> ensemble.</p>
         <span class="accent-bar hidden lg:block" aria-hidden="true"></span>
-        <p class="mt-3 lg:mt-6 font-display font-extrabold text-teal-900 text-[19px] lg:text-[29px]">À domicile et à l’école</p>
+        <h1 id="hero-titre" class="hero-profession mt-3 lg:mt-6 font-display font-extrabold text-teal-900 text-[19px] lg:text-[29px]">Éducatrice spécialisée libérale</h1>
+        <p class="mt-1 font-display font-bold text-teal-900 text-[17px] lg:text-[24px]">À domicile et à l’école</p>
         <p class="mt-1 font-display font-bold text-teal-900 text-[17px] lg:text-[24px]">Lille · Dunkerque · Armentières</p>
       </div>
       <div class="hero-art">
@@ -226,7 +227,8 @@ const faqJsonLd = {
       padding-right: 14px;
     }
     .hero-art { margin: 0; padding: 70px 0 0 8px; align-self: start; }
-    .hero-text h1 { white-space: nowrap; position: relative; z-index: 2; }
+    .hero-text h1, .hero-slogan { white-space: nowrap; position: relative; z-index: 2; }
+    .hero-text .hero-profession { white-space: normal; }
     .hero-blob { inset: 0 0 4% 2%; width: 98%; height: 96%; }
     .hero-btns { flex-direction: column; gap: 16px; margin-top: 34px; width: 340px; align-self: start; }
   }
