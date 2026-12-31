@@ -1,9 +1,9 @@
 ---
-title: "Psychoéducation et TDAH enfant"
+title: "Psychoéducation TDAH enfant : comprendre pour mieux accompagner"
 headline: "Psychoéducation TDAH : comprendre pour mieux accompagner votre enfant (2026)"
 description: "Qu'est-ce que la psychoéducation face au TDAH ? Pourquoi c'est la première étape avant tout accompagnement, comment elle change le regard sur l'enfant et des livres utiles pour parents, enfants et enseignants."
 pubDate: 2026-06-16
-updatedDate: 2026-06-16
+updatedDate: 2026-12-31
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/psychoeducation-tdah-enfant.webp
 heroImageAlt: "Illustration : une éducatrice explique le fonctionnement de l'attention à un enfant et sa mère, avec des supports visuels ludiques (pictogrammes et métaphore des lunettes)"
@@ -30,6 +30,8 @@ relatedLinks:
     label: Qui est Leduc Delphine, éducatrice spécialisée ?
   - href: /contact/
     label: Prendre contact pour un premier échange
+  - href: /rendez-vous/
+    label: Réserver un premier rendez-vous en ligne
 articleJsonLd: true
 breadcrumbSchema: true
 personSchema: false

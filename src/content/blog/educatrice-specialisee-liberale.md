@@ -1,9 +1,9 @@
 ---
-title: "Éducatrice spécialisée en libéral : son rôle et quand la consulter"
+title: "Éducatrice spécialisée libérale : son rôle et quand la consulter"
 headline: "Éducatrice spécialisée en libéral : son rôle et quand la consulter, près de Lille, Dunkerque et Armentières (2026)"
 description: "Que fait une éducatrice spécialisée en libéral pour un enfant TDAH ou TND et sa famille ? Son rôle, ce qui la distingue des autres professionnels, les signes qui doivent amener à consulter et le déroulé d'un premier contact."
 pubDate: 2026-11-13
-updatedDate: 2026-11-13
+updatedDate: 2026-12-31
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/educatrice-specialisee-liberale.webp
 heroImageAlt: "Illustration : une éducatrice accompagne un enfant et sa mère sur le chemin entre l'école et la maison"
@@ -31,6 +31,8 @@ relatedLinks:
     label: Qui est Leduc Delphine, éducatrice spécialisée ?
   - href: /contact/
     label: Prendre contact pour un premier échange
+  - href: /rendez-vous/
+    label: Réserver un premier rendez-vous en ligne
 articleJsonLd: true
 breadcrumbSchema: true
 personSchema: false

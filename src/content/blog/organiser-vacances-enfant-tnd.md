@@ -34,6 +34,8 @@ relatedLinks:
     label: Qui est Leduc Delphine, éducatrice spécialisée ?
   - href: /contact/
     label: Prendre contact pour un premier échange
+  - href: /rendez-vous/
+    label: Réserver un premier rendez-vous en ligne
 articleJsonLd: true
 breadcrumbSchema: true
 personSchema: false
