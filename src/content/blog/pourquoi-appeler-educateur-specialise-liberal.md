@@ -1,9 +1,9 @@
 ---
-title: "Éducateur spécialisé en libéral : pourquoi l'appeler ?"
+title: "Éducateur spécialisé libéral à domicile : pourquoi l'appeler ?"
 headline: "Éducateur spécialisé en libéral : pourquoi l'appeler, et dans quels cas ? (2026)"
-description: "Pourquoi faire appel à un éducateur spécialisé à domicile ? Rôle, situations fréquentes, organisation des séances, critères pour le choisir et ce qu'il fait concrètement pour la famille."
+description: "Pourquoi faire appel à un éducateur spécialisé libéral, à domicile ? Rôle, situations fréquentes, organisation des séances, critères pour le choisir et ce qu'il fait concrètement pour la famille."
 pubDate: 2026-07-16
-updatedDate: 2026-12-04
+updatedDate: 2026-12-31
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/pourquoi-appeler-educateur-specialise-liberal.webp
 heroImageAlt: "Illustration : une éducatrice spécialisée arrive au domicile d'une famille, sac d'outils pédagogiques à l'épaule, accueillie à la porte par un enfant et sa mère"
@@ -31,6 +31,8 @@ relatedLinks:
     label: Qui est Leduc Delphine, éducatrice spécialisée ?
   - href: /contact/
     label: Prendre contact pour un premier échange
+  - href: /rendez-vous/
+    label: Réserver un premier rendez-vous en ligne
 articleJsonLd: true
 breadcrumbSchema: true
 personSchema: false

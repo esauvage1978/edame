@@ -1,9 +1,9 @@
 ---
-title: "Vivre avec un enfant TDAH-TOP : guide pour les parents"
+title: "Vivre avec un enfant TDAH et TOP : guide pour les parents"
 headline: "Vivre avec son enfant TDAH-TOP : guide pour les parents (2026)"
-description: "Enfant TDAH et TOP (trouble oppositionnel avec provocation) : comprendre le quotidien, gérer les crises, se sentir moins seul et trouver des outils concrets sans culpabiliser."
+description: "Vivre avec un enfant TDAH et TOP (trouble oppositionnel avec provocation) : comprendre ses réactions, apaiser les crises et retrouver des outils concrets au quotidien, sans culpabiliser."
 pubDate: 2026-05-19
-updatedDate: 2026-12-04
+updatedDate: 2026-12-31
 author: "Leduc Delphine"
 heroImage: ../../assets/blog/vivre-avec-enfant-tdah-top.webp
 heroImageAlt: "Illustration : après un moment difficile, une mère et son enfant se reconnectent dans un coin calme, avec un minuteur et une échelle d'humeur, soutenus par l'éducatrice"
@@ -29,6 +29,8 @@ relatedLinks:
     label: Qui est Leduc Delphine, éducatrice spécialisée ?
   - href: /contact/
     label: Prendre contact pour un premier échange
+  - href: /rendez-vous/
+    label: Réserver un premier rendez-vous en ligne
 articleJsonLd: true
 breadcrumbSchema: true
 personSchema: false
